@@ -94,6 +94,8 @@ El extracto SQL evidencias/catalogo-columnas-oro.csv enumera tabla, columna, tip
 
 ## Diccionario físico por tabla y columna
 
+Las menciones a `mineria/comun.py` describen el productor de los resultados de Oro. El módulo y los notebooks están en el ZIP de evidencias y corresponden al siguiente aporte de Alexander.
+
 Tipos y nulabilidad cotejados por SELECT con el catálogo de DW_INF432_Bala. El detalle de entrada y descartes por fuente está en docs/mapeo_columnas.md. **Sí** indica que el esquema permite NULL.
 
 ### bronze.aeropuerto

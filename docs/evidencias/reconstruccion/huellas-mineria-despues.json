@@ -1,0 +1,22 @@
+{
+  "modelo_run": {
+    "filas": 5,
+    "sha256": "e3542300d0767c6452e2f6f37ffc13cc077ea2f18c1654a636ae30da297fed5d"
+  },
+  "modelo_metrica": {
+    "filas": 40,
+    "sha256": "fac1e879f19e133ecbefa4822da742ee8bc3e6cbd682cf3d062bad442ad357fa"
+  },
+  "pronostico": {
+    "filas": 78,
+    "sha256": "639680168039a603f4212e1248621eff4a00586509ca6238f32fafa1c22cc4c4"
+  },
+  "riesgo_vuelo": {
+    "filas": 52919,
+    "sha256": "a0e9d08b17e706db2ed2bd817864bfd261a04bb638fd0d6def4c525398149536"
+  },
+  "segmento_ruta": {
+    "filas": 190,
+    "sha256": "77555ac8527c88b4ee12fcc167ee6036146ea38e1e5c2a417440173cb84909d1"
+  }
+}
