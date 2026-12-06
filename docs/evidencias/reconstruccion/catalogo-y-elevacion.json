@@ -1,0 +1,18 @@
+{
+  "DW_INF432_Bala": {
+    "tablas": 34,
+    "columnas": 243,
+    "diferencias_documentales": 0,
+    "elevaciones_de_origen_vacio": 56,
+    "elevaciones_nulas_plata": 0,
+    "elevaciones_cero_plata": 56
+  },
+  "DW_INF432_Bala_PruebaETL": {
+    "tablas": 34,
+    "columnas": 243,
+    "diferencias_documentales": 0,
+    "elevaciones_de_origen_vacio": 56,
+    "elevaciones_nulas_plata": 56,
+    "elevaciones_cero_plata": 0
+  }
+}

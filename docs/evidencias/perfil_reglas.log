@@ -1,0 +1,99 @@
+fuente|regla|filas
+------|-----|-----
+aeropuerto|IATA longitud invalida o ausente|0
+aeropuerto|IATA duplicado: permanecio el menor ID|0
+aeropuerto|Aceptado|2059
+aeropuerto|ID no convertible o no positivo|0
+aeropuerto|Total Bronce|2059
+aeropuerto|Total Plata real|2059
+fuente|atributo|vacios_o_nulos|no_convertibles_no_vacios|fuera_rango|con_cambio_trim_o_mayuscula
+------|--------|--------------|-------------------------|-----------|---------------------------
+aeropuerto|elevation_ft|56|0|0|0
+aeropuerto|iata_code|0|0|0|0
+aeropuerto|id|0|0|0|0
+aeropuerto|ident|0|0|0|0
+aeropuerto|iso_country|0|0|0|0
+aeropuerto|iso_region|0|0|0|0
+aeropuerto|latitude_deg|0|0|0|0
+aeropuerto|longitude_deg|0|0|0|0
+aeropuerto|municipality|0|0|0|0
+aeropuerto|name|0|0|0|0
+aeropuerto|type|0|0|0|0
+aeropuertos_oro|coordenadas_presentes|enlazados_plata
+---------------|---------------------|---------------
+102|102|102
+elemento|regla|posiciones
+--------|-----|----------
+AWND|Centinela de faltante|37
+AWND|Conservado en Plata|2885
+AWND|Dia no existe en calendario|54
+AWND|Duplicado estacion fecha elemento|0
+AWND|Longitud de linea invalida|0
+AWND|QFLAG indica control de calidad|0
+AWND|Valor no convertible|0
+PRCP|Centinela de faltante|32
+PRCP|Conservado en Plata|2890
+PRCP|Dia no existe en calendario|54
+PRCP|Duplicado estacion fecha elemento|0
+PRCP|Longitud de linea invalida|0
+PRCP|QFLAG indica control de calidad|0
+PRCP|Valor no convertible|0
+SNOW|Centinela de faltante|34
+SNOW|Conservado en Plata|2887
+SNOW|Dia no existe en calendario|54
+SNOW|Duplicado estacion fecha elemento|0
+SNOW|Longitud de linea invalida|0
+SNOW|QFLAG indica control de calidad|1
+SNOW|Valor no convertible|0
+SNWD|Centinela de faltante|68
+SNWD|Conservado en Plata|2852
+SNWD|Dia no existe en calendario|54
+SNWD|Duplicado estacion fecha elemento|0
+SNWD|Longitud de linea invalida|0
+SNWD|QFLAG indica control de calidad|2
+SNWD|Valor no convertible|0
+TMAX|Centinela de faltante|34
+TMAX|Conservado en Plata|2888
+TMAX|Dia no existe en calendario|54
+TMAX|Duplicado estacion fecha elemento|0
+TMAX|Longitud de linea invalida|0
+TMAX|QFLAG indica control de calidad|0
+TMAX|Valor no convertible|0
+TMIN|Centinela de faltante|34
+TMIN|Conservado en Plata|2888
+TMIN|Dia no existe en calendario|54
+TMIN|Duplicado estacion fecha elemento|0
+TMIN|Longitud de linea invalida|0
+TMIN|QFLAG indica control de calidad|0
+TMIN|Valor no convertible|0
+elemento|qflag|posiciones
+--------|-----|----------
+AWND|NULL|2922
+PRCP|NULL|2922
+SNOW|NULL|2921
+SNOW|I|1
+SNWD|NULL|2920
+SNWD|I|2
+TMAX|NULL|2922
+TMIN|NULL|2922
+elemento|plata|primera|ultima|en_ventana_oro|fuera_ventana_oro|negativos_no_temperatura
+--------|-----|-------|------|--------------|-----------------|------------------------
+AWND|2885|2019-01-01|2026-12-02|1096|1789|0
+PRCP|2890|2019-01-01|2026-12-02|1096|1794|0
+SNOW|2887|2019-01-01|2026-12-02|1095|1792|0
+SNWD|2852|2019-01-01|2026-12-02|1096|1756|0
+TMAX|2888|2019-01-01|2026-12-02|1096|1792|0
+TMIN|2888|2019-01-01|2026-12-02|1096|1792|0
+dias_oro|PRCP|SNOW|SNWD|TMAX|TMIN|AWND|dias_TMAX_menor_TMIN
+--------|----|----|----|----|----|----|--------------------
+1096|1096|1095|1096|1096|1096|1096|0
+run_id|regla|filas
+------|-----|-----
+4|clave_o_estado_invalido|0
+4|clave_o_geometria_invalida|0
+4|pista_duplicada|0
+4|vuelo_duplicado|0
+5|clave_o_estado_invalido|0
+5|clave_o_geometria_invalida|0
+5|pista_duplicada|0
+5|vuelo_duplicado|0
