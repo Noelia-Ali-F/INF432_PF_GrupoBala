@@ -1,0 +1,6 @@
+Preparando Bronce: vuelo
+Preparando Bronce: aeropuerto
+Preparando Bronce: clima
+Preparando Bronce: pista
+Cargando Bronce, Plata y Oro
+{"run_id": 1, "inicio": "2026-12-06 13:13:32.549583", "fin": "2026-12-06 13:16:34.519545", "vuelos_bronze": 651051, "vuelos_silver": 651051, "rechazados": 0, "vuelos_gold": 651051, "aeropuertos_bronze": 2059, "clima_bronze": 576, "clima_silver": 17290, "clima_gold": 1096, "fecha_inventario": "2026-12-06", "pistas_bronze": 6, "pistas_silver": 6, "pistas_rechazadas": 0, "pistas_gold": 6}

@@ -1,0 +1,7 @@
+{
+  "consultas": 8,
+  "lineas_comparables": 549,
+  "diferencias_en_datos_de_negocio": 0,
+  "claves_sustitutas_C5_cambiadas": 190,
+  "criterio": "Texto sin avisos, conteos SQLCMD ni espacios variables; C5 compara origen y destino y excluye el surrogate ruta_key."
+}

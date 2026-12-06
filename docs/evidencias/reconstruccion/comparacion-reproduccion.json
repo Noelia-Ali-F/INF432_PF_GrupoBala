@@ -1,0 +1,64 @@
+{
+  "serie": {
+    "filas_cada_base": 156,
+    "filas_distintas_tolerancia": 0,
+    "muestra_primera_diferencia": null
+  },
+  "ejecuciones": {
+    "filas_cada_base": 5,
+    "filas_distintas_tolerancia": 0,
+    "muestra_primera_diferencia": null
+  },
+  "metricas": {
+    "filas_cada_base": 40,
+    "filas_distintas_tolerancia": 6,
+    "muestra_primera_diferencia": [
+      [
+        "KMeans",
+        "estabilidad_ari_media",
+        0.9865183790601428
+      ],
+      [
+        "KMeans",
+        "estabilidad_ari_media",
+        0.9758171429392037
+      ]
+    ]
+  },
+  "pronosticos": {
+    "filas_cada_base": 78,
+    "filas_distintas_tolerancia": 0,
+    "muestra_primera_diferencia": null
+  },
+  "arbol": {
+    "filas_cada_base": 52919,
+    "filas_distintas_tolerancia": 0,
+    "muestra_primera_diferencia": null
+  },
+  "segmentos": {
+    "filas_cada_base": 190,
+    "filas_distintas_tolerancia": 0,
+    "muestra_primera_diferencia": null
+  },
+  "elevaciones_original": [
+    56,
+    0,
+    56
+  ],
+  "elevaciones_aislada": [
+    56,
+    56,
+    0
+  ],
+  "elevaciones_orden": [
+    "origen_vacio",
+    "plata_nulas",
+    "plata_cero"
+  ],
+  "entorno": {
+    "python": "3.14.8",
+    "sql_version": "17.0.1000.7",
+    "tolerancia_relativa": 1e-08,
+    "tolerancia_absoluta": 1e-09
+  }
+}

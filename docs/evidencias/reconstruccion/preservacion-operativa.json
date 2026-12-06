@@ -1,0 +1,8 @@
+{
+  "base": "DW_INF432_Bala",
+  "consulta": "sql/04_consultas/03_modelos.sql",
+  "modo": "solo lectura",
+  "sha256_anterior": "9642BDD981BF948EA8CFA5AF1EC2997AC5DDC07E265A72D4135911BD4346C39D",
+  "sha256_auditoria": "9642BDD981BF948EA8CFA5AF1EC2997AC5DDC07E265A72D4135911BD4346C39D",
+  "iguales": true
+}

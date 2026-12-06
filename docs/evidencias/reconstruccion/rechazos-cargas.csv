@@ -1,0 +1,9 @@
+carga,tabla,regla,filas
+1,rechazo,clave_o_estado_invalido,0
+1,rechazo,vuelo_duplicado,0
+1,rechazo_pista,clave_o_geometria_invalida,0
+1,rechazo_pista,pista_duplicada,0
+2,rechazo,clave_o_estado_invalido,0
+2,rechazo,vuelo_duplicado,0
+2,rechazo_pista,clave_o_geometria_invalida,0
+2,rechazo_pista,pista_duplicada,0

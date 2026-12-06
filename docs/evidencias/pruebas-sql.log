@@ -1,0 +1,42 @@
+run_id inicio fin vuelos_bronze vuelos_silver rechazados vuelos_gold aeropuertos_bronze clima_bronze clima_silver clima_gold fecha_inventario pistas_bronze pistas_silver pistas_rechazadas pistas_gold
+------ ------ --- ------------- ------------- ---------- ----------- ------------------ ------------ ------------ ---------- ---------------- ------------- ------------- ----------------- -----------
+1 2026-12-06 12:15:54.4921819 2026-12-06 12:17:29.3110557 651051 651051 0 651051 2059 576 17290 1096 NULL NULL NULL NULL NULL
+2 2026-12-06 12:19:05.9624448 2026-12-06 12:21:11.2570865 651051 651051 0 651051 2059 576 17290 1096 NULL NULL NULL NULL NULL
+4 2026-12-06 12:37:47.1270155 2026-12-06 12:40:00.8533196 651051 651051 0 651051 2059 576 17290 1096 2026-12-06 6 6 0 6
+5 2026-12-06 12:43:15.3149467 2026-12-06 12:45:31.9782182 651051 651051 0 651051 2059 576 17290 1096 2026-12-06 6 6 0 6
+regla filas
+----- -----
+desde hasta meses vuelos evaluables puntuales cancelados desviados millas
+----- ----- ----- ------ ---------- --------- ---------- --------- ------
+2019-04-01 2022-03-31 36 651051 640193 559195 9683 1175 503504884
+semanas primera ultima
+------- ------- ------
+156 2019-04-01 2022-03-21
+causas interrupciones dias_clima
+------ -------------- ----------
+115680 10858 1096
+aeropuertos con_referencia
+----------- --------------
+102 102
+extremos_con_referencia extremos
+----------------------- --------
+1302102 1302102
+prueba
+------
+SCD2: dos versiones, misma observacion no duplica, rollback
+prueba
+------
+pbi_reader: lectura de Oro; sin SELECT Bronce ni INSERT Oro
+Warning: Null value is eliminated by an aggregate or other SET operation.
+prueba
+------
+SCD1: atributo actualizado con la misma clave sustituta, rollback
+prueba
+------
+Calidad: 3 entradas, 1 valida, 1 duplicada, 1 invalida, rollback
+fecha filas pistas_abiertas_en_inventario area_rectangular_pies2 helisuperficies
+----- ----- ----------------------------- ---------------------- ---------------
+2026-12-06 6 3 5039700 2
+hechos dimensiones
+------ -----------
+5 13
