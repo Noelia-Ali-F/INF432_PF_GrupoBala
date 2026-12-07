@@ -1,0 +1,186 @@
+{
+  "DW_INF432_Bala": {
+    "dim_aerolinea": {
+      "rows": 14,
+      "sha256_sorted_rows": "94eba14149de9cb6b0b73929b64a5a1e6d0965f65424591f87525f54f426659c",
+      "columns": 6
+    },
+    "dim_aeropuerto": {
+      "rows": 103,
+      "sha256_sorted_rows": "ccfd3af6f8ab01a0f816c9bfecb9e9062928e35379acc967f8a03d938ccdd787",
+      "columns": 12
+    },
+    "dim_banda_distancia": {
+      "rows": 5,
+      "sha256_sorted_rows": "eb9d873f80516581f6ca1eb41b6d188206c1b63d8786425da9469ea4b54ac7e0",
+      "columns": 2
+    },
+    "dim_causa_retraso": {
+      "rows": 6,
+      "sha256_sorted_rows": "9d6cef0ced6555e2dd4c89e4df35c5480cf01db000b85ac7d90c2bb66d8cc28e",
+      "columns": 2
+    },
+    "dim_estacion_meteo": {
+      "rows": 2,
+      "sha256_sorted_rows": "cca470427cc6e88f1d10881abd6bb0551b6886a5189303e7019d22c692d1c432",
+      "columns": 3
+    },
+    "dim_estado_pista": {
+      "rows": 5,
+      "sha256_sorted_rows": "4ff055714e862f6082af95d24f73ec028bc8258504defb59385c7407147dc9f8",
+      "columns": 3
+    },
+    "dim_estado_vuelo": {
+      "rows": 5,
+      "sha256_sorted_rows": "074664f55cbe6a9570b669545c1e69c460c410372aad9135dd9e22d45f90b496",
+      "columns": 4
+    },
+    "dim_fecha": {
+      "rows": 2923,
+      "sha256_sorted_rows": "e0410cd21ac68afd04e248b54e38e149294350983f36dcfab7f70318cabd8ac5",
+      "columns": 5
+    },
+    "dim_hora": {
+      "rows": 25,
+      "sha256_sorted_rows": "ced01c76211a2b499c4e3037a061da5bc052e9ee62d4cacd38ca38ca45c991a2",
+      "columns": 2
+    },
+    "dim_motivo_cancelacion": {
+      "rows": 5,
+      "sha256_sorted_rows": "c20fbd7135253152104c06797893793bbe53544e5d8c96e1b4a4fc7a1fedd227",
+      "columns": 3
+    },
+    "dim_pista": {
+      "rows": 7,
+      "sha256_sorted_rows": "3c38e55855749772c70b698e3997b8b62c288548fcf33a65637c11bce68e488c",
+      "columns": 4
+    },
+    "dim_ruta": {
+      "rows": 202,
+      "sha256_sorted_rows": "afbced3336852ca247cef29614d484a1840fe8b4a98bcb919588759d08c5ee33",
+      "columns": 5
+    },
+    "dim_superficie_pista": {
+      "rows": 3,
+      "sha256_sorted_rows": "1b418943d6a5f80d246c6f52acc288bbefa152ce47f3d8d7c65855160df31552",
+      "columns": 3
+    },
+    "fact_vuelo": {
+      "rows": 651051,
+      "sha256_sorted_rows": "515bb3de58def7b5aa97fad3fa58550622d608fb425ee60bea921db942775968",
+      "columns": 14
+    },
+    "fact_retraso_causa": {
+      "rows": 115680,
+      "sha256_sorted_rows": "34979cdccdd6a1ec76256ff97d07fa20d7689acef8ee072c4c0bdd213aac5a8e",
+      "columns": 3
+    },
+    "fact_interrupcion": {
+      "rows": 10858,
+      "sha256_sorted_rows": "728ffefb0950fe57b9fa47cbb762337c1b723338b1dec97e605246e3d9d2cc7d",
+      "columns": 2
+    },
+    "fact_clima_diario": {
+      "rows": 1096,
+      "sha256_sorted_rows": "571b09f207aec64a1dc7f48a08fd2c025b95c2d11a2cd82562fa2c3d8e94af0b",
+      "columns": 8
+    },
+    "fact_inventario_pista": {
+      "rows": 6,
+      "sha256_sorted_rows": "7d67c30a49b8970ce2b43ffd83e68d7c3fb1c73fb3ae2b2a7226464d1c943fe2",
+      "columns": 7
+    }
+  },
+  "DW_INF432_Bala_R2R3_Prueba_20261207_v2": {
+    "dim_aerolinea": {
+      "rows": 14,
+      "sha256_sorted_rows": "94eba14149de9cb6b0b73929b64a5a1e6d0965f65424591f87525f54f426659c",
+      "columns": 6
+    },
+    "dim_aeropuerto": {
+      "rows": 103,
+      "sha256_sorted_rows": "9dec5cbb9cf59dfab52348dbee1ee79f07d70f529c8fb969e06edadfc36d8c37",
+      "columns": 12
+    },
+    "dim_banda_distancia": {
+      "rows": 5,
+      "sha256_sorted_rows": "eb9d873f80516581f6ca1eb41b6d188206c1b63d8786425da9469ea4b54ac7e0",
+      "columns": 2
+    },
+    "dim_causa_retraso": {
+      "rows": 6,
+      "sha256_sorted_rows": "9d6cef0ced6555e2dd4c89e4df35c5480cf01db000b85ac7d90c2bb66d8cc28e",
+      "columns": 2
+    },
+    "dim_estacion_meteo": {
+      "rows": 2,
+      "sha256_sorted_rows": "cca470427cc6e88f1d10881abd6bb0551b6886a5189303e7019d22c692d1c432",
+      "columns": 3
+    },
+    "dim_estado_pista": {
+      "rows": 5,
+      "sha256_sorted_rows": "4ff055714e862f6082af95d24f73ec028bc8258504defb59385c7407147dc9f8",
+      "columns": 3
+    },
+    "dim_estado_vuelo": {
+      "rows": 5,
+      "sha256_sorted_rows": "074664f55cbe6a9570b669545c1e69c460c410372aad9135dd9e22d45f90b496",
+      "columns": 4
+    },
+    "dim_fecha": {
+      "rows": 2923,
+      "sha256_sorted_rows": "63e24a31d1f4c71ebb8395a7be947916d6d2d1905519f9fd806378f617d02515",
+      "columns": 5
+    },
+    "dim_hora": {
+      "rows": 25,
+      "sha256_sorted_rows": "ced01c76211a2b499c4e3037a061da5bc052e9ee62d4cacd38ca38ca45c991a2",
+      "columns": 2
+    },
+    "dim_motivo_cancelacion": {
+      "rows": 5,
+      "sha256_sorted_rows": "c20fbd7135253152104c06797893793bbe53544e5d8c96e1b4a4fc7a1fedd227",
+      "columns": 3
+    },
+    "dim_pista": {
+      "rows": 7,
+      "sha256_sorted_rows": "08ed6a9f762d6dc027913bd4b62cddb6b6baaac2c6b6178e05db6b4f4cab55b9",
+      "columns": 4
+    },
+    "dim_ruta": {
+      "rows": 202,
+      "sha256_sorted_rows": "2dce8d6184bbaed9dc1e8a9443010ed5611cd6f3856ff1a89c843f9c670c5053",
+      "columns": 5
+    },
+    "dim_superficie_pista": {
+      "rows": 3,
+      "sha256_sorted_rows": "52463ba194b60aff34de0d417637eb514e5b69645143296c86838046d77046bf",
+      "columns": 3
+    },
+    "fact_vuelo": {
+      "rows": 651051,
+      "sha256_sorted_rows": "8192b7f59fd262fe9e9f388e4bb4379a4b7c6f03e652000ec27d6512ae584bdd",
+      "columns": 14
+    },
+    "fact_retraso_causa": {
+      "rows": 115680,
+      "sha256_sorted_rows": "bb7f1f9a43a6da4ae986bf266ec4d317fb3d396850b6a3efed9967d834ef4e11",
+      "columns": 3
+    },
+    "fact_interrupcion": {
+      "rows": 10858,
+      "sha256_sorted_rows": "d572cb67546a1a113f8f791b14867b975c2da0d576691a21319050bd7584ed76",
+      "columns": 2
+    },
+    "fact_clima_diario": {
+      "rows": 1096,
+      "sha256_sorted_rows": "571b09f207aec64a1dc7f48a08fd2c025b95c2d11a2cd82562fa2c3d8e94af0b",
+      "columns": 8
+    },
+    "fact_inventario_pista": {
+      "rows": 6,
+      "sha256_sorted_rows": "1ef5cf794482161cd423cd19b26f6246375e9fd98e23fef3015d888caf8a0c91",
+      "columns": 7
+    }
+  }
+}

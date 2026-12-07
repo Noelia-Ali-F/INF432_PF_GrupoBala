@@ -1,0 +1,9 @@
+{
+  "base_r9": "DW_INF432_Bala_Aceptacion_E1_R9_20261207",
+  "cargas_efectivas": [1,2,4],
+  "run_id_3": "consumido por prueba transaccional con rollback; no es una carga efectiva",
+  "control_por_carga": {"vuelos":651051,"rechazos_calidad":242,"exclusiones":102619,"diagnosticos":380,"rechazos_fuente_total":103241},
+  "acumulados": {"rechazos_fuente":309723},
+  "idempotencia": {"tablas_gold_comparadas":18,"hashes_iguales":18,"hashes_diferentes":0},
+  "catalogo": {"tablas":35,"columnas":257,"procedimientos":10,"vistas":11,"hechos":5,"dimensiones":13,"foreign_keys":27,"foreign_keys_confiables":27,"indices":48}
+}

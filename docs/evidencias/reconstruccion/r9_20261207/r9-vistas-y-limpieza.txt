@@ -1,0 +1,9 @@
+filas|semanas|desde|hasta
+-----|-------|-----|-----
+156|156|2019-04-01|2022-03-21
+vistas_mineria
+--------------
+5
+aerolineas_test|rechazos_test|rechazos_fuente_test|segmentos_persistidos
+---------------|-------------|--------------------|---------------------
+0|0|0|0

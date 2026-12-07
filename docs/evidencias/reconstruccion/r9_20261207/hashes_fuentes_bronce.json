@@ -1,0 +1,6 @@
+[
+ {"fuente":"vuelos","filas_fuente":651051,"filas_bronce":651051,"hash":"71cd9916f70f8e59fe956047653d6fdd624737588391449c0d48b983bff69823","igual":true},
+ {"fuente":"aeropuertos","filas_fuente":2059,"filas_bronce":2059,"hash_fuente":"73f20b2a68d4830e70042d088181db37c10e2fb413c9a95b56633554773b5afe","hash_bronce":"73f20b2a68d4830e70042d088181db37c10e2fb413c9a95b56633554773b5afe","igual":true},
+ {"fuente":"pistas","filas_fuente":6,"filas_bronce":6,"hash_fuente":"144051241553c2de1d288d05b41946fffad1956a84cc767709bd8cdf0e9f22c4","hash_bronce":"144051241553c2de1d288d05b41946fffad1956a84cc767709bd8cdf0e9f22c4","igual":true},
+ {"fuente":"clima","filas_fuente":576,"filas_bronce":576,"hash_fuente_crlf":"5489866a3f1263c09ce9f4e474e45628a79f76a54d5104d5f8a5b688ea77db3e","hash_bronce_lineas_lf":"33dd83bf1202abb2cbd2ea917830169e3368da1c37ffcaeeebc5925d9eff1b42","igual_filas":true,"explicacion":"La diferencia de bytes es solo CRLF vs LF; el contenido de cada línea coincide."}
+]

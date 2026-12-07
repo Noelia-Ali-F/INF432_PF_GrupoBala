@@ -183,7 +183,7 @@ Tipos y nulabilidad cotejados por SELECT con el catálogo de DW_INF432_Bala. El 
 | municipio | NVARCHAR(150) | Sí | Municipio publicado | bronze.aeropuerto.municipality | `TRIM`, conserva texto Unicode. |
 | lat | DECIMAL(9,6) | Sí | Latitud en grados | bronze.aeropuerto.latitude_deg | `TRY_CONVERT(decimal(9,6))`, grados decimales. |
 | lon | DECIMAL(9,6) | Sí | Longitud en grados | bronze.aeropuerto.longitude_deg | `TRY_CONVERT(decimal(9,6))), grados decimales. |
-| elevacion | INT | Sí | Elevación en pies | bronze.aeropuerto.elevation_ft | `TRIM`, blanco a NULL y `TRY_CONVERT(int)`. La versión inicial almacenaba 0 para el texto vacío. |
+| elevacion | INT | Sí | Elevación en pies | bronze.aeropuerto.elevation_ft | `TRIM`, blanco a `NULL` y `TRY_CONVERT(int)`; las 56 ausencias se conservan como diagnóstico. |
 
 ### silver.clima
 
@@ -484,6 +484,9 @@ Tipos y nulabilidad cotejados por SELECT con el catálogo de DW_INF432_Bala. El 
 | vuelos_bronze | INT | Sí | Vuelos del lote en Bronce | bronze.vuelo | COUNT(*). |
 | vuelos_silver | INT | Sí | Vuelos aceptados en Plata | silver.vuelo | COUNT(*). |
 | rechazados | INT | Sí | Exclusiones de vuelos por regla | etl.rechazo | COUNT(*) del run_id, incluye duplicados. |
+| rechazos_fuente | INT | Sí | Rechazos de calidad de fuentes | etl.rechazo_fuente | COUNT(*) del run_id con clasificación `calidad`. |
+| exclusiones_alcance | INT | Sí | Filas fuera del alcance definido | etl.rechazo_fuente | COUNT(*) del run_id con clasificación `alcance`. |
+| diagnosticos_fuente | INT | Sí | Faltantes o posiciones de formato diagnosticadas | etl.rechazo_fuente | COUNT(*) del run_id con clasificación `diagnostico`; no implica descarte. |
 | vuelos_gold | INT | Sí | Vuelos de Oro | gold.fact_vuelo | COUNT(*). |
 | aeropuertos_bronze | INT | Sí | Filas del catálogo extractado | bronze.aeropuerto | COUNT(*). |
 | clima_bronze | INT | Sí | Líneas mensuales por estación y elemento | bronze.clima | COUNT(*). |
@@ -510,6 +513,22 @@ Tipos y nulabilidad cotejados por SELECT con el catálogo de DW_INF432_Bala. El 
 | run_id | BIGINT | No | Componente PK y FK a etl.carga | etl.carga.run_id | Identifica la ejecución de la regla. |
 | fila | BIGINT | No | Ordinal Bronce y componente PK | bronze.pista.fila | Trazabilidad en el lote; no hay FK a una tabla de recambio. |
 | regla | VARCHAR(64) | No | Motivo de exclusión | silver.usp_pistas | clave_o_geometria_invalida o pista_duplicada. |
+
+### etl.rechazo_fuente
+
+| Columna | Tipo SQL | Nulo | Descripción | Origen inmediato | Regla o uso |
+|---|---|---|---|---|---|
+| rechazo_fuente_id | BIGINT | No | Identificador técnico | IDENTITY | PK de la evidencia de perfilado. |
+| run_id | BIGINT | No | Ejecución de carga | etl.carga.run_id | FK de control. |
+| fuente | VARCHAR(32) | No | OurAirports o NOAA | `etl.cargar.py` | Procedencia del registro. |
+| archivo | NVARCHAR(260) | No | Archivo de origen | Manifiesto | Trazabilidad del extracto. |
+| fila | BIGINT | No | Línea del archivo | Perfilador Python | Posición de la observación. |
+| clave_negocio | NVARCHAR(200) | Sí | Clave contextual de la regla | Perfilador Python | Estación/fecha, ID o código. |
+| valor_original | NVARCHAR(4000) | Sí | Valor que motivó la regla | Perfilador Python | No se corrige ni se publica como dato Oro. |
+| regla | VARCHAR(64) | No | Regla aplicada | Perfilador Python | Alcance, calidad o diagnóstico. |
+| motivo | NVARCHAR(500) | No | Explicación legible | Perfilador Python | Auditoría y conciliación. |
+| clasificacion | VARCHAR(16) | No | `calidad`, `alcance` o `diagnostico` | Perfilador Python | Separa descarte de alcance y faltante diagnóstico. |
+| procesado | DATETIME2(7) | No | Fecha de persistencia | SYSUTCDATETIME() | Evidencia de inserción. |
 
 ## Vistas de consumo de Oro
 

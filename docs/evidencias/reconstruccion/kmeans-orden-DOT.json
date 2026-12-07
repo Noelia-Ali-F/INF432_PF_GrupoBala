@@ -1,0 +1,26 @@
+{
+  "base_prueba": "DW_INF432_Bala_PruebaETL",
+  "entradas_coincidentes_por_clave_DOT": 190,
+  "run_ids": [
+    "69a134d9-4127-4af0-8074-6ce688a65d44",
+    "17048d04-b4ca-4db0-86b1-b80a766ddd25"
+  ],
+  "metricas_iguales": 11,
+  "rutas_iguales": 190,
+  "metricas_version_orden_DOT": {
+    "estabilidad_ari_media": 0.9865119178447785,
+    "estabilidad_ari_min": 0.9783957751738118,
+    "k": 2.0,
+    "rutas": 190.0,
+    "silueta_k2": 0.4270146924810327,
+    "silueta_k3": 0.35469854131113854,
+    "silueta_k4": 0.3636423671415185,
+    "silueta_k5": 0.35807358886555324,
+    "silueta_k6": 0.2699366229131107,
+    "silueta_k7": 0.28813236472383424,
+    "silueta_k8": 0.25698391332698256
+  },
+  "tolerancia_relativa": 1e-08,
+  "tolerancia_absoluta": 1e-09,
+  "nota": "Solo se escribieron las dos nuevas ejecuciones de minería en la base de prueba."
+}

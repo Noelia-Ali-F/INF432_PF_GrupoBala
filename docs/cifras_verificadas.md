@@ -8,7 +8,7 @@
 | Vuelos SLC en enero de 2022, réplica | 18.221 | evidencias/fuentes-historia.json |
 | Códigos de extremo de vuelo con referencia única, muestra de mayo de 2019 | 38.236 / 38.236 | evidencias/perfil-muestra.json |
 
-Las cifras de extracción anteceden a las pruebas de conciliación del DW.
+Las cifras de extracción corresponden a extractos `CSVWithNames` que conservan los terminadores `FixedString`; Plata los normaliza. El manifiesto actualizado registra la consulta y los SHA-256 reales de la extracción aislada.
 ## Data warehouse verificado
 
 | Indicador | Medición | Evidencia |
@@ -23,6 +23,9 @@ Las cifras de extracción anteceden a las pruebas de conciliación del DW.
 | Hechos y dimensiones operativos | 5 y 13 | evidencias/pruebas-sql.log |
 | Detalles positivos de causas e interrupciones | 115.680 y 10.858 | evidencias/pruebas-sql.log |
 | Registros de clima Bronce, observaciones Plata, días Oro | 576, 17.290 y 1.096 | evidencias/cargas.jsonl |
+| Rechazos de calidad de fuente por carga | 3 QFLAG + 239 centinelas NOAA = 242 | evidencias/reconstruccion/r2r3-control-20261207.log |
+| Exclusiones de alcance por carga | 53.635 país + 30.789 IATA + 18.186 líneas NOAA = 102.610 | evidencias/reconstruccion/r2r3-control-20261207.log |
+| Diagnósticos de fuente por carga | 56 elevaciones + 324 rellenos calendario = 380 | evidencias/reconstruccion/r2r3-control-20261207.log |
 | Aeropuertos de referencia Bronce | 2.059 | evidencias/cargas.jsonl |
 | Aeropuertos Oro con referencia IATA y coordenadas | 102 / 102 | evidencias/pruebas-sql.log |
 | Extremos de vuelo con referencia IATA y coordenadas | 1.302.102 / 1.302.102 | evidencias/pruebas-sql.log |
@@ -62,14 +65,27 @@ k-means identificó un grupo de 57 rutas con atraso medio por ruta de 17,40 % y 
 
 ## Controles adicionales y reproducción independiente
 
-Dos cargas nuevas en DW_INF432_Bala_PruebaETL, desde una base inicialmente inexistente y con los extractos procesados originales. Los 34 conteos por tabla y ejecución están en evidencias/reconstruccion/tablas-carga-1.csv y tablas-carga-2.csv. Las únicas filas que aumentaron entre las dos cargas fueron las de etl.carga, de 1 a 2. Las cinco medidas aditivas conciliadas, sus poblaciones y los conteos por regla están en evidencias/reconstruccion/medidas-cargas.csv y evidencias/reconstruccion/rechazos-cargas.csv. La bitácora completa se conserva en el ZIP de evidencias del grupo y corresponde al aporte de documentación de Walter.
+Dos cargas nuevas en `DW_INF432_Bala_R2R3_Prueba_20261207_v2`, desde una base inicialmente inexistente y con extractos regenerados. Los conteos completos y el perfil por regla están en `evidencias/reconstruccion/r2r3-cargas-20261207.log` y `r2r3-control-20261207.log`. Las evidencias históricas de `DW_INF432_Bala_PruebaETL` se conservan como antecedente y no se presentan como la nueva ejecución.
 
 | Control | Medición | Evidencia |
 |---|---:|---|
 | Aeropuertos de alcance Bronce y Plata | 2.059 y 2.059 | evidencias/perfil_reglas.log |
-| Observaciones climáticas potenciales | 17.856 posiciones; 324 fechas de relleno, 3 banderas Q, 239 centinelas y 17.290 válidas | evidencias/perfil_reglas.log |
+| Observaciones climáticas potenciales | 17.856 posiciones; 324 fechas de relleno, 3 banderas Q, 239 centinelas y 17.290 válidas | evidencias/reconstruccion/r2r3-control-20261207.log |
 | Observaciones climáticas en la ventana operativa | 6.575; 10.715 registros Plata fuera de ventana | evidencias/perfil_reglas.log |
-| Elevaciones vacías de OurAirports | 56 ceros de conversión en el original y 56 nulos en la prueba corregida | evidencias/reconstruccion/comparacion-reproduccion.json |
+| Elevaciones vacías de OurAirports | 56 nulos conservados en Plata en la prueba corregida; los datos históricos de la base operativa no se modifican | evidencias/reconstruccion/r2r3-control-20261207.log, auditoria_final/VERIFICACION_R2_R3_20261207.md |
 | Minería preservada en recarga aislada | 5 de 5 tablas con SHA-256 completo idéntico | evidencias/reconstruccion/huellas-mineria-antes.json y huellas-mineria-despues.json |
 
-La repetición de los notebooks históricos reprodujo los 78 pronósticos, las 52.919 predicciones del árbol y las 190 asignaciones de k-means por clave DOT. Seis métricas de sensibilidad de k-means variaron al cambiar el orden asignado a las claves sustitutas de ruta. El notebook de k-means ahora ordena por los identificadores DOT de origen y destino. Las 190 entradas en ese orden coincidieron entre bases. Dos ejecuciones adicionales en la base de prueba coincidieron en las 11 métricas y 190 asignaciones, con k=2, silueta 0.4270 y ARI medio 0.9865. El notebook y los resultados históricos se conservaron; las dos ejecuciones adicionales solo están en la base de prueba. Comparación por salida en evidencias/reconstruccion/comparacion-reproduccion.json.
+## Conciliación operativa frente a reconstrucción R2/R3
+
+| Control | Resultado real | Evidencia |
+|---|---:|---|
+| Dimensiones y hechos comparados | 13 dimensiones y 5 hechos; mismas cantidades de filas | evidencias/reconstruccion/r2r3-gold-compare-20261207.json |
+| Consultas C1–C8 | 8/8 con filas y SHA-256 normalizado iguales | evidencias/reconstruccion/r2r3-queries-compare-20261207.json |
+| Pronósticos | 78, hash igual | evidencias/reconstruccion/r2r3-model-compare-20261207.json |
+| Árbol de decisión | 52.919 predicciones, hash igual | evidencias/reconstruccion/r2r3-model-compare-20261207.json |
+| K-means | 190 rutas y k=2 en ambas; etiquetas 0/1 sensibles al ajuste | evidencias/reconstruccion/r2r3-model-compare-20261207.json |
+| Estructura operativa R2/R3 | `etl.rechazo_fuente`, índice y procedimiento instalados; 0 filas históricas retroinsertadas | evidencias/reconstruccion/r2r3-backup-operativa-20261207.md |
+| Catálogo físico corregido | 35 tablas, 257 columnas, 10 procedimientos, 27 FK y 48 índices | evidencias/reconstruccion/r2r3-catalogo-20261207.json |
+| Reglas de aeropuertos | Caso controlado: 2 claves inválidas y 1 duplicado adicional; cargas reales: 0 y 0 | evidencias/reconstruccion/r2r3-airport-rules-20261207.json |
+
+Las copias temporales de los cuatro notebooks se ejecutaron en la base R2/R3 y reprodujeron 78 pronósticos, 52.919 predicciones del árbol y 190 segmentos de k-means, con 5 ejecuciones y 40 métricas persistidas en Oro. Seis métricas de sensibilidad de k-means pueden variar con el orden de claves sustitutas; la diferencia queda documentada y no altera las 190 rutas ni k=2. Comparación y salida completa: `evidencias/reconstruccion/r2r3-mineria-20261207.log`.

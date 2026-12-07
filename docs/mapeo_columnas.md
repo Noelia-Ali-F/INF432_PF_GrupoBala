@@ -1,22 +1,22 @@
 # Mapeo de columnas · de las fuentes a Oro
 
-La columna de origen identifica el contrato de la fuente y la de Bronce identifica el nombre físico conservado por el ETL. En vuelos, el origen analítico es el extracto mensual CSV de la réplica ClickHouse de BTS. El ZIP original de enero de 2022 se usó para contraste. En OurAirports se utiliza una proyección de los CSV. En NOAA se conserva la línea completa de ancho fijo. Véanse `docs/evidencias/fuentes-historia.json` y `etl/fuentes.py` para la proyección y el alcance exactos.
+La columna de origen identifica el contrato de la fuente y la de Bronce identifica el nombre físico conservado por el ETL. En vuelos, el origen analítico es el extracto mensual CSV de la réplica ClickHouse de BTS. El ZIP original de enero de 2022 se usó para contraste. La consulta conserva los `FixedString` tal como llegan; la eliminación de terminadores NUL ocurre en Plata. En OurAirports se utiliza una proyección de los CSV. En NOAA se conserva la línea completa de ancho fijo. Véanse `docs/evidencias/fuentes-historia.json` y `etl/fuentes.py` para la proyección y el alcance exactos.
 
 ## BTS Reporting Carrier On-Time Performance
 
 | Origen BTS | Bronce `vuelo` | Plata `vuelo` | Regla de Plata | Consumo en Oro |
 |---|---|---|---|---|
 | FlightDate | FlightDate | fecha | `TRY_CONVERT(date, ..., 23)`; se excluye si no convierte. | `dim_fecha.fecha`, `fact_vuelo.fecha_key`, vigencia de aerolínea, prioridad de referencia aeroportuaria y ventana de clima. |
-| Reporting_Airline | Reporting_Airline | aerolinea | `TRIM`, mayúsculas y blanco a nulo; se excluye si queda nulo. | `dim_aerolinea.codigo` y `fact_vuelo.aerolinea_key` a fecha de vuelo. |
+| Reporting_Airline | Reporting_Airline | aerolinea | `TRIM(NCHAR(0) FROM ...)`, mayúsculas y blanco a nulo; se excluye si queda nulo. | `dim_aerolinea.codigo` y `fact_vuelo.aerolinea_key` a fecha de vuelo. |
 | DOT_ID_Reporting_Airline | DOT_ID_Reporting_Airline | aerolinea_dot | `TRY_CONVERT(int)`; se excluye si queda nulo. | `dim_aerolinea.dot_id` y detección SCD2. |
 | IATA_CODE_Reporting_Airline | IATA_CODE_Reporting_Airline | aerolinea_iata | `TRIM`, mayúsculas y blanco a nulo. | `dim_aerolinea.iata` y detección SCD2. |
 | Flight_Number_Reporting_Airline | Flight_Number_Reporting_Airline | numero | `TRIM` y blanco a nulo; se excluye si queda nulo. | `fact_vuelo.numero` (identificador degenerado). |
 | OriginAirportID | OriginAirportID | origen_id | `TRY_CONVERT(int)`; debe ser positivo. | `dim_aeropuerto.dot_id` en rol origen, `fact_vuelo.origen_key`, `dim_ruta.origen_dot`. |
-| Origin | Origin | origen | `TRIM` y mayúsculas; código no vacío. | `dim_aeropuerto.iata`, `dim_ruta.origen`; cruce con OurAirports. |
+| Origin | Origin | origen | `TRIM(NCHAR(0) FROM ...)` y mayúsculas; código no vacío. | `dim_aeropuerto.iata`, `dim_ruta.origen`; cruce con OurAirports. |
 | OriginCityName | OriginCityName | origen_ciudad | `TRIM`, conserva texto. | `dim_aeropuerto.ciudad` para el rol de origen y respaldo de `nombre` cuando la referencia no tiene nombre. |
 | OriginState | OriginState | origen_estado | `TRIM` y mayúsculas. | `dim_aeropuerto.estado` para el rol de origen. |
 | DestAirportID | DestAirportID | destino_id | `TRY_CONVERT(int)`; debe ser positivo. | `dim_aeropuerto.dot_id` en rol destino, `fact_vuelo.destino_key`, `dim_ruta.destino_dot`. |
-| Dest | Dest | destino | `TRIM` y mayúsculas; código no vacío. | `dim_aeropuerto.iata`, `dim_ruta.destino`; cruce con OurAirports. |
+| Dest | Dest | destino | `TRIM(NCHAR(0) FROM ...)` y mayúsculas; código no vacío. | `dim_aeropuerto.iata`, `dim_ruta.destino`; cruce con OurAirports. |
 | DestCityName | DestCityName | destino_ciudad | `TRIM`, conserva texto. | `dim_aeropuerto.ciudad` para el rol de destino y respaldo de `nombre` cuando la referencia no tiene nombre. |
 | DestState | DestState | destino_estado | `TRIM` y mayúsculas. | `dim_aeropuerto.estado` para el rol de destino. |
 | CRSDepTime | CRSDepTime | salida | Blanco a nulo y `TRY_CONVERT(smallint)`; rango 0000–2400 con minutos 00–59. | `fact_vuelo.salida`, `fact_vuelo.hora_key`; 2400 se asigna a la hora 0 del día informado. |
@@ -24,7 +24,7 @@ La columna de origen identifica el contrato de la fuente y la de Bronce identifi
 | ArrTime | ArrTime | llegada_real (temporal) | Blanco a nulo y `TRY_CONVERT(smallint)`; sólo se usa al validar el retraso. | Sin columna física. Contribuye a decidir si `fact_vuelo.retraso` tiene un valor evaluable. |
 | ArrDelay | ArrDelay | retraso | Blanco a nulo, decimal(10,2) y después smallint. Se usa si no hubo cancelación ni desvío, hay llegada real y se cumple `llegada_real <> 0 OR retraso <> 0`. | `fact_vuelo.retraso`, `vw_fact_vuelo.evaluable`, `vw_fact_vuelo.atrasado` y filtro de `fact_retraso_causa`. |
 | Cancelled | Cancelled | cancelado | Blanco a nulo, decimal(3,2), int y, tras exigir 0 o 1, bit. | `dim_estado_vuelo.cancelado`, `fact_vuelo.estado_key`, elegibilidad de llegada y filtro/motivo de interrupción. |
-| CancellationCode | CancellationCode | motivo | `TRIM` y blanco a nulo. | En cancelados busca `dim_motivo_cancelacion.codigo`; `fact_interrupcion.motivo_key` queda en -1 sin coincidencia. |
+| CancellationCode | CancellationCode | motivo | `TRIM(NCHAR(0) FROM ...)` y blanco a nulo. | En cancelados busca `dim_motivo_cancelacion.codigo`; `fact_interrupcion.motivo_key` queda en -1 sin coincidencia. |
 | Diverted | Diverted | desviado | Blanco a nulo, decimal(3,2), int y, tras exigir 0 o 1, bit. | `dim_estado_vuelo.desviado`, `fact_vuelo.estado_key`, elegibilidad de llegada y presencia de interrupción. |
 | Distance | Distance | distancia | Blanco a nulo, decimal(10,2) y después smallint; millas positivas. | `fact_vuelo.distancia` y `fact_vuelo.banda_key`. |
 | CarrierDelay | CarrierDelay | causa_aerolinea | Blanco a nulo, decimal(10,2) y después smallint, en minutos. | Detalle del vuelo en `fact_retraso_causa.minutos`, causa 1 si aplica. |
@@ -45,7 +45,7 @@ El filtro de alcance exige origen o destino SLC. Plata registra una exclusión p
 | name | name | nombre | `TRIM`, conserva texto Unicode. | `dim_aeropuerto.nombre`, con ciudad BTS de respaldo si falta la referencia. |
 | latitude_deg | latitude_deg | lat | `TRY_CONVERT(decimal(9,6))`, grados decimales. | `dim_aeropuerto.lat`. |
 | longitude_deg | longitude_deg | lon | `TRY_CONVERT(decimal(9,6))), grados decimales. | `dim_aeropuerto.lon`. |
-| elevation_ft | elevation_ft | elevacion | `TRIM`, blanco a NULL y después `TRY_CONVERT(int)`, en pies. La versión inicial convertía un blanco en 0; la corrección conserva la ausencia en la reconstrucción aislada. | `dim_aeropuerto.elevacion`. |
+| elevation_ft | elevation_ft | elevacion | `TRIM`, blanco a `NULL` y después `TRY_CONVERT(int)`, en pies. Las 56 ausencias se conservan como diagnóstico y no se imputan. | `dim_aeropuerto.elevacion`. |
 | iso_country | iso_country | pais | Conserva código del extracto. | `dim_aeropuerto.pais`. |
 | iso_region | iso_region | region | Conserva código del extracto. | `dim_aeropuerto.region`. |
 | municipality | municipality | municipio | `TRIM`, conserva texto Unicode. | Se conserva en Plata; `dim_aeropuerto.ciudad` procede de BTS. |
