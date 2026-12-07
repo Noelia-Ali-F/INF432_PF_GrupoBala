@@ -5,7 +5,7 @@
     "x": 659,
     "y": 217,
     "width": 605,
-    "height": 158,
+    "height": 220,
     "z": 13,
     "tabOrder": 13
   },
@@ -18,7 +18,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Perfil medio por grupo'"
+                  "Value": "'Perfil medio por perfil de riesgo'"
                 }
               }
             }
@@ -38,7 +38,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Perfil medio por grupo'"
+                  "Value": "'Perfil medio por perfil de riesgo'"
                 }
               }
             },
@@ -65,11 +65,11 @@
                       "Entity": "Segmentos"
                     }
                   },
-                  "Property": "grupo"
+                  "Property": "perfil_riesgo"
                 }
               },
-              "queryRef": "Segmentos.grupo",
-              "nativeQueryRef": "grupo"
+              "queryRef": "Segmentos.perfil_riesgo",
+              "nativeQueryRef": "perfil_riesgo"
             },
             {
               "field": {

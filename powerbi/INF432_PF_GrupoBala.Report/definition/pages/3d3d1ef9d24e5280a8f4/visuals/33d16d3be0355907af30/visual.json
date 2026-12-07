@@ -5,7 +5,7 @@
     "x": 16,
     "y": 662,
     "width": 1248,
-    "height": 49,
+    "height": 95,
     "z": 9,
     "tabOrder": 9
   },
@@ -18,7 +18,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evaluación fija de 13 semanas desde el 27/12/2021. El horizonte futuro parte del 28/03/2022. Los límites muestran intervalos del 95 %.'"
+                  "Value": "'Evaluación fija de 13 semanas desde el 27/12/2021. El horizonte futuro parte del 28/03/2022. Los límites muestran intervalos del 95 %. La referencia estacional se reporta como N/A para este corte.'"
                 }
               }
             }
@@ -68,7 +68,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Evaluación fija de 13 semanas desde el 27/12/2021. El horizonte futuro parte del 28/03/2022. Los límites muestran intervalos del 95 %.",
+                    "value": "Evaluación fija de 13 semanas desde el 27/12/2021. El horizonte futuro parte del 28/03/2022. Los límites muestran intervalos del 95 %. La referencia estacional se reporta como N/A para este corte. ARIMA obtuvo el menor error en la prueba histórica; use el pronóstico central para planificación y los límites superiores como apoyo para contingencias, previa validación con datos recientes.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

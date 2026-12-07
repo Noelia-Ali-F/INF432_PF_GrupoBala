@@ -5,7 +5,7 @@
     "x": 16,
     "y": 217,
     "z": 12,
-    "height": 434,
+    "height": 630,
     "width": 633,
     "tabOrder": 12
   },
@@ -42,11 +42,11 @@
                       "Entity": "Segmentos"
                     }
                   },
-                  "Property": "grupo"
+                  "Property": "perfil_riesgo"
                 }
               },
-              "queryRef": "Segmentos.grupo",
-              "nativeQueryRef": "grupo"
+              "queryRef": "Segmentos.perfil_riesgo",
+              "nativeQueryRef": "perfil_riesgo"
             }
           ]
         },

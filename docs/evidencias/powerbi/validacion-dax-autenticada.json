@@ -1,5 +1,5 @@
 {
-  "connection": "PBIDesktop-INF432_PF_GrupoBala-54030",
+  "connection": "PBIDesktop-INF432_PF_GrupoBala_Informes-59661",
   "readOnly": true,
   "queries": {
     "operacion": {"vuelos":651051,"evaluables":640193,"puntuales":559195,"a15":0.873478779055691,"cancelaciones":9683,"tasa":0.014872874782467118,"desvios":1175},
@@ -7,9 +7,11 @@
     "pronostico": [{"modelo":"ARIMA","rmse":100.08945191374482,"mape":0.01915884488084011,"cobertura":1},{"modelo":"Prophet","rmse":1360.9230765929622,"mape":0.32510481153015564,"cobertura":0.15384615384615385},{"modelo":"Referencia","rmse":231.47187900311079,"mape":0.04744499388314417,"cobertura":null}],
     "arbol": {"predicciones":52919,"auc":0.6201259137390769,"precision":0.2530234968901175,"sensibilidad":0.36958990536277603,"balance":0.5887043628249626},
     "rutas": [{"grupo":"Grupo 0","rutas":133},{"grupo":"Grupo 1","rutas":57}],
+    "perfil_semantico": [{"grupo":"Grupo 0","perfil":"Menor riesgo relativo","rutas":133},{"grupo":"Grupo 1","perfil":"Mayor riesgo relativo","rutas":57}],
     "kmeans": {"rutas":190,"k":2,"silueta":0.4270146924810327,"ari":0.9865183790601428,"minimo":0.956959706959707},
     "clima": [{"grupo":"Sin nieve","vuelos":605426,"cancelaciones":8190,"tasa":0.013527664817830751},{"grupo":"Con nieve","vuelos":44985,"cancelaciones":1486,"tasa":0.03303323329998888},{"grupo":"Sin medición","vuelos":640,"cancelaciones":7,"tasa":0.0109375}],
     "pistas": {"instalaciones":6,"area":5779099,"c8":5773650,"abiertas":5039700}
   },
-  "reconciliation": "Los ocho resultados coinciden con los controles SQL documentados."
+  "reconciliation": "Los ocho resultados coinciden con los controles SQL documentados; la asignación semántica se validó en el modelo oficial corregido.",
+  "official_artifacts": {"pbix_sha256":"5F3042929EC4141C5D13DAF854A8AC0DA0F074384258B8DC8FE289DA8951A1C4","pdf_sha256":"3B9599EEE6E22BDB5E07DB0C80F9CE17A4E0910B5D7D83992B9AEBC473C7206E","pdf_pages":5}
 }

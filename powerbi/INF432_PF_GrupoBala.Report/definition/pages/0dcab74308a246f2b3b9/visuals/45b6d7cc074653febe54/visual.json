@@ -4,8 +4,8 @@
   "position": {
     "x": 16,
     "y": 38,
-    "width": 1100,
-    "height": 26,
+    "width": 1248,
+    "height": 32,
     "z": 1,
     "tabOrder": 1
   },
@@ -18,7 +18,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'¿Cuánto tráfico atendió SLC y cómo cambió la puntualidad?'"
+                  "Value": "'¿Cuánto tráfico atendió SLC y cómo cambió la puntualidad? · Periodo 2019-04 a 2022-03'"
                 }
               }
             }
@@ -68,7 +68,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "¿Cuánto tráfico atendió SLC y cómo cambió la puntualidad?",
+                    "value": "¿Cuánto tráfico atendió SLC y cómo cambió la puntualidad? · Periodo 2019-04 a 2022-03",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

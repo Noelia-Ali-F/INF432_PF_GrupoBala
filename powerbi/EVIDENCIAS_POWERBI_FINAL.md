@@ -1,28 +1,49 @@
-# Evidencias Power BI — estado de entrega
+# Evidencias Power BI — cierre de Etapa 3
 
-## Archivos reales
+## Artefactos definitivos
 
-- El PBIX corregido de revisión interna pesa 10.760.442 bytes. La copia funcional anterior (10.755.600 bytes) figura en el historial del equipo como `backup/INF432_PF_GrupoBala_funcional_20261206.pbix`.
-- INF432_PF_GrupoBala_Informes.pdf fue exportado nuevamente desde el PBIP corregido en Desktop el 6 de diciembre de 2026 y tiene cinco páginas.
-- INF432_PF_GrupoBala.pbip, INF432_PF_GrupoBala.Report y INF432_PF_GrupoBala.SemanticModel son el editable local.
-- 01 a 05 son renders PNG reales del PDF exportado.
-- 06 es una captura real del modelo semántico abierto en Desktop.
-- 07 es una captura real de la vista DAX del mismo Desktop autenticado, realizada manualmente por Wilma Noelia Ali Fernandez. La consulta visible ejecuta las siete medidas principales y muestra sus resultados; las ocho consultas completas y su conciliación están en [validación DAX autenticada](../docs/evidencias/powerbi/validacion-dax-autenticada.json). SHA-256 de la captura distribuida: `2A40C5C9BAB1134D8A0EE440ABCC013F2760078D0E975B0725575DC20F1BFF17`.
+- **PBIX principal corregido:** `powerbi/INF432_PF_GrupoBala_Informes.pbix`. Tamaño: **10.754.154 bytes**. SHA-256: `5F3042929EC4141C5D13DAF854A8AC0DA0F074384258B8DC8FE289DA8951A1C4`. Se obtuvo desde el PBIP corregido, se reabrió y se comprobó en Power BI Desktop; el PBIX original previo se conserva fuera del repositorio con el SHA `ED0540E20D88AB28A913948E768835FB65C7732120A63855038A8E7590F3AFC4`.
+- **PDF exportado desde el PBIX corregido:** `powerbi/INF432_PF_GrupoBala_Informes.pdf`, 5 páginas, 544.005 bytes, SHA-256 `3B9599EEE6E22BDB5E07DB0C80F9CE17A4E0910B5D7D83992B9AEBC473C7206E`.
+- **Editable:** `INF432_PF_GrupoBala.pbip`, `INF432_PF_GrupoBala.Report` y `INF432_PF_GrupoBala.SemanticModel`. La validación PBIR terminó con 0 errores; en la comprobación local final se registraron 9 advertencias, todas por esquemas JSON remotos no descargables.
 
-## Correcciones cuantitativas
+## Validación del modelo y conexión
 
-C8 sigue la consulta oficial con segundo extremo. Por eso el total es 5.773.650 ft². El área C8 abierta es 5.039.700 ft² porque excluye la pista cerrada 14/32 de 733.950 ft². La diferencia no es una inconsistencia del modelo.
+- 17 tablas, 19 relaciones activas y 53 medidas DAX.
+- Modo Import; las particiones consultan exclusivamente `gold` de `DW_INF432_Bala` mediante conexión local de solo lectura.
+- El modelo real fue inspeccionado en Power BI Desktop y sus cifras se conciliaron con SQL Server.
 
-K-means usa el run operativo 6c543741-c1a4-4665-b0a4-5accae64c68b con min_evaluables = 100. Sus 190 rutas suman 650.695 vuelos. Los 356 vuelos restantes pertenecen a rutas dirigidas que no pasan el umbral y no se deben mezclar con el total de operación.
+| Indicador | SQL | DAX | Estado |
+|---|---:|---:|---|
+| Vuelos programados | 651.051 | 651.051 | Coincide |
+| Llegadas evaluables | 640.193 | 640.193 | Coincide |
+| Llegadas puntuales | 559.195 | 559.195 | Coincide |
+| A15 | 87,3478779 % | 87,3478779 % | Coincide |
+| Cancelaciones | 9.683 | 9.683 | Coincide |
+| Tasa de cancelación | 1,4872875 % | 1,4872875 % | Coincide |
+| Desvíos | 1.175 | 1.175 | Coincide |
 
-## Alcance y limitación del formato
+La consulta de meses devuelve 36 períodos, de `2019-04` a `2022-03`. La página 1 muestra la serie completa en el lienzo refluido; la cobertura del rango se verifica además con DAX.
 
-El PBIX corregido fue guardado manualmente y sincronizado como `powerbi/INF432_PF_GrupoBala.pbix` (06/12/2026 19:07; 10.760.442 bytes). Su SHA-256 es AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB y coincide con el PBIX oficial incluido en el ZIP. La copia auxiliar _Corregido.pbix tiene un hash distinto. Las cinco páginas exportadas muestran `->`, los dos grupos de K-means, las seis instalaciones, C8 abierto (5.039.700 ft²) y C8 total (5.773.650 ft²); el eje mensual contiene los 36 meses. Permanecen documentados tres detalles visuales menores del PDF: desplazamiento horizontal de gráficos históricos, inventario parcialmente visible y título Prophet recortado.
+## Capturas auténticas
 
-Asistencia de IA: Codex construyó el PBIP/PBIR/TMDL, medidas DAX, controles y documentación. Las cifras provienen de Gold y de las ejecuciones documentadas. No se han modificado SQL Server, ETL, notebooks ni GitHub.
+- `01_resumen_operacion.png` a `05_revision_rutas.png` son renders PNG de las cinco páginas del PDF recién exportado desde el PBIX definitivo.
+- `06_modelo_semantico.png` es la captura auténtica del modelo semántico.
+- `07_validacion_dax_sql.png` es la captura auténtica de la consulta DAX realizada manualmente por Wilma Noelia Ali Fernandez; su SHA documentado es `2A40C5C9BAB1134D8A0EE440ABCC013F2760078D0E975B0725575DC20F1BFF17`.
 
-## Revisión documental para la entrega de Walter
+SHA-256 de los cinco renders regenerados desde el PDF final: `01_resumen_operacion.png` `EAFB497217BA98495B2A22CCDBD90009414732DB923E5E204C925F47B029F0B2`; `02_puntualidad_contingencia.png` `4AB0A10A67E43288B1FA65C2F97416FE4B4F7C73A4C73896AF87EEDA06672350`; `03_pronostico_semanal.png` `A5131DFD34E788A9EAA2FB238BCC735EACB450F42B8CF61C2A2E9559E5FA9DD2`; `04_operacion_invernal.png` `B888E1A28BE3BAA60CBAD92A0D6607290CA06B6A88B64358F873C91F356004D5`; `05_revision_rutas.png` `7E9FC41276E2FCC73567CF660D3CA0DFAE80AAB27C87B05EF98C7372049D3D12`.
 
-Con asistencia de Codex se cotejaron los ocho grupos de resultados guardados de DAX con los [controles SQL](../docs/evidencias/powerbi/controles-sql.txt). Coinciden dentro de la precisión decimal de las exportaciones. La revisión estática del PBIP confirmó cinco páginas, 17 tablas con particiones en modo Importación, 19 relaciones, 53 medidas y referencias SQL al esquema `gold`.
+Las capturas pobladas y el PDF proceden del PBIX Import final reabierto tras la última corrección; PBIP/PBIR queda como definición editable validada estructuralmente, no como sustituto de la evidencia poblada del PBIX.
 
-[Captura original de la consulta DAX de Wilma Noelia Ali Fernandez](07_validacion_dax_sql.png). Se conservan el archivo y el SHA-256 originales.
+La revisión visual confirmó KPI, 36 meses (`2019-04`–`2022-03`) con etiquetas mensuales visibles, las aerolíneas con datos en el alcance operativo, ambos grupos de K-means en la leyenda y dispersión, las seis instalaciones de pistas, las cuatro filas climáticas y las tarjetas de área total del inventario (5.779.099 ft²) y C8 total (5.773.650 ft²). El valor C8 abierto (5.039.700 ft²) figura en el control guardado y en el modelo. El panel ARIMA muestra el título `Intervalo ARIMA (95 %)` y las tres series completas; la referencia estacional se identifica como N/A en la nota de la página. La página Rutas explica Grupo 0/Grupo 1 y diferencia el promedio simple 12,04 % de la tasa global 12,65 %. Permanecen limitaciones de presentación no numéricas: las tablas detalladas conservan desplazamiento interno.
+
+La corrección semántica de K-means no depende del número del grupo: el menor atraso relativo se presenta como **Menor riesgo relativo (133 rutas)** y el mayor atraso relativo como **Mayor riesgo relativo (57 rutas)**. La prueba se realizó en las dos copias aisladas antes de reemplazar el PBIX oficial y se confirmó nuevamente en el modelo oficial abierto.
+
+## Trazabilidad y límites
+
+Las consultas M efectivas de `Ruta` y `Segmentos` usan `->` ASCII; K-means conserva sus 190 rutas y su `run_id`; la diferencia frente al total de vuelos se debe al umbral de evaluables documentado. Se distinguen los siete KPI conciliados en el cierre reciente de los ocho controles históricos, sin atribuir una prueba no ejecutada. No se modificaron SQL Server, ETL, notebooks, resultados históricos, informe técnico, diapositivas ni GitHub durante este cierre. La limitación de licencia/redistribución BTS permanece documentada en la auditoría integral.
+
+Asistencia de IA: Codex apoyó la edición PBIR/PBIP, controles y documentación; las cifras proceden de Gold, SQL Server y el modelo Power BI real. No se simularon resultados ni capturas.
+
+## Revisión para el PR de Walter
+
+El cotejo con asistencia de Codex confirmó los hashes del paquete, el PDF de cinco páginas, las 53 fórmulas documentadas frente a TMDL y la navegación por las cinco páginas con los datos importados. Los resultados DAX y SQL corresponden a las ejecuciones guardadas del equipo. El PBIX corregido se conserva localmente mientras está pendiente la confirmación de redistribución. El PBIX ya presente en GitHub es la edición anterior de 10.760.442 bytes, con SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.

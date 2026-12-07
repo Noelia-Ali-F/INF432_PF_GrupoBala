@@ -5,7 +5,7 @@
     "x": 446,
     "y": 216,
     "z": 13,
-    "height": 209,
+    "height": 520,
     "width": 396,
     "tabOrder": 13
   },
@@ -79,7 +79,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Puntualidad por aerolínea'"
+                  "Value": "'Puntualidad por aerolínea · todas las aerolíneas con datos'"
                 }
               }
             },
@@ -87,6 +87,28 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
