@@ -115,4 +115,7 @@ El histórico termina en marzo de 2022. La selección de SLC, período y columna
 
 ## Uso de IA
 
-El equipo utilizó Claude para el borrador de contexto y diseño, Codex para asistencia en implementación, documentación y validaciones, y ChatGPT para revisión documental. Las cifras se apoyan en resultados y evidencias del proyecto. La captura DAX definitiva fue realizada manualmente por Wilma Noelia Ali Fernandez. El informe detalla el alcance de la asistencia.
+El equipo utilizó Claude como herramienta de apoyo para el análisis, la planificación y el diseño del proyecto, y Codex como asistente para la implementación, documentación y validación técnica. ChatGPT se utilizó como apoyo en la revisión documental.
+
+
+Los resultados presentados se sustentan en datos reales, consultas SQL, métricas de los algoritmos y evidencias de validación del proyecto. El informe técnico detalla el alcance del uso de estas herramientas.
