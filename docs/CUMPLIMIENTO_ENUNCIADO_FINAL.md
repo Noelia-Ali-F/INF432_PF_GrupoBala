@@ -10,21 +10,21 @@ Fecha de revisión: 07/12/2026. La fuente de autoridad es `Referencias/INF432_PF
 
 | ID y fuente oficial | Requisito obligatorio | Evidencia comprobada | Estado inicial | Corrección o verificación | Estado final | Impacto o salvedad |
 |---|---|---|---|---|---|---|
-| R1, `5 p. 4 y Anexo B | Al menos tres decisiones, con decisor, frecuencia, KPI con fórmula, pregunta analítica, datos Oro y técnica. Cada algoritmo y página debe apuntar a una fila. | `docs/decisiones.md`, `docs/arquitectura_fase2.md`, informe y diapositiva 4. | Implementado | Se cotejaron D1–D4 con las consultas, notebooks y páginas. | CUMPLE | La aprobación del tema del Anexo A no aparece como aceptación docente publicada. |
-| R2, `5 p. 4 y `3 | Base propia en SQL Server, esquemas Bronce/Plata/Oro/control. Cada fuente llega a Bronce por procedimiento y sin limpieza. | `sql/00_base_y_esquemas/`, `sql/01_bronze/`, `sql/instalar.sql`, `docs/evidencias/cargas.jsonl`, `docs/mapeo_columnas.md`. | Implementado | Se verificaron cuatro procedimientos de Bronce y la separación de selección previa, extracción y transformación. | CUMPLE CON SALVEDAD | SLC, período y proyección se seleccionan antes de Bronce. C-07 permanece abierto hasta confirmación docente. |
+| R1, `5 p. 4` y Anexo B | Al menos tres decisiones, con decisor, frecuencia, KPI con fórmula, pregunta analítica, datos Oro y técnica. Cada algoritmo y página debe apuntar a una fila. | Informe técnico §2.1 y Tabla 2, `docs/INF432_PF_GrupoBala_Anexo_A.docx/.pdf`, `docs/arquitectura_fase2.md`. | Implementado | Se cotejaron D1–D4 con las consultas, notebooks y páginas; la ficha oficial quedó estructurada y sin aprobación inventada. | CUMPLE | La aprobación del tema del Anexo A todavía no aparece como aceptación docente publicada. |
+| R2, `5 p. 4` y §3 | Base propia en SQL Server, esquemas Bronce/Plata/Oro/control. Cada fuente llega a Bronce por procedimiento y sin limpieza. | `sql/00_base_y_esquemas/`, `sql/01_bronze/`, `sql/instalar.sql`, `docs/evidencias/cargas.jsonl`, `docs/mapeo_columnas.md`, `docs/auditoria_final/VERIFICACION_CRITERIO_C07.md`. | Implementado | Se verificaron los procedimientos de Bronce y la separación de selección previa, extracción y transformación. | CUMPLE CON SALVEDAD | SLC, período y proyección se seleccionan antes de Bronce. C-07 queda documentado y pendiente de confirmación docente. |
 | R3, `5 p. 4 | Procedimiento de Plata, tipado, estandarización, duplicados con regla documentada, inválidos registrados y cifras de control. | `sql/02_silver/`, `docs/perfil_calidad.md`, `docs/evidencias/perfil_reglas.log`, `docs/evidencias/rechazos-cargas.csv`. | Implementado | Se revisaron reglas y rechazos de las dos cargas. | CUMPLE | Los ceros documentados son resultados verificados, no supuestos. |
 | R4, `5 p. 4 y Anexo B | Oro con grano, estrella, al menos un hecho y cuatro dimensiones, fecha generada, sustitutas, desconocido, FK, índices, carga reejecutable, SCD y diccionario. | `sql/03_gold/`, `docs/diccionario_datos.md`, `docs/evidencias/catalogo-columnas-oro.csv`, `docs/evidencias/indices-oro.csv`, `docs/evidencias/reconstruccion/`. | Implementado | Se cotejaron cinco hechos, trece dimensiones, 34 tablas físicas y 24 FK en Oro. | CUMPLE | El quinto hecho es inventario de pistas y respalda la decisión D4. |
 | R5, `5 p. 4 | Mínimo cinco consultas sobre Oro, con OLAP/subtotales y funciones de ventana, relacionadas con la matriz. | `sql/04_consultas/01_analiticas.sql`, `docs/evidencias/consultas-sql.log`, `docs/cifras_verificadas.md`. | Implementado | Se verificaron ocho consultas y sus resultados conservados. | CUMPLE | Los resultados son la instantánea histórica documentada. |
 | R6, `5 p. 4 y `5.1–5.2 | Prophet y ARIMA sobre la misma serie y prueba, más dos algoritmos distintos, con evaluación, interpretación, persistencia en Oro y descomposición. | `mineria/01_prophet.ipynb` a `04_kmeans.ipynb`, `mineria/requirements.txt`, `docs/evidencias/metricas-oro.csv`, `pronosticos-oro.csv`, `ejecuciones-modelos-oro.csv`, `docs/evidencias/reconstruccion/`. | Implementado | Se cotejaron 156 semanas, 13 semanas de prueba, 78 pronósticos totales, 52.919 predicciones y 190 segmentos. | CUMPLE CON SALVEDAD | La reconstrucción aislada registró seis diferencias de sensibilidad de K-means. El corte histórico termina en marzo de 2022. |
 | R7, `5 p. 4 y Anexo B | Power BI conectado solo a Oro, modelo estrella, DAX propio, cinco páginas, decisiones visibles, pronósticos y otros algoritmos. | `powerbi/INF432_PF_GrupoBala_Informes.pbix`, PDF, PBIP/PBIR/TMDL, `powerbi/MEDIDAS_DAX.md`, siete PNG, `docs/evidencias/powerbi/`. | Implementado | Se verificaron 17 tablas, 19 relaciones, 53 medidas, ocho controles DAX–SQL y el hash del PBIX publicado. | CUMPLE CON SALVEDAD | El PBIX Import ya está publicado. La licencia específica de cada descarga BTS no se confirmó de forma individual; no se encontró una prohibición demostrada. El PDF conserva tres limitaciones visuales menores. |
-| R8, `5 p. 4 | Cada decisión termina en respuesta, recomendación, impacto, puesta en marcha y monitoreo de cargas y modelos. | Informe `9, `docs/decisiones.md`, diapositivas 16–17. | Implementado | Se cotejaron recomendaciones D1–D4 y frecuencias documentadas. | CUMPLE | La efectividad real de las recomendaciones requiere seguimiento posterior al corte histórico. |
+| R8, `5 p. 4` | Cada decisión termina en respuesta, recomendación, impacto, puesta en marcha y monitoreo de cargas y modelos. | Informe técnico §9 y Tabla 24, Anexo A, diapositivas 16–17. | Implementado | Se cotejaron recomendaciones D1–D4 y frecuencias documentadas. | CUMPLE | La efectividad real de las recomendaciones requiere seguimiento posterior al corte histórico. |
 | R9, `5 p. 4 y Anexo B | Tres capas reconstruibles desde base vacía y notebooks ejecutables de principio a fin, con semillas y rutas relativas. | `docs/evidencias/reconstruccion/aislamiento.json`, `carga-1.log`, `carga-2.log`, `comparacion-reproduccion.json`, `mineria/`. | Implementado | Se verificaron evidencias de la base aislada, dos cargas y preservación por hashes. | CUMPLE CON SALVEDAD | La ejecución reproducible depende de una instancia aislada, insumos autorizados y versiones documentadas. Esta revisión no repitió la ejecución. |
 
 ## Lista oficial del Anexo B
 
 | Nº | Comprobación del enunciado | Estado | Evidencia o motivo |
 |---:|---|---|---|
-| 1 | Matriz con al menos tres decisiones, decisor, frecuencia y KPI | CUMPLE | `docs/decisiones.md` e informe. |
+| 1 | Matriz con al menos tres decisiones, decisor, frecuencia y KPI | CUMPLE | Informe técnico §2.1/Tabla 2 y `docs/INF432_PF_GrupoBala_Anexo_A.docx/.pdf`. |
 | 2 | Dos o más fuentes heterogéneas, APA y sin PII | CUMPLE CON SALVEDAD | BTS/ClickHouse, OurAirports y NOAA están citadas. La licencia individual de TranStats no está confirmada. |
 | 3 | Tres esquemas separados y procedimiento por capa | CUMPLE | Scripts de `sql/00` a `sql/03` y `sql/instalar.sql`. |
 | 4 | Bronce sin cambios, limpieza en Plata y rechazos registrados | CUMPLE CON SALVEDAD | La extracción se filtra antes de Bronce por alcance documentado. C-07 requiere confirmación docente. |
@@ -38,7 +38,7 @@ Fecha de revisión: 07/12/2026. La fuente de autoridad es `Referencias/INF432_PF
 | 12 | Cinco páginas, solo Oro y decisión por página | CUMPLE CON SALVEDAD | PDF, PBIX, PBIR y ocho conciliaciones verificadas. Se conserva la salvedad documental sobre licencia específica; las tres limitaciones visuales menores permanecen. |
 | 13 | Recomendación, impacto y monitoreo por decisión | CUMPLE | Informe, matriz y diapositivas. |
 | 14 | Reconstrucción aislada y notebooks de principio a fin | CUMPLE CON SALVEDAD | Evidencias históricas de la ejecución aislada. No se repitió en este cierre. |
-| 15 | Estructura, README, commits de todos y etiqueta `entrega-final` | PENDIENTE | Estructura, README e historial verificable de los tres integrantes. La etiqueta todavía no existe. |
+| 15 | Estructura, README, commits de todos y etiqueta `entrega-final` | EN CIERRE | Estructura, README e historial verificable de los tres integrantes están comprobados; la etiqueta se creará únicamente después de publicar el commit definitivo y verificar el clon limpio. |
 
 ## Rúbrica y posibles descuentos
 
@@ -74,7 +74,7 @@ Los descuentos oficiales incluyen ausencia de repositorio o acceso, etiqueta fue
 
 ## Nomenclatura
 
-No se encontró número de grupo asignado en el enunciado, la plantilla ni el contexto local. Se conserva `GrupoBala` sin inventar `G##`. Las rutas preparadas son `INF432_PF_GrupoBala_Informes.pbix`, `INF432_PF_GrupoBala_Informes.pdf`, `INF432_PF_GrupoBala_Informe.docx/.pdf`, `INF432_PF_GrupoBala_Bitacora_ETL.pdf` y `INF432_PF_GrupoBala_Diapositivas.pptx/.pdf`. Si el docente comunica un número, se debe aplicar el mismo reemplazo a todos esos nombres y a sus enlaces antes del commit.
+El identificador oficial utilizado por el grupo es `GrupoBala`; no existe un número G## adicional que deba inventarse o quedar pendiente. Las rutas preparadas son `INF432_PF_GrupoBala_Informes.pbix`, `INF432_PF_GrupoBala_Informes.pdf`, `INF432_PF_GrupoBala_Informe.docx/.pdf`, `INF432_PF_GrupoBala_Bitacora_ETL.pdf` y `INF432_PF_GrupoBala_Diapositivas.pptx/.pdf`. El Anexo A conserva este identificador en el campo oficial de número de grupo.
 
 ## Correcciones ejecutadas en este cierre
 
@@ -83,12 +83,14 @@ No se encontró número de grupo asignado en el enunciado, la plantilla ni el co
 - Se movieron los cinco entregables académicos obligatorios a `docs/` con sus nombres definitivos.
 - Se actualizó README con las rutas nuevas y el estado del PBIX.
 - Se publicó `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.760.442 bytes, SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.
+- Se generó el Anexo A conforme a la estructura exacta del enunciado, en `docs/INF432_PF_GrupoBala_Anexo_A.docx` y `.pdf`; la casilla de aprobación permanece sin marcar por falta de evidencia docente.
+- Se documentó C-07 en `docs/auditoria_final/VERIFICACION_CRITERIO_C07.md`, distinguiendo alcance de extracción, Bronce sin limpieza y transformaciones de Plata.
 - Se conservaron las salvedades de licencia BTS, C-07, sensibilidad de K-means, corte histórico y limitaciones visuales.
 
 ## Pendientes obligatorios o externos
 
-1. Confirmar con el docente el número de grupo si existe y renombrar de forma consistente.
+1. Subir el Anexo A al aula virtual y conservar la respuesta del docente; no se afirma aprobación mientras no exista evidencia.
 2. Mantener documentada la salvedad: la licencia individual de cada descarga TranStats no fue confirmada; no se encontró una prohibición demostrada y no se afirma aprobación docente.
 3. Verificar la cuenta o modalidad de acceso del docente. El usuario no aparece en el enunciado.
-4. Crear `entrega-final` solamente después de integrar la versión definitiva y recibir autorización. El tag aún no existe y no se debe backdatear.
+4. Crear y verificar `entrega-final` únicamente tras publicar el commit definitivo y clonar la etiqueta.
 5. Realizar la defensa oral individual y la evaluación docente.

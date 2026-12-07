@@ -108,7 +108,8 @@ Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluabl
 - [Informe editable](docs/INF432_PF_GrupoBala_Informe.docx) y [PDF](docs/INF432_PF_GrupoBala_Informe.pdf).
 - [Diapositivas editables](docs/INF432_PF_GrupoBala_Diapositivas.pptx) y [PDF](docs/INF432_PF_GrupoBala_Diapositivas.pdf).
 - [Bitácora ETL](docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf), [diccionario de datos](docs/diccionario_datos.md) y [validación DAX–SQL](docs/evidencias/powerbi/validacion-dax-autenticada.json).
-- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
+- [Anexo A · ficha del proyecto (DOCX)](docs/INF432_PF_GrupoBala_Anexo_A.docx) y [PDF](docs/INF432_PF_GrupoBala_Anexo_A.pdf).
+- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
 
 El histórico termina en marzo de 2022. La selección de SLC, período y columnas ocurre antes de Bronce y la aceptación docente de C-07 permanece abierta. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
 

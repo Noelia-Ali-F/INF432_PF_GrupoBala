@@ -1,6 +1,6 @@
 # Procedimiento de cierre y entrega · INF432 GrupoBala
 
-Este procedimiento prepara la integración sin reescribir el historial. La copia local parte de `main` en `a82bcd5`, sincronizada con `origin/main` al iniciar este cierre. En esta fase no se ejecutaron commit, push, merge, tag, ETL, notebooks ni SQL Server.
+Este procedimiento documenta el cierre autorizado sin reescribir el historial. La copia local debe partir de `main` sincronizada con `origin/main`; el commit de cierre y el tag anotado se ejecutan solo después de validar los archivos y el clon limpio. No se ejecutan ETL, notebooks ni SQL Server.
 
 ## Estado y revisión previa
 
@@ -18,11 +18,11 @@ git tag --list
 git diff --check
 ```
 
-El estado esperado antes de incorporar cambios era `main...origin/main` en `a82bcd5`, cuatro ramas remotas (`main`, `noelia`, `alexander`, `walter`) y ninguna etiqueta. Después de este cierre local habrá modificaciones y movimientos sin commit, que deben revisarse manualmente.
+El estado esperado antes de incorporar cambios es `main...origin/main` en el último SHA publicado, cuatro ramas remotas (`main`, `noelia`, `alexander`, `walter`) y ninguna etiqueta previa `entrega-final`. Después del commit, `main` y `origin/main` deben coincidir y el tag debe apuntar a ese mismo commit.
 
 ## Lista explícita para revisar y agregar
 
-La integración debe incluir las rutas que se modificaron o se movieron:
+La integración debe incluir las rutas documentales nuevas o corregidas:
 
 ```powershell
 git add -- `
@@ -41,10 +41,13 @@ git add -- `
   docs/diapositivas/INF432_PF_GrupoBala_Diapositivas.pptx `
   docs/diapositivas/INF432_PF_GrupoBala_Diapositivas.pdf `
   docs/informe/AUDITORIA_INFORME_FINAL.md `
-  docs/diapositivas/AUDITORIA_DIAPOSITIVAS_FINAL.md
+  docs/diapositivas/AUDITORIA_DIAPOSITIVAS_FINAL.md `
+  docs/INF432_PF_GrupoBala_Anexo_A.docx `
+  docs/INF432_PF_GrupoBala_Anexo_A.pdf `
+  docs/auditoria_final/VERIFICACION_CRITERIO_C07.md
 ```
 
-La lista explícita permite que Git detecte los movimientos y evita incorporar datos, cachés, respaldos o configuraciones privadas. El PBIX oficial local `powerbi/INF432_PF_GrupoBala_Informes.pbix` no se agrega mientras la vía de distribución y la licencia no estén confirmadas. Si el docente autoriza su publicación, agregarlo por ruta exacta y verificar el hash antes del commit.
+La lista explícita evita incorporar datos, cachés, respaldos o configuraciones privadas. El PBIX oficial ya está publicado y no debe modificarse: `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.760.442 bytes, SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.
 
 ## Validación antes de autorizar un commit
 
@@ -73,12 +76,10 @@ La cuenta y el correo deben pertenecer a la persona que autoriza el cierre. No s
 
 ## PBIX obligatorio
 
-El archivo local oficial es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, de 10.760.442 bytes y SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`. Antes de publicarlo, comprobar que el docente acepta la vía y que las condiciones de BTS/ClickHouse permiten compartir el archivo. Si se publica:
+El archivo oficial es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, de 10.760.442 bytes y SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`. La vía Import fue autorizada por el grupo y las salvedades de procedencia/licencia permanecen documentadas; no se afirma una licencia específica de TranStats ni aprobación docente.
 
 ```powershell
 Get-FileHash powerbi/INF432_PF_GrupoBala_Informes.pbix -Algorithm SHA256
-git add -- powerbi/INF432_PF_GrupoBala_Informes.pbix
-git diff --cached --stat
 ```
 
 El PBIP, PBIR, TMDL y PDF permanecen disponibles como soporte. El PBIP no sustituye al PBIX exigido por `6.2`.
@@ -91,16 +92,14 @@ El enunciado indica que el aula virtual recibe el enlace al repositorio. Si el r
 
 ## Etiqueta `entrega-final`
 
-Crear el tag solamente cuando el commit definitivo en `main` esté publicado, el PBIX tenga una vía aceptada, el número de grupo esté resuelto si corresponde y el docente haya autorizado el cierre. La fecha de creación será la real. No se debe retrofechar. El enunciado indica que commits posteriores no se consideran y que una etiqueta fuera de plazo recibe descuento.
+Crear el tag cuando el commit definitivo en `main` esté publicado y el contenido evaluable esté verificado. La fecha de creación será la real; no se retrofecha. El identificador oficial del grupo es `GrupoBala`, sin G## adicional. La aprobación del Anexo A y la defensa oral siguen siendo asuntos docentes externos y no se inventan.
 
 ```powershell
 git fetch origin --tags
 git rev-parse origin/main
 git ls-remote --tags origin refs/tags/entrega-final 'refs/tags/entrega-final^{}'
-$aprobado = Read-Host 'SHA completo de main aprobado para la entrega'
-if ((git rev-parse origin/main) -ne $aprobado) { throw 'El SHA aprobado no coincide con origin/main' }
 if (git tag --list entrega-final) { throw 'Ya existe una etiqueta local con ese nombre' }
-git tag -a entrega-final $aprobado -m 'Entrega final INF432 GrupoBala'
+git tag -a entrega-final origin/main -m 'Entrega final INF432 GrupoBala'
 git push origin refs/tags/entrega-final
 git ls-remote --tags origin refs/tags/entrega-final 'refs/tags/entrega-final^{}'
 ```
