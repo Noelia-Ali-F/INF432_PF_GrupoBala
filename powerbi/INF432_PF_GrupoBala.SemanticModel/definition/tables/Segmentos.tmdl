@@ -1,0 +1,85 @@
+table Segmentos
+	lineageTag: edc68831-1bb2-548d-8d41-8cbceddbfd16
+
+	measure Rutas = COUNTROWS(Segmentos)
+		formatString: #,0
+		lineageTag: 2f9b5701-896a-513c-9cc4-dfcdcd846521
+
+	measure 'Distancia (mi)' = AVERAGE(Segmentos[distancia])
+		formatString: #,0.00
+		lineageTag: 450e4721-454d-54cf-80a3-7d83425c197f
+
+	measure 'Atraso por ruta' = AVERAGE(Segmentos[tasa_atraso])
+		formatString: 0.00%
+		lineageTag: 2e041e68-c2b5-5df7-80a7-964409bfc004
+
+	measure 'Cancelación por ruta' = AVERAGE(Segmentos[tasa_cancelacion])
+		formatString: 0.00%
+		lineageTag: acf6df7a-0f9b-59e3-a4bd-e4cf5d1753a2
+
+	measure 'Demora por ruta' = AVERAGE(Segmentos[retraso_promedio])
+		formatString: #,0.00
+		lineageTag: 72163e7e-4f56-571f-a530-bb790f9e14c7
+
+	measure 'Volumen por ruta' = SUM(Segmentos[vuelos])
+		formatString: #,0
+		lineageTag: eec2cea5-0773-5c4d-9c74-ae020378ab2f
+
+	column ruta
+		dataType: string
+		lineageTag: b8cea8fc-c8e5-521f-92d5-813a33b95c24
+		summarizeBy: none
+		sourceColumn: ruta
+
+	column origen
+		dataType: string
+		lineageTag: 0c1f187d-5df5-53e8-89df-b7a2a81222be
+		summarizeBy: none
+		sourceColumn: origen
+
+	column destino
+		dataType: string
+		lineageTag: 21dbed02-f1c9-57f1-9e92-aaaf71ce5c73
+		summarizeBy: none
+		sourceColumn: destino
+
+	column grupo
+		dataType: string
+		lineageTag: 96747f5c-82bd-5b1e-8a73-471767289a15
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column vuelos
+		dataType: int64
+		lineageTag: cc2068bd-b7de-5b0c-a335-ebb60e3dddb2
+		summarizeBy: none
+		sourceColumn: vuelos
+
+	column distancia
+		dataType: double
+		lineageTag: e68b7c6b-34a8-59aa-b847-dfad4aaf3dab
+		summarizeBy: none
+		sourceColumn: distancia
+
+	column tasa_atraso
+		dataType: double
+		lineageTag: 0ee3102e-b3f6-51fa-ad51-c2b506fd6ab1
+		summarizeBy: none
+		sourceColumn: tasa_atraso
+
+	column tasa_cancelacion
+		dataType: double
+		lineageTag: 201aa56b-dad5-5aa7-8c55-ecfbef23c147
+		summarizeBy: none
+		sourceColumn: tasa_cancelacion
+
+	column retraso_promedio
+		dataType: double
+		lineageTag: 8944cba8-80b9-52d7-a8ff-5ff3c333c36c
+		summarizeBy: none
+		sourceColumn: retraso_promedio
+
+	partition Segmentos = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT CONCAT(r.origen,' -> ',r.destino) ruta,r.origen,r.destino,CONCAT('Grupo ',s.cluster) grupo,s.vuelos,s.distancia,s.tasa_atraso,s.tasa_cancelacion,s.retraso_promedio FROM gold.vw_segmento_ruta s JOIN gold.dim_ruta r ON s.ruta_key=r.ruta_key"])
+

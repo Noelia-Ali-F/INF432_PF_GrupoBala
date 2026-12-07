@@ -1,0 +1,90 @@
+table Pronosticos
+	lineageTag: be92ff6a-bdc4-5bcf-a610-a0353edd2983
+
+	measure Prophet = CALCULATE(SUM(Pronosticos[estimado]),Pronosticos[modelo]="Prophet")
+		formatString: #,0
+		lineageTag: 8e3ae507-c188-5a7a-aef3-0f621fdace42
+
+	measure 'Prophet inferior' = CALCULATE(SUM(Pronosticos[inferior]),Pronosticos[modelo]="Prophet")
+		formatString: #,0
+		lineageTag: 3b810739-196f-5786-b46e-e345a2622425
+
+	measure 'Prophet superior' = CALCULATE(SUM(Pronosticos[superior]),Pronosticos[modelo]="Prophet")
+		formatString: #,0
+		lineageTag: 236ac9f4-82fb-5011-a7c5-27d52e0879d5
+
+	measure ARIMA = CALCULATE(SUM(Pronosticos[estimado]),Pronosticos[modelo]="ARIMA")
+		formatString: #,0
+		lineageTag: 8374af9a-9d8f-5509-b37a-fb71184e1346
+
+	measure 'ARIMA inferior' = CALCULATE(SUM(Pronosticos[inferior]),Pronosticos[modelo]="ARIMA")
+		formatString: #,0
+		lineageTag: 1d5d9c75-5241-5ca2-975a-e21f62632837
+
+	measure 'ARIMA superior' = CALCULATE(SUM(Pronosticos[superior]),Pronosticos[modelo]="ARIMA")
+		formatString: #,0
+		lineageTag: 827cc054-4d0d-58a4-88e1-7a6b8e025f5e
+
+	measure Referencia = CALCULATE(SUM(Pronosticos[estimado]),Pronosticos[modelo]="Referencia")
+		formatString: #,0
+		lineageTag: 61ced7cb-59fd-5992-839c-d06bae1b8871
+
+	measure RMSE = VAR metodo = SELECTEDVALUE(Pronosticos[modelo]) RETURN CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]=metodo,Evaluacion[nombre]="rmse")
+		formatString: #,0.00
+		lineageTag: ed48e118-8aa1-54e2-b152-9790d58a39b9
+
+	measure MAPE = VAR metodo = SELECTEDVALUE(Pronosticos[modelo]) RETURN CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]=metodo,Evaluacion[nombre]="mape_pct")/100
+		formatString: 0.00%
+		lineageTag: 0a589bae-aabe-5480-8e6b-c256ff64b5bd
+
+	measure 'Cobertura 95 %' = VAR validas = FILTER(Pronosticos,Pronosticos[etapa]="prueba" && NOT ISBLANK(Pronosticos[observado]) && NOT ISBLANK(Pronosticos[inferior]) && NOT ISBLANK(Pronosticos[superior])) RETURN IF(HASONEVALUE(Pronosticos[modelo]),DIVIDE(COUNTROWS(FILTER(validas,Pronosticos[observado]>=Pronosticos[inferior] && Pronosticos[observado]<=Pronosticos[superior])),COUNTROWS(validas)))
+		formatString: 0.00%
+		lineageTag: 87e667a7-fba2-584a-84b5-9fcf06ab8a95
+
+	column modelo
+		dataType: string
+		lineageTag: 9c23bf25-e182-592b-b102-1f58c9a57284
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column etapa
+		dataType: string
+		lineageTag: 313793b1-7e7f-5a59-91e3-6fe925d56ead
+		summarizeBy: none
+		sourceColumn: etapa
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: dd18db72-87e7-56d8-8917-22bbbe419afa
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column observado
+		dataType: double
+		lineageTag: 6cbb75f2-b094-5698-979f-91b5cd535ad5
+		summarizeBy: none
+		sourceColumn: observado
+
+	column estimado
+		dataType: double
+		lineageTag: 04a159ca-a633-5d48-b7c5-59a7b2cc65cd
+		summarizeBy: none
+		sourceColumn: estimado
+
+	column inferior
+		dataType: double
+		lineageTag: 9d405e40-c647-58ee-99b0-84c324f9009a
+		summarizeBy: none
+		sourceColumn: inferior
+
+	column superior
+		dataType: double
+		lineageTag: 179f9db5-6ed2-5db6-a625-d37d3ac6b584
+		summarizeBy: none
+		sourceColumn: superior
+
+	partition Pronosticos = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT modelo,etapa,fecha,observado,estimado,inferior,superior FROM gold.vw_pronostico"])
+

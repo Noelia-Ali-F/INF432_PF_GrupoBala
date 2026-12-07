@@ -1,0 +1,15 @@
+{
+  "name": "GrupoBala.json",
+  "dataColors": [
+    "#2366A0",
+    "#087A7A",
+    "#B56220",
+    "#7B579A",
+    "#588DC1",
+    "#354D69",
+    "#A95360"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#12355B",
+  "tableAccent": "#2366A0"
+}

@@ -1,0 +1,53 @@
+table Interrupciones
+	lineageTag: 45f74e0f-7507-582f-88f3-e6bf2cf342e9
+
+	measure 'Interrupciones registradas' = COUNTROWS(Interrupciones)
+		formatString: #,0
+		lineageTag: 0fde6030-1375-5ceb-b6c0-3bae6b65f585
+
+	column fecha_key
+		dataType: int64
+		lineageTag: 9e4de66d-fd6e-5645-aa8a-4a150ef069de
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column aerolinea_key
+		dataType: int64
+		lineageTag: c5b69e21-cb41-51ec-aba2-b5c88834d975
+		summarizeBy: none
+		sourceColumn: aerolinea_key
+
+	column origen_key
+		dataType: int64
+		lineageTag: ba9cae49-9277-58e3-883c-8b7b070ca8f1
+		summarizeBy: none
+		sourceColumn: origen_key
+
+	column destino_key
+		dataType: int64
+		lineageTag: 5c8822e2-3b0c-5a2f-a120-a26646c37787
+		summarizeBy: none
+		sourceColumn: destino_key
+
+	column ruta_key
+		dataType: int64
+		lineageTag: c3899cb2-8499-5b93-8963-fadd537e3213
+		summarizeBy: none
+		sourceColumn: ruta_key
+
+	column vuelo_key
+		dataType: int64
+		lineageTag: 24d526f7-124f-5307-a604-44efd11858ce
+		summarizeBy: none
+		sourceColumn: vuelo_key
+
+	column motivo_key
+		dataType: int64
+		lineageTag: 2a5b5893-2019-5319-b402-0ef517ab69bc
+		summarizeBy: none
+		sourceColumn: motivo_key
+
+	partition Interrupciones = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT v.fecha_key,v.aerolinea_key,v.origen_key,v.destino_key,v.ruta_key,h.vuelo_key,h.motivo_key FROM gold.fact_interrupcion h JOIN gold.fact_vuelo v ON v.vuelo_key=h.vuelo_key"])
+

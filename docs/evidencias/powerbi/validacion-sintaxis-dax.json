@@ -1,0 +1,302 @@
+{
+  "operacion": [
+    {
+      "message": "DAX query validated successfully with 7 columns in 41ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "[vuelos]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[evaluables]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[puntuales]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 2
+          },
+          {
+            "name": "[a15]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 3
+          },
+          {
+            "name": "[cancelaciones]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 4
+          },
+          {
+            "name": "[tasa]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 5
+          },
+          {
+            "name": "[desvios]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 6
+          }
+        ],
+        "validationTimeMs": 41
+      }
+    }
+  ],
+  "semanas": [
+    {
+      "message": "DAX query validated successfully with 3 columns in 6ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "[total]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[entrenamiento]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[prueba]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 2
+          }
+        ],
+        "validationTimeMs": 6
+      }
+    }
+  ],
+  "pronostico": [
+    {
+      "message": "DAX query validated successfully with 4 columns in 5ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "Pronosticos[modelo]",
+            "dataType": "String",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[rmse]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[mape]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 2
+          },
+          {
+            "name": "[cobertura]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 3
+          }
+        ],
+        "validationTimeMs": 5
+      }
+    }
+  ],
+  "arbol": [
+    {
+      "message": "DAX query validated successfully with 5 columns in 4ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "[predicciones]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[auc]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[precision]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 2
+          },
+          {
+            "name": "[sensibilidad]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 3
+          },
+          {
+            "name": "[balance]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 4
+          }
+        ],
+        "validationTimeMs": 4
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "message": "DAX query validated successfully with 2 columns in 3ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "Segmentos[grupo]",
+            "dataType": "String",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[rutas]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 1
+          }
+        ],
+        "validationTimeMs": 3
+      }
+    }
+  ],
+  "kmeans": [
+    {
+      "message": "DAX query validated successfully with 5 columns in 4ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "[rutas]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[k]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[silueta]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 2
+          },
+          {
+            "name": "[ari]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 3
+          },
+          {
+            "name": "[minimo]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 4
+          }
+        ],
+        "validationTimeMs": 4
+      }
+    }
+  ],
+  "clima": [
+    {
+      "message": "DAX query validated successfully with 4 columns in 4ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "Clima[grupo]",
+            "dataType": "String",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[vuelos]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[cancelaciones]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 2
+          },
+          {
+            "name": "[tasa]",
+            "dataType": "Double",
+            "isNullable": true,
+            "ordinal": 3
+          }
+        ],
+        "validationTimeMs": 4
+      }
+    }
+  ],
+  "pistas": [
+    {
+      "message": "DAX query validated successfully with 4 columns in 4ms",
+      "operation": "Validate",
+      "data": {
+        "isValid": true,
+        "expectedColumns": [
+          {
+            "name": "[instalaciones]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 0
+          },
+          {
+            "name": "[area]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 1
+          },
+          {
+            "name": "[c8]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 2
+          },
+          {
+            "name": "[abiertas]",
+            "dataType": "Int64",
+            "isNullable": true,
+            "ordinal": 3
+          }
+        ],
+        "validationTimeMs": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+table Evaluacion
+	lineageTag: 3a6f5b24-9ff9-554f-93df-b4dbc1bb53a7
+
+	measure 'ROC AUC' = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="Arbol",Evaluacion[nombre]="roc_auc")
+		formatString: 0.0000
+		lineageTag: fc0d2759-3072-5aa7-972b-61129315cf69
+
+	measure Precisión = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="Arbol",Evaluacion[nombre]="precision")
+		formatString: 0.00%
+		lineageTag: 118a0319-4762-5701-b51e-953c1c43256b
+
+	measure Sensibilidad = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="Arbol",Evaluacion[nombre]="recall")
+		formatString: 0.00%
+		lineageTag: eb5a96d4-351b-5028-aaf1-7b3b7fc19872
+
+	measure 'Exactitud balanceada' = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="Arbol",Evaluacion[nombre]="balanced_accuracy")
+		formatString: 0.00%
+		lineageTag: 16f7cfd5-53b0-5828-807d-7016bc9d3c48
+
+	measure Silueta = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="KMeans",Evaluacion[nombre]="silueta_k2")
+		formatString: 0.0000
+		lineageTag: ee9f5979-1700-5351-a387-21fe7007ea03
+
+	measure 'ARI medio' = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="KMeans",Evaluacion[nombre]="estabilidad_ari_media")
+		formatString: 0.0000
+		lineageTag: 0b421ef5-f0d5-5a28-934b-5fd46506265a
+
+	measure 'ARI mínimo' = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="KMeans",Evaluacion[nombre]="estabilidad_ari_min")
+		formatString: 0.0000
+		lineageTag: 7cd8acee-6708-595f-ad80-81108ec7e575
+
+	measure Grupos = CALCULATE(SELECTEDVALUE(Evaluacion[valor]),Evaluacion[modelo]="KMeans",Evaluacion[nombre]="k")
+		formatString: 0
+		lineageTag: 92ad9362-8a0d-5904-92db-4d53c2ee2d78
+
+	column modelo
+		dataType: string
+		lineageTag: 9137d523-989d-5685-a5e7-29f1f83fb679
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column nombre
+		dataType: string
+		lineageTag: 8d4c1b0f-f310-5d5d-a923-19fe7115a584
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column valor
+		dataType: double
+		lineageTag: deddd421-7036-51f9-b645-a55ae7e8a131
+		summarizeBy: none
+		sourceColumn: valor
+
+	column run_id
+		dataType: string
+		lineageTag: 4984051a-1129-5ec4-9c20-6482eb710a8a
+		summarizeBy: none
+		sourceColumn: run_id
+
+	partition Evaluacion = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT modelo,nombre,valor,run_id FROM gold.vw_metricas_modelo"])
+

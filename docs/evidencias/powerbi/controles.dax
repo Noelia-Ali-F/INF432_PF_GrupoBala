@@ -1,0 +1,23 @@
+// operacion
+EVALUATE ROW("vuelos",[Vuelos programados],"evaluables",[Evaluables],"puntuales",[Puntuales],"a15",[A15],"cancelaciones",[Cancelaciones],"tasa",[Tasa de cancelación],"desvios",[Desvíos])
+
+// semanas
+EVALUATE ROW("total",COUNT(Semanas[y]),"entrenamiento",CALCULATE(COUNTROWS(Semanas),Semanas[etapa]="Entrenamiento"),"prueba",CALCULATE(COUNTROWS(Semanas),Semanas[etapa]="Prueba"))
+
+// pronostico
+EVALUATE SUMMARIZECOLUMNS(Pronosticos[modelo],"rmse",[RMSE],"mape",[MAPE],"cobertura",[Cobertura 95 %])
+
+// arbol
+EVALUATE ROW("predicciones",[Predicciones],"auc",[ROC AUC],"precision",[Precisión],"sensibilidad",[Sensibilidad],"balance",[Exactitud balanceada])
+
+// rutas
+EVALUATE SUMMARIZECOLUMNS(Segmentos[grupo],"rutas",[Rutas])
+
+// kmeans
+EVALUATE ROW("rutas",[Rutas],"k",[Grupos],"silueta",[Silueta],"ari",[ARI medio],"minimo",[ARI mínimo])
+
+// clima
+EVALUATE SUMMARIZECOLUMNS(Clima[grupo],"vuelos",[Vuelos del grupo],"cancelaciones",[Cancelados del grupo],"tasa",[Tasa del grupo])
+
+// pistas
+EVALUATE ROW("instalaciones",[Instalaciones],"area",[Área total (ft²)],"c8",[Área C8 (ft²)],"abiertas",[Área abierta C8])

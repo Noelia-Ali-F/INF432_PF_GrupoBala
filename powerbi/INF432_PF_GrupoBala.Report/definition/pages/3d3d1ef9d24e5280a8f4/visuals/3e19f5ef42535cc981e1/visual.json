@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "3e19f5ef42535cc981e1",
+  "position": {
+    "x": 835,
+    "y": 374,
+    "width": 429,
+    "height": 277,
+    "z": 8,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evaluación fuera de muestra'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evaluación fuera de muestra'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "modelo"
+                }
+              },
+              "queryRef": "Pronosticos.modelo",
+              "nativeQueryRef": "modelo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "RMSE"
+                }
+              },
+              "queryRef": "Pronosticos.RMSE",
+              "nativeQueryRef": "RMSE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "MAPE"
+                }
+              },
+              "queryRef": "Pronosticos.MAPE",
+              "nativeQueryRef": "MAPE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "Cobertura 95 %"
+                }
+              },
+              "queryRef": "Pronosticos.Cobertura 95 %",
+              "nativeQueryRef": "Cobertura 95 %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

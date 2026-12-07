@@ -1,0 +1,19 @@
+table Ruta
+	lineageTag: a2c715c2-6feb-53db-9bbb-f2af5e12a98e
+
+	column ruta_key
+		dataType: int64
+		lineageTag: f64c3dd8-8744-5487-9204-ce34aa877882
+		summarizeBy: none
+		sourceColumn: ruta_key
+
+	column ruta
+		dataType: string
+		lineageTag: 74d71441-d349-584e-98d6-108811ca09fb
+		summarizeBy: none
+		sourceColumn: ruta
+
+	partition Ruta = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT ruta_key,CONCAT(origen,' -> ',destino) ruta FROM gold.dim_ruta"])
+

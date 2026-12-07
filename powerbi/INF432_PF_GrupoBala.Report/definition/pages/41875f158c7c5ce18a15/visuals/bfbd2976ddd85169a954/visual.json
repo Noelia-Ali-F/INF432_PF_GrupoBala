@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "bfbd2976ddd85169a954",
+  "position": {
+    "x": 659,
+    "y": 217,
+    "width": 605,
+    "height": 158,
+    "z": 13,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Perfil medio por grupo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Perfil medio por grupo'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segmentos"
+                    }
+                  },
+                  "Property": "grupo"
+                }
+              },
+              "queryRef": "Segmentos.grupo",
+              "nativeQueryRef": "grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segmentos"
+                    }
+                  },
+                  "Property": "Rutas"
+                }
+              },
+              "queryRef": "Segmentos.Rutas",
+              "nativeQueryRef": "Rutas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segmentos"
+                    }
+                  },
+                  "Property": "Atraso por ruta"
+                }
+              },
+              "queryRef": "Segmentos.Atraso por ruta",
+              "nativeQueryRef": "Atraso por ruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segmentos"
+                    }
+                  },
+                  "Property": "Cancelación por ruta"
+                }
+              },
+              "queryRef": "Segmentos.Cancelación por ruta",
+              "nativeQueryRef": "Cancelación por ruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segmentos"
+                    }
+                  },
+                  "Property": "Demora por ruta"
+                }
+              },
+              "queryRef": "Segmentos.Demora por ruta",
+              "nativeQueryRef": "Demora por ruta"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Vuelos","Calendario","Aerolinea","Origen","Destino","Ruta","Demoras","Causa","Interrupciones","Motivo","Clima","Pistas","Arbol","Segmentos","Evaluacion","Pronosticos","Semanas"]
+
+ref table Vuelos
+ref table Calendario
+ref table Aerolinea
+ref table Origen
+ref table Destino
+ref table Ruta
+ref table Demoras
+ref table Causa
+ref table Interrupciones
+ref table Motivo
+ref table Clima
+ref table Pistas
+ref table Arbol
+ref table Segmentos
+ref table Evaluacion
+ref table Pronosticos
+ref table Semanas
+

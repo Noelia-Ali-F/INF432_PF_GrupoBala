@@ -1,0 +1,19 @@
+table Aerolinea
+	lineageTag: d19887b0-1f10-5273-8d9c-02f8e6b75bc6
+
+	column aerolinea_key
+		dataType: int64
+		lineageTag: 5e387f97-23a3-5dd7-bea6-a7ab2eb74eec
+		summarizeBy: none
+		sourceColumn: aerolinea_key
+
+	column codigo
+		dataType: string
+		lineageTag: f0b353c3-90dc-5195-962e-9f40673de5c9
+		summarizeBy: none
+		sourceColumn: codigo
+
+	partition Aerolinea = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT aerolinea_key,codigo FROM gold.dim_aerolinea"])
+

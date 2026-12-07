@@ -1,0 +1,19 @@
+table Causa
+	lineageTag: df37d90c-4440-5a2e-94a3-f335b500e009
+
+	column causa_key
+		dataType: int64
+		lineageTag: ecf96822-65cb-5100-b344-8dbef021f970
+		summarizeBy: none
+		sourceColumn: causa_key
+
+	column nombre
+		dataType: string
+		lineageTag: 9a2fe6c0-bbbb-5ba0-8993-7a4d18f6fc72
+		summarizeBy: none
+		sourceColumn: nombre
+
+	partition Causa = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT causa_key,nombre FROM gold.dim_causa_retraso"])
+

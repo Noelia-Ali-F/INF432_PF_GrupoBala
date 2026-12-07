@@ -1,0 +1,243 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 473.76121126662576,
+            "y": 8.0935183819781287
+          },
+          "nodeIndex": "Aerolinea",
+          "nodeLineageTag": "d19887b0-1f10-5273-8d9c-02f8e6b75bc6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2005.2784667784051,
+            "y": 470.32274110539595
+          },
+          "nodeIndex": "Arbol",
+          "nodeLineageTag": "0e473eba-a79b-557f-bbf5-78f946b0c1a4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 846.92637273232071,
+            "y": 558.87692337269868
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "4bfc0102-ea73-536d-a66b-186bf4441da1",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1203.2784667784051,
+            "y": 42.367637073522246
+          },
+          "nodeIndex": "Causa",
+          "nodeLineageTag": "df37d90c-4440-5a2e-94a3-f335b500e009",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1074.2992630454944,
+            "y": 766.6454822107919
+          },
+          "nodeIndex": "Clima",
+          "nodeLineageTag": "abcae5db-a456-5194-8de9-5ee11eda0514",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 917.993267631324,
+            "y": 26.378606745218804
+          },
+          "nodeIndex": "Demoras",
+          "nodeLineageTag": "adf659d5-bf19-5b14-b8da-d400e6100590",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 684.45202792221949,
+            "y": 763.51263664435862
+          },
+          "nodeIndex": "Destino",
+          "nodeLineageTag": "8a1a8454-7c0b-533c-91d6-6048fe7ef092",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2289.2784667784053,
+            "y": 408.32274110539595
+          },
+          "nodeIndex": "Evaluacion",
+          "nodeLineageTag": "3a6f5b24-9ff9-554f-93df-b4dbc1bb53a7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.9969012298609,
+            "y": 495.05285308515829
+          },
+          "nodeIndex": "Interrupciones",
+          "nodeLineageTag": "45f74e0f-7507-582f-88f3-e6bf2cf342e9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 672.27482907946444
+          },
+          "nodeIndex": "Motivo",
+          "nodeLineageTag": "8aa38e9d-b036-59d5-b487-80c029eab491",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 183.93971031498563,
+            "y": -50
+          },
+          "nodeIndex": "Origen",
+          "nodeLineageTag": "c0637c88-1f95-537f-b40b-7474faa02700",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2573.2784667784053,
+            "y": 408.32274110539595
+          },
+          "nodeIndex": "Pistas",
+          "nodeLineageTag": "7ae515f0-ac9b-5093-a992-664bef663129",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1771.2784667784051,
+            "y": 358.32274110539595
+          },
+          "nodeIndex": "Pronosticos",
+          "nodeLineageTag": "be92ff6a-bdc4-5bcf-a610-a0353edd2983",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 183.87522703725904,
+            "y": 285.03781382558236
+          },
+          "nodeIndex": "Ruta",
+          "nodeLineageTag": "a2c715c2-6feb-53db-9bbb-f2af5e12a98e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2857.2784667784053,
+            "y": 408.32274110539595
+          },
+          "nodeIndex": "Segmentos",
+          "nodeLineageTag": "edc68831-1bb2-548d-8d41-8cbceddbfd16",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1487.2784667784051,
+            "y": 420.32274110539595
+          },
+          "nodeIndex": "Semanas",
+          "nodeLineageTag": "11e87cfc-415b-59b9-97fd-da3424e2ff93",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 628.16112512149039,
+            "y": 203.14416576375447
+          },
+          "nodeIndex": "Vuelos",
+          "nodeLineageTag": "54139e16-bf5d-5c24-81c9-ddcc836a92ad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

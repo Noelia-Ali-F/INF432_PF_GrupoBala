@@ -1,0 +1,59 @@
+table Demoras
+	lineageTag: adf659d5-bf19-5b14-b8da-d400e6100590
+
+	measure 'Minutos atribuidos' = SUM(Demoras[minutos])
+		formatString: #,0
+		lineageTag: 021b897e-e4d2-561e-970f-cfb96558548d
+
+	column fecha_key
+		dataType: int64
+		lineageTag: e934782f-c9e7-5d13-af73-eebdc8de05ec
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column aerolinea_key
+		dataType: int64
+		lineageTag: 9feb75f5-e293-5ec5-9f12-708367d033c2
+		summarizeBy: none
+		sourceColumn: aerolinea_key
+
+	column origen_key
+		dataType: int64
+		lineageTag: 8046e09b-6bce-5d47-a0e4-7edcad364562
+		summarizeBy: none
+		sourceColumn: origen_key
+
+	column destino_key
+		dataType: int64
+		lineageTag: 89b99cac-d34e-5a03-963f-9631db2944ea
+		summarizeBy: none
+		sourceColumn: destino_key
+
+	column ruta_key
+		dataType: int64
+		lineageTag: a4f2f41c-5c6a-54aa-ac39-c09b37a37932
+		summarizeBy: none
+		sourceColumn: ruta_key
+
+	column vuelo_key
+		dataType: int64
+		lineageTag: f425f18f-357c-5a87-b8db-e630c57fc08f
+		summarizeBy: none
+		sourceColumn: vuelo_key
+
+	column causa_key
+		dataType: int64
+		lineageTag: d421f89b-c3c8-522e-b2bf-d00d9395f1dd
+		summarizeBy: none
+		sourceColumn: causa_key
+
+	column minutos
+		dataType: int64
+		lineageTag: b59798f9-2cc5-56b3-8285-c62a7d97c850
+		summarizeBy: none
+		sourceColumn: minutos
+
+	partition Demoras = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT v.fecha_key,v.aerolinea_key,v.origen_key,v.destino_key,v.ruta_key,h.vuelo_key,h.causa_key,h.minutos FROM gold.fact_retraso_causa h JOIN gold.fact_vuelo v ON v.vuelo_key=h.vuelo_key"])
+

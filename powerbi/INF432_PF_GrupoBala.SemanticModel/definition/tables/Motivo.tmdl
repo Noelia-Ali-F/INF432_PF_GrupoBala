@@ -1,0 +1,19 @@
+table Motivo
+	lineageTag: 8aa38e9d-b036-59d5-b487-80c029eab491
+
+	column motivo_key
+		dataType: int64
+		lineageTag: 130f14e2-a0d5-5ab7-b1e8-a48e7bfd6893
+		summarizeBy: none
+		sourceColumn: motivo_key
+
+	column nombre
+		dataType: string
+		lineageTag: cba224a3-60d1-5347-865a-0658980e146f
+		summarizeBy: none
+		sourceColumn: nombre
+
+	partition Motivo = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT motivo_key,nombre FROM gold.dim_motivo_cancelacion"])
+

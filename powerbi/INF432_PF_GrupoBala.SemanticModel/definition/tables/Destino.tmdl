@@ -1,0 +1,19 @@
+table Destino
+	lineageTag: 8a1a8454-7c0b-533c-91d6-6048fe7ef092
+
+	column aeropuerto_key
+		dataType: int64
+		lineageTag: eee4b4ef-123f-54bc-bfb0-86e2505bb2d9
+		summarizeBy: none
+		sourceColumn: aeropuerto_key
+
+	column iata
+		dataType: string
+		lineageTag: 63f04ebe-f634-56cc-bbad-f7ae93458051
+		summarizeBy: none
+		sourceColumn: iata
+
+	partition Destino = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT aeropuerto_key,iata FROM gold.dim_aeropuerto"])
+
