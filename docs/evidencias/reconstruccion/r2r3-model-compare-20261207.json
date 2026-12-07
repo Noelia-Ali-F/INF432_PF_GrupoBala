@@ -1,0 +1,91 @@
+{
+  "databases": [
+    "DW_INF432_Bala",
+    "DW_INF432_Bala_R2R3_Prueba_20261207_v2"
+  ],
+  "model_outputs": {
+    "metricas": {
+      "operativa": {
+        "rows": 40,
+        "sha256_sorted_rows": "09f5a2f40f50676e56d322808af624fb6cb3b11faad9f4a2994cd7876c3bcdcf"
+      },
+      "corregida": {
+        "rows": 40,
+        "sha256_sorted_rows": "35d2911a807d537b4f40c58eff8a36377db470b66f7bedf85c6984764922e128"
+      },
+      "equal": false
+    },
+    "pronosticos": {
+      "operativa": {
+        "rows": 78,
+        "sha256_sorted_rows": "e675a334caa7ecab5a84766a65ae1b5264070e825855121a55eb279dd6bceced"
+      },
+      "corregida": {
+        "rows": 78,
+        "sha256_sorted_rows": "e675a334caa7ecab5a84766a65ae1b5264070e825855121a55eb279dd6bceced"
+      },
+      "equal": true
+    },
+    "arbol": {
+      "operativa": {
+        "rows": 52919,
+        "sha256_sorted_rows": "9a375a069f8b9c0d63e2b503a056d66ea3e420eaa311c35157c1283159776f35"
+      },
+      "corregida": {
+        "rows": 52919,
+        "sha256_sorted_rows": "9a375a069f8b9c0d63e2b503a056d66ea3e420eaa311c35157c1283159776f35"
+      },
+      "equal": true
+    },
+    "kmeans": {
+      "operativa": {
+        "rows": 190,
+        "sha256_sorted_rows": "a2352665ccc374358003ae12a2df76b8a681fcd507337eef380ec29c0e95a9c6"
+      },
+      "corregida": {
+        "rows": 190,
+        "sha256_sorted_rows": "af640c69fad7cc106fb30ac1322a1a3a5870e997b43e9042eaf30743c4c8f960"
+      },
+      "equal": false
+    }
+  },
+  "metric_differences": [
+    {
+      "key": "KMeans|estabilidad_ari_media",
+      "operativa": 0.9865183790601428,
+      "corregida": 0.9865119178447785
+    },
+    {
+      "key": "KMeans|estabilidad_ari_min",
+      "operativa": 0.956959706959707,
+      "corregida": 0.9783957751738118
+    },
+    {
+      "key": "KMeans|silueta_k5",
+      "operativa": 0.3580735888655533,
+      "corregida": 0.35807358886555324
+    },
+    {
+      "key": "KMeans|silueta_k6",
+      "operativa": 0.26993662291311077,
+      "corregida": 0.2699366229131107
+    },
+    {
+      "key": "KMeans|silueta_k7",
+      "operativa": 0.2858759234963007,
+      "corregida": 0.28813236472383424
+    },
+    {
+      "key": "KMeans|silueta_k8",
+      "operativa": 0.2593447235092645,
+      "corregida": 0.25698391332698256
+    }
+  ],
+  "kmeans_sensitivity": {
+    "rows_operativa": 190,
+    "rows_corregida": 190,
+    "route_value_differences": 190,
+    "cluster_label_differences": 190,
+    "interpretation": "Los atributos de ruta, vuelos y tasas permanecen; difieren las etiquetas 0/1 por sensibilidad estocástica del ajuste y seis métricas de estabilidad/silueta."
+  }
+}

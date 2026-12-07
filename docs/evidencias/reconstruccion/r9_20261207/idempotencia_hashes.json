@@ -1,0 +1,146 @@
+[
+  {
+    "tabla": "gold.dim_aerolinea",
+    "filas_antes": 14,
+    "filas_despues": 14,
+    "hash_antes": "1d770c71675cf23d7478ed583775cf173847eacda86e9742f70653a53e906211",
+    "hash_despues": "1d770c71675cf23d7478ed583775cf173847eacda86e9742f70653a53e906211",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_aeropuerto",
+    "filas_antes": 103,
+    "filas_despues": 103,
+    "hash_antes": "2033923ac023e32953d787978d146d603641857924435d5d5521809a30775c25",
+    "hash_despues": "2033923ac023e32953d787978d146d603641857924435d5d5521809a30775c25",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_banda_distancia",
+    "filas_antes": 5,
+    "filas_despues": 5,
+    "hash_antes": "eb9d873f80516581f6ca1eb41b6d188206c1b63d8786425da9469ea4b54ac7e0",
+    "hash_despues": "eb9d873f80516581f6ca1eb41b6d188206c1b63d8786425da9469ea4b54ac7e0",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_causa_retraso",
+    "filas_antes": 6,
+    "filas_despues": 6,
+    "hash_antes": "9d6cef0ced6555e2dd4c89e4df35c5480cf01db000b85ac7d90c2bb66d8cc28e",
+    "hash_despues": "9d6cef0ced6555e2dd4c89e4df35c5480cf01db000b85ac7d90c2bb66d8cc28e",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_estacion_meteo",
+    "filas_antes": 2,
+    "filas_despues": 2,
+    "hash_antes": "2146c1431a587e0932ce498068404c16e71ca2db0a0f3daac6a4b28fbd9c93c3",
+    "hash_despues": "2146c1431a587e0932ce498068404c16e71ca2db0a0f3daac6a4b28fbd9c93c3",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_estado_pista",
+    "filas_antes": 5,
+    "filas_despues": 5,
+    "hash_antes": "4651998a7d640874fc7a006896c95b662f1b626c33f02ef782500a249164a677",
+    "hash_despues": "4651998a7d640874fc7a006896c95b662f1b626c33f02ef782500a249164a677",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_estado_vuelo",
+    "filas_antes": 5,
+    "filas_despues": 5,
+    "hash_antes": "0e6b9f5fba38b7c908c535db0d195ca7dad5cf251cfa6de71330ddcd66597346",
+    "hash_despues": "0e6b9f5fba38b7c908c535db0d195ca7dad5cf251cfa6de71330ddcd66597346",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_fecha",
+    "filas_antes": 2923,
+    "filas_despues": 2923,
+    "hash_antes": "fd49fa211270f6d162c104f4675435d9402382199393f6cb10248671c11610ad",
+    "hash_despues": "fd49fa211270f6d162c104f4675435d9402382199393f6cb10248671c11610ad",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_hora",
+    "filas_antes": 25,
+    "filas_despues": 25,
+    "hash_antes": "58f54a9e17e417340c17e4a935c05ef8e57467f707bee8984ff96b72ed055e9e",
+    "hash_despues": "58f54a9e17e417340c17e4a935c05ef8e57467f707bee8984ff96b72ed055e9e",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_motivo_cancelacion",
+    "filas_antes": 5,
+    "filas_despues": 5,
+    "hash_antes": "664b30019c15cf65088d6abd52cd2d7422d7ca8dcb6193d0473799af0b3c1bed",
+    "hash_despues": "664b30019c15cf65088d6abd52cd2d7422d7ca8dcb6193d0473799af0b3c1bed",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_pista",
+    "filas_antes": 7,
+    "filas_despues": 7,
+    "hash_antes": "6ce0cd166b8e6bb58566f07faa79ab3db6966ed7f4779f57d26fa189122d9495",
+    "hash_despues": "6ce0cd166b8e6bb58566f07faa79ab3db6966ed7f4779f57d26fa189122d9495",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_ruta",
+    "filas_antes": 202,
+    "filas_despues": 202,
+    "hash_antes": "863ae3fad783b871acc6241536348356178946617238faedbff093f7977c63b6",
+    "hash_despues": "863ae3fad783b871acc6241536348356178946617238faedbff093f7977c63b6",
+    "igual": true
+  },
+  {
+    "tabla": "gold.dim_superficie_pista",
+    "filas_antes": 3,
+    "filas_despues": 3,
+    "hash_antes": "52463ba194b60aff34de0d417637eb514e5b69645143296c86838046d77046bf",
+    "hash_despues": "52463ba194b60aff34de0d417637eb514e5b69645143296c86838046d77046bf",
+    "igual": true
+  },
+  {
+    "tabla": "gold.fact_clima_diario",
+    "filas_antes": 1096,
+    "filas_despues": 1096,
+    "hash_antes": "9c5482be64f594fd8c1ba2a56d71e986cdb9a76e7cfcfd078987e8f3dc7e1bd3",
+    "hash_despues": "9c5482be64f594fd8c1ba2a56d71e986cdb9a76e7cfcfd078987e8f3dc7e1bd3",
+    "igual": true
+  },
+  {
+    "tabla": "gold.fact_interrupcion",
+    "filas_antes": 10858,
+    "filas_despues": 10858,
+    "hash_antes": "b8fd8734afb4b288f920e9b7b3c91f89e54fd393218490e96e6bddaca33a9c25",
+    "hash_despues": "b8fd8734afb4b288f920e9b7b3c91f89e54fd393218490e96e6bddaca33a9c25",
+    "igual": true
+  },
+  {
+    "tabla": "gold.fact_inventario_pista",
+    "filas_antes": 6,
+    "filas_despues": 6,
+    "hash_antes": "c92501622d71da7b237b2f90c0c27a321693f36db140fea8bd9a82a50ebce016",
+    "hash_despues": "c92501622d71da7b237b2f90c0c27a321693f36db140fea8bd9a82a50ebce016",
+    "igual": true
+  },
+  {
+    "tabla": "gold.fact_retraso_causa",
+    "filas_antes": 115680,
+    "filas_despues": 115680,
+    "hash_antes": "f1128fb9730a6774ff691fd30314934d578bb933b0fe439ca40e8758bdcf78f7",
+    "hash_despues": "f1128fb9730a6774ff691fd30314934d578bb933b0fe439ca40e8758bdcf78f7",
+    "igual": true
+  },
+  {
+    "tabla": "gold.fact_vuelo",
+    "filas_antes": 651051,
+    "filas_despues": 651051,
+    "hash_antes": "ef1133285a842ff0ceba017bc738a6624af2bcc5de9f066426e2e8ecf318c20c",
+    "hash_despues": "ef1133285a842ff0ceba017bc738a6624af2bcc5de9f066426e2e8ecf318c20c",
+    "igual": true
+  }
+]

@@ -1,0 +1,10 @@
+# Instalación definitiva de integración
+
+Fecha: 2026-12-07
+Carpeta de procedencia: C:\Users\ASUS ROG M16\Downloads\INF432_Bala_integracion
+Comando real:
+sqlcmd -S lpc:. -E -C -d master -l 8 -t 120 -b -I -f 65001 -v INF432_DB=DW_INF432_Bala_Aceptacion_E1_R9_FINAL_20261207 -i sql/instalar.sql
+Resultado: código de salida 0.
+Base creada: DW_INF432_Bala_Aceptacion_E1_R9_FINAL_20261207.
+Verificación posterior: 4 esquemas, 35 tablas, 10 procedimientos, 11 vistas, 27 FKs habilitadas/confiables, 0 filas en los cinco hechos.
+No se ejecutó ETL en esta instalación.

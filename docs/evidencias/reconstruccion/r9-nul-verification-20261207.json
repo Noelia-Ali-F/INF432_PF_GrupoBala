@@ -1,0 +1,35 @@
+{
+  "fecha": "2026-12-07",
+  "base": "DW_INF432_Bala_Aceptacion_E1_R9_20261207",
+  "metodo_fuente": "Python Path.read_bytes().count(b'\\x00') sobre los 36 CSV de vuelos",
+  "archivos_vuelos": 36,
+  "bytes_nul_fuente": 3245572,
+  "muestra": {
+    "archivo": "vuelos-2019-04.csv",
+    "linea": 2,
+    "campos_con_nul": [6, 10],
+    "origen": "BUR\\u0000\\u0000",
+    "destino": "SLC\\u0000\\u0000"
+  },
+  "verificacion_sql_binaria": {
+    "consulta": "CHARINDEX(0x0000, CONVERT(varbinary(max), [Origin]))",
+    "bronze": {
+      "fila": 1,
+      "datalength_origin": 10,
+      "nul_origin_binary_position": 6,
+      "datalength_dest": 10,
+      "nul_dest_binary_position": 6
+    },
+    "silver": {
+      "fila": 1,
+      "origen": "BUR",
+      "destino": "SLC",
+      "datalength_origin": 3,
+      "nul_origin_binary_position": 0,
+      "datalength_dest": 3,
+      "nul_dest_binary_position": 0
+    }
+  },
+  "conclusion": "La evidencia anterior vuelos_nul_bronce=0 y vuelos_nul_plata=0 no es válida como prueba binaria: la función de caracteres usada no detecta de forma fiable 0x0000 en la colación de SQL Server. No hubo pérdida antes de Bronce. Los NUL se conservan en Bronce y se normalizan exclusivamente en Plata mediante TRIM(NCHAR(0) FROM ...).",
+  "regresion_etl": "No se requiere corrección de etl/fuentes.py, etl/cargar.py ni de los procedimientos de Bronce/Plata."
+}

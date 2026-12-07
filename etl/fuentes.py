@@ -67,24 +67,102 @@ def flight_month(period):
 
 def reference_data():
     path, airports = download("airports.csv", AIRPORTS)
+    rejection_fields = ["fuente", "archivo", "fila", "clave_negocio", "valor_original",
+                        "regla", "motivo", "clasificacion"]
+    airport_rejections = []
     with path.open(encoding="utf-8-sig", newline="") as source, (OUT / "aeropuertos.csv").open("w", encoding="utf-8", newline="") as result:
         reader = csv.DictReader(source)
         writer = csv.DictWriter(result, fieldnames=AIRPORT)
         writer.writeheader()
         total = selected = 0
-        for row in reader:
+        seen_iata = set()
+        for line, row in enumerate(reader, start=2):
             total += 1
-            if row["iso_country"] in {"US", "PR", "VI", "GU", "AS", "MP"} and row["iata_code"]:
+            in_scope = row["iso_country"] in {"US", "PR", "VI", "GU", "AS", "MP"}
+            iata = row["iata_code"].strip().upper()
+            if not in_scope:
+                airport_rejections.append({"fuente": "OurAirports", "archivo": path.name, "fila": line,
+                    "clave_negocio": row["id"], "valor_original": row["iso_country"],
+                    "regla": "pais_fuera_alcance", "motivo": "País fuera del alcance territorial definido",
+                    "clasificacion": "alcance"})
+            elif not iata:
+                airport_rejections.append({"fuente": "OurAirports", "archivo": path.name, "fila": line,
+                    "clave_negocio": row["id"], "valor_original": row["iata_code"],
+                    "regla": "iata_ausente_fuera_alcance", "motivo": "Sin código IATA; no se incorpora al catálogo operativo",
+                    "clasificacion": "alcance"})
+            elif not row["id"].strip().isdigit() or int(row["id"]) <= 0:
+                airport_rejections.append({"fuente": "OurAirports", "archivo": path.name, "fila": line,
+                    "clave_negocio": row["id"], "valor_original": row["id"],
+                    "regla": "clave_aeropuerto_invalida", "motivo": "Identificador no entero positivo",
+                    "clasificacion": "calidad"})
+            elif iata in seen_iata:
+                airport_rejections.append({"fuente": "OurAirports", "archivo": path.name, "fila": line,
+                    "clave_negocio": row["id"], "valor_original": iata,
+                    "regla": "aeropuerto_duplicado", "motivo": "Código IATA repetido en el extracto",
+                    "clasificacion": "calidad"})
+            else:
+                seen_iata.add(iata)
                 writer.writerow({key: row[key] for key in AIRPORT})
                 selected += 1
-        airports.update(columnas=reader.fieldnames, conservadas=AIRPORT, filas=total, alcance=selected)
+                if not row["elevation_ft"].strip():
+                    airport_rejections.append({"fuente": "OurAirports", "archivo": path.name, "fila": line,
+                        "clave_negocio": row["id"], "valor_original": row["elevation_ft"],
+                        "regla": "elevacion_vacia", "motivo": "Atributo faltante conservado como diagnóstico; no se rechaza",
+                        "clasificacion": "diagnostico"})
+        airports.update(columnas=reader.fieldnames, conservadas=AIRPORT, filas=total, alcance=selected,
+                        rechazos="rechazos_aeropuertos.csv")
+    with (OUT / "rechazos_aeropuertos.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rejection_fields)
+        writer.writeheader()
+        writer.writerows(airport_rejections)
     path, climate = download("USW00024127.dly", NOAA)
     lines = path.read_text(encoding="ascii").splitlines()
     if not lines or any(len(line) != 269 or line[:11] != "USW00024127" for line in lines):
         raise ValueError("No se reconoce el formato fijo de NOAA")
-    selected = [line for line in lines if int(line[11:15]) >= 2019 and line[17:21] in {"PRCP", "SNOW", "SNWD", "TMAX", "TMIN", "AWND"}]
+    climate_rejections = []
+    elements = {"PRCP", "SNOW", "SNWD", "TMAX", "TMIN", "AWND"}
+    selected = []
+    for line_number, line in enumerate(lines, start=1):
+        year, month, element = int(line[11:15]), int(line[15:17]), line[17:21]
+        if year < 2019 or element not in elements:
+            climate_rejections.append({"fuente": "NOAA", "archivo": path.name, "fila": line_number,
+                "clave_negocio": f"{line[:11]}-{year:04}-{month:02}-{element}", "valor_original": line,
+                "regla": "linea_fuera_alcance", "motivo": "Año o elemento fuera de la ventana seleccionada",
+                "clasificacion": "alcance"})
+            continue
+        selected.append(line)
+        for day in range(1, 32):
+            # NOAA usa posiciones base 1: valor 22–26, MFLAG 27,
+            # QFLAG 28 y SFLAG 29. En Python el valor comienza en índice 21.
+            offset = 21 + 8 * (day - 1)
+            raw_value = line[offset:offset + 5]
+            qflag = line[offset + 6:offset + 7]
+            try:
+                date(year, month, day)
+                valid_date = True
+            except ValueError:
+                valid_date = False
+                climate_rejections.append({"fuente": "NOAA", "archivo": path.name, "fila": line_number,
+                    "clave_negocio": f"{line[:11]}-{year:04}-{month:02}-{day:02}-{element}", "valor_original": raw_value,
+                    "regla": "relleno_calendario", "motivo": "Posición de día inexistente en el mes",
+                    "clasificacion": "diagnostico"})
+            if valid_date and qflag.strip():
+                climate_rejections.append({"fuente": "NOAA", "archivo": path.name, "fila": line_number,
+                    "clave_negocio": f"{line[:11]}-{year:04}-{month:02}-{day:02}-{element}", "valor_original": raw_value,
+                    "regla": "qflag_no_vacia", "motivo": f"Indicador QFLAG={qflag}",
+                    "clasificacion": "calidad"})
+            elif valid_date and raw_value.strip() == "-9999":
+                climate_rejections.append({"fuente": "NOAA", "archivo": path.name, "fila": line_number,
+                    "clave_negocio": f"{line[:11]}-{year:04}-{month:02}-{day:02}-{element}", "valor_original": raw_value,
+                    "regla": "valor_centinela", "motivo": "Valor NOAA -9999 sin observación",
+                    "clasificacion": "calidad"})
     (OUT / "clima.dly").write_text("\n".join(selected) + "\n", encoding="ascii")
-    climate.update(formato="ASCII, ancho fijo de 269 caracteres", filas=len(lines), alcance=len(selected))
+    with (OUT / "rechazos_clima.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rejection_fields)
+        writer.writeheader()
+        writer.writerows(climate_rejections)
+    climate.update(formato="ASCII, ancho fijo de 269 caracteres", filas=len(lines), alcance=len(selected),
+                   rechazos="rechazos_clima.csv")
     return airports, climate, runway_inventory()
 
 
@@ -110,11 +188,9 @@ def replica_month(period):
     year, month = map(int, period.split("-"))
     start = f"{period}-01"
     end = f"{year + (month == 12)}-{month % 12 + 1:02}-01"
-    columns = [
-        f"trimRight(toString({name}), char(0)) AS {name}"
-        if name in {"Origin", "Dest", "CancellationCode", "OriginState", "DestState"} else name
-        for name in FLIGHT
-    ]
+    # La consulta conserva los FixedString tal como los entrega la réplica.
+    # La eliminación de terminadores NUL se realiza en Plata, no en Bronce.
+    columns = FLIGHT
     query = (f"SELECT {', '.join(columns)} FROM ontime WHERE FlightDate >= '{start}' "
              f"AND FlightDate < '{end}' AND (Origin='SLC' OR Dest='SLC') FORMAT CSVWithNames")
     endpoint = "https://play.clickhouse.com/?user=play"
@@ -128,7 +204,9 @@ def replica_month(period):
             raise ValueError(f"Esquema inesperado: {reader.fieldnames}")
         count = 0
         for row in reader:
-            if None in row or None in row.values() or "SLC" not in (row["Origin"], row["Dest"]) or not start <= row["FlightDate"] < end:
+            if (None in row or None in row.values()
+                    or "SLC" not in (row["Origin"].rstrip("\x00"), row["Dest"].rstrip("\x00"))
+                    or not start <= row["FlightDate"] < end):
                 raise ValueError(f"Extracto incompleto o fuera de alcance: {period}")
             count += 1
     if count < 5000:

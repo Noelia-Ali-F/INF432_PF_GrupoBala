@@ -1,5 +1,7 @@
 SET NOCOUNT ON;
-IF DB_NAME()<>'DW_INF432_Bala' THROW 50000,'Base incorrecta',1;
+IF SCHEMA_ID('bronze') IS NULL OR SCHEMA_ID('silver') IS NULL
+   OR SCHEMA_ID('gold') IS NULL OR SCHEMA_ID('etl') IS NULL
+   THROW 50000,'Base incorrecta: faltan esquemas del proyecto',1;
 SET XACT_ABORT ON;
 
 DECLARE @esperados int=TRY_CONVERT(int,SESSION_CONTEXT(N'inf432_vuelos_esperados')),
@@ -20,6 +22,7 @@ EXEC bronze.usp_pista;
 
 INSERT etl.carga DEFAULT VALUES;
 DECLARE @id bigint=SCOPE_IDENTITY();
+EXEC etl.usp_registrar_rechazos_fuente @id;
 EXEC silver.usp_cargar @id;
 EXEC silver.usp_pistas @id;
 EXEC gold.usp_cargar @fecha_inventario;
@@ -28,6 +31,9 @@ UPDATE etl.carga SET fin=SYSUTCDATETIME(),
     vuelos_bronze=(SELECT COUNT(*) FROM bronze.vuelo),
     vuelos_silver=(SELECT COUNT(*) FROM silver.vuelo),
     rechazados=(SELECT COUNT(*) FROM etl.rechazo WHERE run_id=@id),
+    rechazos_fuente=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='calidad'),
+    exclusiones_alcance=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='alcance'),
+    diagnosticos_fuente=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='diagnostico'),
     vuelos_gold=(SELECT COUNT(*) FROM gold.fact_vuelo),
     aeropuertos_bronze=(SELECT COUNT(*) FROM bronze.aeropuerto),
     clima_bronze=(SELECT COUNT(*) FROM bronze.clima),

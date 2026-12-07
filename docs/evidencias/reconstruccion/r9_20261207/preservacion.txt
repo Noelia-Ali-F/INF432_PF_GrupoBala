@@ -1,0 +1,6 @@
+PBIX: ED0540E20D88AB28A913948E768835FB65C7732120A63855038A8E7590F3AFC4 (10.750.793 bytes)
+PDF: E02333B861282CC706EB0583E7A55ED8D8A73FDF8E59249D41130746BE14256E
+DW_INF432_Bala: 4 cargas, 651051 vuelos, 115680 causas, 6 pistas antes/después de las pruebas.
+DW_INF432_Bala_Aceptacion_E1_20261207: 2 cargas originales, sin datos temporales residuales.
+DW_INF432_Bala_Aceptacion_E1_R9_20261207: 3 cargas efectivas (run_id 1,2,4), 18/18 hashes de hechos/dimensiones iguales después de recarga.
+No se ejecutaron DML sobre la base operativa.

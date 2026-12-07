@@ -49,6 +49,7 @@ if ($env:COMPUTERNAME -ne $equipoPrueba) { throw 'Esta terminal no corresponde a
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 # .env es una plantilla local. Los scripts leen la variable del proceso.
 $env:INF432_SQL_SERVER = 'lpc:.'
+$env:INF432_SQL_DATABASE = 'DW_INF432_Bala'
 sqlcmd -S lpc:. -E -C -d master -b -W -Q "SET NOCOUNT ON; SELECT SERVERPROPERTY('MachineName') AS equipo_sql, CONNECTIONPROPERTY('net_transport') AS transporte; IF COALESCE(CONNECTIONPROPERTY('net_transport'),'') <> 'Shared memory' THROW 51000,'Transporte no local',1; IF DB_ID(N'DW_INF432_Bala') IS NOT NULL THROW 51001,'La base ya existe; usar otra instancia aislada',1;"
 ```
 
@@ -60,10 +61,10 @@ $python = '.\.venv-reconstruccion\Scripts\python.exe'
 & $python -m pip install -r mineria/requirements.txt
 & $python -m ipykernel install --prefix .venv-reconstruccion --name python3
 & $python -X utf8 etl/fuentes.py --replica
-sqlcmd -S lpc:. -E -C -b -I -f 65001 -i sql/instalar.sql
+sqlcmd -S lpc:. -E -C -b -I -f 65001 -v INF432_DB=DW_INF432_Bala -i sql/instalar.sql
 & $python -u -X utf8 etl/cargar.py --cargas 2
-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/02_pruebas.sql
-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/01_analiticas.sql
+sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/02_pruebas.sql
+sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/01_analiticas.sql
 ```
 
 [Instalar](sql/instalar.sql) ejecuta estos archivos en orden. El [cargador](etl/cargar.py) prepara las tablas temporales de origen y llama a [ejecutar_todo.sql](sql/ejecutar_todo.sql) en la misma conexión.
@@ -92,7 +93,7 @@ $notebooks = @(
 foreach ($notebook in $notebooks) {
     & $python -m nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=900 $notebook
 }
-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/03_modelos.sql
+sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/03_modelos.sql
 ```
 
 ## Power BI
@@ -109,9 +110,9 @@ Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluabl
 - [Diapositivas editables](docs/INF432_PF_GrupoBala_Diapositivas.pptx) y [PDF](docs/INF432_PF_GrupoBala_Diapositivas.pdf).
 - [Bitácora ETL](docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf), [diccionario de datos](docs/diccionario_datos.md) y [validación DAX–SQL](docs/evidencias/powerbi/validacion-dax-autenticada.json).
 - [Anexo A · ficha del proyecto (DOCX)](docs/INF432_PF_GrupoBala_Anexo_A.docx) y [PDF](docs/INF432_PF_GrupoBala_Anexo_A.pdf).
-- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
+- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md), [verificación aislada R2/R3](docs/auditoria_final/VERIFICACION_R2_R3_20261207.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
 
-El histórico termina en marzo de 2022. La selección de SLC, período y columnas ocurre antes de Bronce y la aceptación docente de C-07 permanece abierta. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
+El histórico termina en marzo de 2022. El escenario SLC, su período y columnas constituyen el dataset elegido por el grupo; Bronce conserva ese extracto y Plata normaliza los `FixedString`. No existe una aceptación docente específica publicada para C-07. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
 
 ## Uso de IA
 

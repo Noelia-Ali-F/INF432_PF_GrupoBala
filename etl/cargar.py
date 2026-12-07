@@ -10,17 +10,18 @@ from pathlib import Path
 
 import pyodbc
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("INF432_PROJECT_ROOT", str(Path(__file__).resolve().parents[1])))
 EVIDENCE = ROOT / "docs" / "evidencias"
 
 
 def connect():
     server = os.environ.get("INF432_SQL_SERVER", "lpc:.")
+    database = os.environ.get("INF432_SQL_DATABASE", "DW_INF432_Bala")
     if server.lower() not in {"lpc:.", "lpc:localhost", "lpc:(local)"}:
         raise ValueError("Use la instancia local mediante memoria compartida.")
     return pyodbc.connect(
         f"DRIVER={{ODBC Driver 18 for SQL Server}};SERVER={server};UseFMTONLY=Yes;"
-        "DATABASE=DW_INF432_Bala;Trusted_Connection=yes;TrustServerCertificate=yes;", timeout=10
+        f"DATABASE={database};Trusted_Connection=yes;TrustServerCertificate=yes;", timeout=10
     )
 
 
@@ -28,6 +29,17 @@ def csv_rows(paths):
     for path in paths:
         with path.open(encoding="utf-8-sig", newline="") as stream:
             yield from csv.DictReader(stream)
+
+
+def rejection_rows(paths):
+    fields = ("fuente", "archivo", "fila", "clave_negocio", "valor_original",
+              "regla", "motivo", "clasificacion")
+    for path in paths:
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                yield tuple(row.get(field, "") for field in fields)
 
 
 def load():
@@ -57,6 +69,27 @@ def load():
                 @LockOwner='Transaction',@LockTimeout=10000;
             IF @estado<0 THROW 50002,'No se obtuvo el bloqueo ETL',1;
         """)
+        cursor.execute("""
+            CREATE TABLE #rechazo_fuente (
+                ordinal bigint IDENTITY,
+                fuente varchar(32), archivo nvarchar(260), fila bigint,
+                clave_negocio nvarchar(200), valor_original nvarchar(4000),
+                regla varchar(64), motivo nvarchar(500), clasificacion varchar(16)
+            )
+        """)
+        rejection_files = [processed / "rechazos_aeropuertos.csv", processed / "rechazos_clima.csv"]
+        bulk_rejections = db.cursor()
+        bulk_rejections.fast_executemany = True
+        bulk_rejections.setinputsizes([
+            (pyodbc.SQL_VARCHAR, 32, 0), (pyodbc.SQL_WVARCHAR, 260, 0),
+            (pyodbc.SQL_BIGINT, 8, 0), (pyodbc.SQL_WVARCHAR, 200, 0),
+            (pyodbc.SQL_WVARCHAR, 4000, 0), (pyodbc.SQL_VARCHAR, 64, 0),
+            (pyodbc.SQL_WVARCHAR, 500, 0), (pyodbc.SQL_VARCHAR, 16, 0),
+        ])
+        bulk_rejections.executemany(
+            "INSERT #rechazo_fuente(fuente,archivo,fila,clave_negocio,valor_original,regla,motivo,clasificacion) VALUES (?,?,?,?,?,?,?,?)",
+            rejection_rows(rejection_files),
+        )
         climate = (processed / "clima.dly").read_text(encoding="ascii").splitlines()
         for table, rows in (
             ("vuelo", csv_rows(paths)),

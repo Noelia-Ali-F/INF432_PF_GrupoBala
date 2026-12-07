@@ -10,7 +10,7 @@ Fecha de validación local: 6 de diciembre de 2026. Las cifras de referencia se 
 | perfil-pistas.json | Columnas reales del catálogo, hash y filas de infraestructura con aeropuerto KSLC |
 | pruebas-sql.log | Cobertura final por IATA, serie temporal, conciliación y pruebas de calidad en SQL Server |
 
-El ZIP oficial y los extractos de réplica se conservan separados. Se cotejó el volumen de SLC de enero de 2022. La API remota filtra vuelos por origen/destino y no devuelve datos de titulares ni de matrícula. Se retiró el relleno nulo de columnas de ancho fijo al serializar las claves de texto de ClickHouse. Bronce conserva el extracto CSV resultante. La réplica usa valores numéricos por defecto para columnas ausentes; Plata requiere un estado de vuelo y una llegada evaluables para calcular puntualidad.
+El ZIP oficial y los extractos de réplica se conservan separados. Se cotejó el volumen de SLC de enero de 2022. La API remota filtra vuelos por origen/destino y no devuelve datos de titulares ni de matrícula. La extracción conserva el relleno NUL de columnas `FixedString` al serializar; Bronce conserva el extracto CSV resultante y Plata retira los terminadores durante el tipado. La réplica usa valores numéricos por defecto para columnas ausentes; Plata requiere un estado de vuelo y una llegada evaluables para calcular puntualidad.
 
 - BTS, ficha de la tabla operativa y disponibilidad pública. https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ
 - ClickHouse, réplica de BTS y su tipado. https://clickhouse.com/docs/getting-started/sample-datasets/ontime

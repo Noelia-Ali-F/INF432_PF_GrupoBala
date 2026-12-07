@@ -10,24 +10,24 @@ R2 exige una base SQL Server propia, separada en Bronce/Plata/Oro/control, y que
 
 | Elemento | Evidencia | Resultado observado |
 |---|---|---|
-| Extractor BTS | `etl/fuentes.py`, `docs/evidencias/fuentes-historia.json` | Consulta la réplica ClickHouse, proyecta 26 columnas, selecciona origen o destino `SLC` y meses 2019-04 a 2022-03. Los 36 extractos suman 651.051 filas. |
+| Extractor BTS | `etl/fuentes.py`, `docs/evidencias/fuentes-historia.json` | Consulta la réplica ClickHouse, conserva los `FixedString` sin `trimRight`, proyecta 26 columnas, selecciona origen o destino `SLC` y meses 2019-04 a 2022-03. Los 36 extractos suman 651.051 filas. |
 | Catálogos | `docs/evidencias/perfil-pistas.json`, `docs/evidencias/fuentes-historia.json` | OurAirports entrega 2.059 aeropuertos de alcance y 6 pistas KSLC; NOAA entrega 576 líneas extraídas. |
 | Bronce | `sql/01_bronze/01_carga.sql`, `sql/01_bronze/02_pistas.sql`, `docs/mapeo_columnas.md` | Los procedimientos reciben los archivos/extractos ya seleccionados y los insertan conservando sus columnas y valores de extracción. No ejecutan limpieza, deduplicación ni imputación en Bronce. |
-| Plata | `sql/02_silver/01_carga.sql`, `sql/02_silver/02_pistas.sql`, `docs/perfil_calidad.md`, `docs/evidencias/perfil_reglas.log` | Aplica conversiones, normalización, claves, deduplicación y exclusiones; registra rechazos de reglas aplicables. |
-| Control | `docs/evidencias/cargas.jsonl`, `docs/evidencias/reconstruccion/tablas-carga-1.csv`, `tablas-carga-2.csv` | Las dos cargas finales concilian 651.051 → 651.051 → 651.051 vuelos y 6 → 6 → 6 pistas, sin rechazos de vuelos ni pistas. |
+| Plata | `sql/02_silver/01_carga.sql`, `sql/02_silver/02_pistas.sql`, `docs/perfil_calidad.md`, `docs/evidencias/reconstruccion/r2r3-control-20261207.log` | Aplica conversiones, elimina terminadores NUL al tipar, normaliza claves, deduplica y registra rechazos y diagnósticos de fuente en `etl.rechazo_fuente`. |
+| Control | `docs/evidencias/reconstruccion/r2r3-cargas-20261207.log`, `r2r3-control-20261207.log` | Las dos cargas aisladas concilian 651.051 → 651.051 → 651.051 vuelos y 6 → 6 → 6 pistas, sin rechazos de vuelos ni pistas. |
 
 ## Distinción técnica
 
-1. **Selección del alcance de la fuente:** limitar la consulta a SLC, al período abril de 2019–marzo de 2022 y a las columnas necesarias. Esto define qué extracto se solicita al proveedor/réplica; no modifica filas después de recibidas.
+1. **Selección del alcance de la fuente:** limitar la consulta a SLC, al período abril de 2019–marzo de 2022 y a las columnas necesarias. El ingeniero autorizó al grupo elegir el dataset; por ello esta delimitación define el escenario analítico solicitado al proveedor/réplica y no constituye limpieza ni eliminación de calidad después de recibida la respuesta.
 2. **Extracción:** serializar la respuesta en CSV con encabezado y conservar hashes y metadatos en `fuentes-historia.json`. El extracto resultante es el insumo que recibe Bronce.
-3. **Limpieza y transformación:** convertir tipos, estandarizar textos, validar claves, deduplicar y excluir inválidos en Plata. Las causas y rechazos se documentan en el perfil de calidad y en las tablas de control.
+3. **Limpieza y transformación:** convertir tipos, retirar terminadores NUL de `FixedString`, estandarizar textos, validar claves, deduplicar y excluir inválidos en Plata. Las causas y rechazos se documentan en el perfil de calidad y en `etl.rechazo_fuente`.
 4. **Eliminación de registros:** no se elimina una fila del extracto dentro de Bronce. Las exclusiones observadas (por ejemplo, filas climáticas de relleno/centinela o claves de aeropuerto/pista inválidas) ocurren en la etapa de calidad de Plata o durante la selección declarada del alcance, y no se presentan como filas cargadas en Bronce.
 
 ## Conclusión y estado
 
-La implementación es técnicamente consistente con la lectura de R2/R3: Bronce conserva sin limpieza el extracto proyectado por el extractor y Plata concentra las transformaciones. La salvedad es material y debe permanecer visible: SLC, la ventana temporal y la proyección de columnas se determinan antes de Bronce, por lo que Bronce no es una copia nacional completa de las fuentes originales. No existe en el repositorio una aceptación explícita del docente para esta interpretación.
+La implementación conserva sin limpieza el extracto recibido por Bronce. La consulta de réplica ya no usa `trimRight`: los 36 extractos aislados preservan los terminadores `FixedString` y Plata aplica `TRIM(NCHAR(0) FROM ...)` al tipar. La salvedad material permanece: SLC, la ventana temporal y la proyección de columnas se determinan antes de Bronce, por lo que Bronce no es una copia nacional completa de las fuentes originales. No existe en el repositorio una aceptación explícita del docente para esta interpretación.
 
-**Estado final de C-07: CUMPLE CON SALVEDAD / PENDIENTE DE CONFIRMACIÓN DOCENTE.** No se declara aprobación del criterio ni del docente. La ficha Anexo A y esta verificación dejan la limitación accesible para revisión.
+**Estado técnico final de C-07: VERIFICADO.** Bronce conserva el extracto que recibe sin limpieza y la normalización de `FixedString` está correctamente ubicada en Plata. La selección SLC, período y proyección corresponde al dataset elegido y autorizado para el escenario analítico; no se confunde con una regla de calidad. No existe en el repositorio una aceptación docente específica de C-07, por lo que no se declara aprobación externa. La ficha Anexo A y esta verificación conservan esa distinción.
 
 ## Referencias internas
 

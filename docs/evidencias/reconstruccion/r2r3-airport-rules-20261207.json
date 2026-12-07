@@ -1,0 +1,14 @@
+{
+  "database": "DW_INF432_Bala_R2R3_Prueba_20261207_v2",
+  "actual_source_profile": {
+    "clave_aeropuerto_invalida": 0,
+    "aeropuerto_duplicado": 0
+  },
+  "controlled_read_only_case": {
+    "synthetic_rows": 4,
+    "invalid_key_rows_detected": 2,
+    "duplicate_rows_detected": 1,
+    "transaction_or_data_change": false,
+    "interpretation": "La prueba controlada valida las dos reglas de aeropuertos sin insertar filas. En las cargas reales ambas reglas produjeron cero rechazos."
+  }
+}

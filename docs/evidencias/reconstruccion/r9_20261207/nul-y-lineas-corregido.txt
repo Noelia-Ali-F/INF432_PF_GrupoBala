@@ -1,0 +1,8 @@
+Evidencia corregida de NUL (2026-12-07)
+Método fuente: Python Path.read_bytes().count(b"\x00") sobre los 36 CSV de vuelos.
+Resultado real: archivos=36; bytes_nul=3245572.
+Muestra: vuelos-2019-04.csv, línea 2; Origin=BUR\0\0; Dest=SLC\0\0.
+SQL binario: CHARINDEX(0x0000, CONVERT(varbinary(max), [Origin])).
+Bronce: fila=1, DATALENGTH Origin=10, posición NUL=6; Dest=10, posición=6.
+Plata: fila=1, origen=BUR, destino=SLC, DATALENGTH=3 y posición NUL=0.
+Conclusión: la consulta anterior vuelos_nul_bronce=0 no era una prueba binaria fiable; Bronce conserva y Plata normaliza.
