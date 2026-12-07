@@ -38,7 +38,7 @@ Fecha de revisión: 07/12/2026. La fuente de autoridad es `Referencias/INF432_PF
 | 12 | Cinco páginas, solo Oro y decisión por página | CUMPLE CON SALVEDAD | PDF, PBIX, PBIR y ocho conciliaciones verificadas. Se conserva la salvedad documental sobre licencia específica; las tres limitaciones visuales menores permanecen. |
 | 13 | Recomendación, impacto y monitoreo por decisión | CUMPLE | Informe, matriz y diapositivas. |
 | 14 | Reconstrucción aislada y notebooks de principio a fin | CUMPLE CON SALVEDAD | Evidencias históricas de la ejecución aislada. No se repitió en este cierre. |
-| 15 | Estructura, README, commits de todos y etiqueta `entrega-final` | PENDIENTE | Estructura, README y 18 commits verificables tras este cierre. La etiqueta todavía no existe. |
+| 15 | Estructura, README, commits de todos y etiqueta `entrega-final` | PENDIENTE | Estructura, README y 19 commits verificables tras este cierre. La etiqueta todavía no existe. |
 
 ## Rúbrica y posibles descuentos
 
@@ -79,7 +79,7 @@ No se encontró número de grupo asignado en el enunciado, la plantilla ni el co
 ## Correcciones ejecutadas en este cierre
 
 - Se corrigió la explicación de F2 y F3 para indicar que F2 puede tener varias filas por vuelo debido a las causas, y que las consultas agregan o cuentan claves distintas.
-- Se conserva el historial previo y este cierre añade el commit de publicación del PBIX; `main` queda con 18 commits (15 sin merges y tres merges).
+- Se conserva el historial previo y este cierre añade el commit de publicación del PBIX; `main` queda con 19 commits (16 sin merges y tres merges).
 - Se movieron los cinco entregables académicos obligatorios a `docs/` con sus nombres definitivos.
 - Se actualizó README con las rutas nuevas y el estado del PBIX.
 - Se publicó `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.760.442 bytes, SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.
