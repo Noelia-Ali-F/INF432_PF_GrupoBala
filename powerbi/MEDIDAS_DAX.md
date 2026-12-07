@@ -426,3 +426,7 @@ Tabla Pronosticos. Formato 0.00%.
 VAR validas = FILTER(Pronosticos,Pronosticos[etapa]="prueba" && NOT ISBLANK(Pronosticos[observado]) && NOT ISBLANK(Pronosticos[inferior]) && NOT ISBLANK(Pronosticos[superior])) RETURN IF(HASONEVALUE(Pronosticos[modelo]),DIVIDE(COUNTROWS(FILTER(validas,Pronosticos[observado]>=Pronosticos[inferior] && Pronosticos[observado]<=Pronosticos[superior])),COUNTROWS(validas)))
 ```
 
+## Control del PBIX definitivo
+
+El modelo contiene 53 medidas DAX en 17 tablas y se conecta exclusivamente a `gold` de `DW_INF432_Bala` en modo Import. La conciliación autenticada con SQL Server para los siete KPI principales coincide: 651.051 vuelos, 640.193 evaluables, 559.195 puntuales, A15 87,3478779 %, 9.683 cancelaciones, tasa 1,4872875 % y 1.175 desvíos. El rango mensual de la página de resumen es de 36 meses (`2019-04`–`2022-03`).
+

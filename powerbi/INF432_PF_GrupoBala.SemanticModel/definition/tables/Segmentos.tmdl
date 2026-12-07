@@ -79,7 +79,13 @@ table Segmentos
 		summarizeBy: none
 		sourceColumn: retraso_promedio
 
+	column perfil_riesgo
+		dataType: string
+		lineageTag: 4a8aefcc-7dc7-4ca9-a4dd-9d3e5d6ab432
+		summarizeBy: none
+		sourceColumn: perfil_riesgo
+
 	partition Segmentos = m
 		mode: import
-		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT CONCAT(r.origen,' -> ',r.destino) ruta,r.origen,r.destino,CONCAT('Grupo ',s.cluster) grupo,s.vuelos,s.distancia,s.tasa_atraso,s.tasa_cancelacion,s.retraso_promedio FROM gold.vw_segmento_ruta s JOIN gold.dim_ruta r ON s.ruta_key=r.ruta_key"])
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="WITH segmentos AS (SELECT s.cluster,s.vuelos,s.distancia,s.tasa_atraso,s.tasa_cancelacion,s.retraso_promedio,r.origen,r.destino FROM gold.vw_segmento_ruta AS s JOIN gold.dim_ruta AS r ON s.ruta_key=r.ruta_key),perfiles AS (SELECT cluster,AVG(tasa_atraso) AS tasa_atraso_grupo,AVG(tasa_cancelacion) AS tasa_cancelacion_grupo,AVG(retraso_promedio) AS retraso_grupo,COUNT_BIG(*) AS rutas_grupo FROM segmentos GROUP BY cluster),ordenados AS (SELECT p.*,RANK() OVER (ORDER BY tasa_atraso_grupo,tasa_cancelacion_grupo,retraso_grupo) AS orden_bajo,RANK() OVER (ORDER BY tasa_atraso_grupo DESC,tasa_cancelacion_grupo DESC,retraso_grupo DESC) AS orden_alto,COUNT_BIG(*) OVER () AS total_grupos FROM perfiles AS p) SELECT CONCAT(s.origen,' -> ',s.destino) AS ruta,s.origen,s.destino,CONCAT('Grupo ',s.cluster) AS grupo,CASE WHEN o.total_grupos=1 THEN 'Riesgo relativo único' WHEN o.orden_bajo=1 AND o.orden_alto=1 THEN 'Riesgo relativo equivalente' WHEN o.orden_bajo=1 THEN 'Menor riesgo relativo' WHEN o.orden_alto=1 THEN 'Mayor riesgo relativo' ELSE 'Riesgo relativo intermedio' END AS perfil_riesgo,s.vuelos,s.distancia,s.tasa_atraso,s.tasa_cancelacion,s.retraso_promedio FROM segmentos AS s JOIN ordenados AS o ON s.cluster=o.cluster"])
 

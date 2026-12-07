@@ -3,9 +3,9 @@
   "name": "b15f663c80fc5d52b644",
   "position": {
     "x": 16,
-    "y": 662,
+    "y": 850,
     "width": 1248,
-    "height": 49,
+    "height": 65,
     "z": 15,
     "tabOrder": 15
   },
@@ -18,7 +18,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada punto identifica una ruta dirigida. La silueta y el ARI corresponden a la ejecución operativa completa. Priorice la revisión considerando el volumen.'"
+                  "Value": "'El perfil semántico se deriva del atraso medio por grupo; menor atraso = Menor riesgo relativo y mayor atraso = Mayor riesgo relativo. La cancelación y la demora se usan como desempate; los empates completos se muestran como Riesgo relativo equivalente. Priorice sus rutas considerando también el volumen. El 12,04 % es el promedio simple de las tasas de atraso de las 190 rutas segmentadas; el 12,65 % es la tasa global de atraso sobre las llegadas evaluables de la población operativa.'"
                 }
               }
             }
@@ -68,7 +68,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cada punto identifica una ruta dirigida. La silueta y el ARI corresponden a la ejecución operativa completa. Priorice la revisión considerando el volumen.",
+                    "value": "El perfil semántico se deriva del atraso medio por grupo; menor atraso = Menor riesgo relativo y mayor atraso = Mayor riesgo relativo. La cancelación y la demora se usan como desempate; los empates completos se muestran como Riesgo relativo equivalente. Priorice sus rutas considerando también el volumen. El 12,04 % es el promedio simple de las tasas de atraso de las 190 rutas segmentadas; el 12,65 % es la tasa global de atraso sobre las llegadas evaluables de la población operativa.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

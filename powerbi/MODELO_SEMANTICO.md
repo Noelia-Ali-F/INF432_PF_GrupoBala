@@ -37,7 +37,7 @@ SELECT aeropuerto_key,iata FROM gold.dim_aeropuerto
 ### Ruta
 
 ```sql
-SELECT ruta_key,CONCAT(origen,' → ',destino) ruta FROM gold.dim_ruta
+SELECT ruta_key,CONCAT(origen,' -> ',destino) ruta FROM gold.dim_ruta
 ```
 
 ### Demoras
@@ -85,7 +85,7 @@ SELECT IIF(observado=1,'Atrasado','Puntual') observado,IIF(predicho=1,'Atrasado'
 ### Segmentos
 
 ```sql
-SELECT CONCAT(r.origen,' → ',r.destino) ruta,r.origen,r.destino,CONCAT('Grupo ',s.cluster) grupo,s.vuelos,s.distancia,s.tasa_atraso,s.tasa_cancelacion,s.retraso_promedio FROM gold.vw_segmento_ruta s JOIN gold.dim_ruta r ON s.ruta_key=r.ruta_key
+SELECT CONCAT(r.origen,' -> ',r.destino) ruta,r.origen,r.destino,CONCAT('Grupo ',s.cluster) grupo,s.vuelos,s.distancia,s.tasa_atraso,s.tasa_cancelacion,s.retraso_promedio FROM gold.vw_segmento_ruta s JOIN gold.dim_ruta r ON s.ruta_key=r.ruta_key
 ```
 
 ### Evaluacion
@@ -108,7 +108,7 @@ SELECT d.fecha,s.y,CASE WHEN s.y IS NULL THEN 'Futuro' WHEN EXISTS(SELECT 1 FROM
 
 ## Decisiones de conciliación
 
-La etiqueta de ruta usa ASCII `->` para evitar que el renderizador sustituya el separador Unicode por `?`. La consulta C8 de Gold usa `extremo_alto IS NOT NULL`, por lo que el área total C8 es 5.773.650 ft²; la medida Área abierta C8 es el subconjunto adicional con estado Abierta y vale 5.039.700 ft². K-means recibe las 190 rutas de Gold con al menos 100 llegadas evaluables y conserva su run operativo en Oro.
+Las consultas M efectivas de `Ruta` y `Segmentos` usan el separador ASCII `->` (no `→`) para evitar sustituciones por `?` en el renderizador. La consulta C8 de Gold usa `extremo_alto IS NOT NULL`, por lo que el área total C8 es 5.773.650 ft²; la medida Área abierta C8 es el subconjunto adicional con estado Abierta y vale 5.039.700 ft². K-means recibe las 190 rutas de Gold con al menos 100 llegadas evaluables y conserva su run operativo en Oro.
 
 ## Relaciones activas
 
@@ -133,3 +133,31 @@ La etiqueta de ruta usa ASCII `->` para evitar que el renderizador sustituya el 
 | Motivo.motivo_key | Interrupciones.motivo_key |
 | Calendario.fecha_key | Clima.fecha_key |
 | Semanas.fecha | Pronosticos.fecha |
+
+## Estado de cierre de Etapa 3
+
+El PBIX principal es `powerbi/INF432_PF_GrupoBala_Informes.pbix` (Import, 10.754.154 bytes, SHA-256 `5F3042929EC4141C5D13DAF854A8AC0DA0F074384258B8DC8FE289DA8951A1C4`). El PDF asociado tiene cinco páginas, 544.005 bytes y SHA-256 `3B9599EEE6E22BDB5E07DB0C80F9CE17A4E0910B5D7D83992B9AEBC473C7206E`; fue exportado tras reabrir el PBIX corregido. La definición PBIP/PBIR valida con cero errores; la comprobación local final registró nueve advertencias exclusivamente por esquemas remotos no descargables. La serie mensual consultada por el modelo cubre 36 meses (`2019-04`–`2022-03`).
+
+## Correspondencia dimensional y R7
+
+| Dimensión física de Oro | Representación en Power BI | Tratamiento |
+|---|---|---|
+| `dim_fecha` | `Calendario` | Directa; filtra Vuelos, Demoras, Interrupciones y Clima. |
+| `dim_hora` | No utilizada | La granularidad oficial del informe es fecha/mes; no se inventó una dimensión horaria. |
+| `dim_aerolinea` | `Aerolinea` | Directa. |
+| `dim_aeropuerto` | `Origen` y `Destino` | Dos roles de la misma dimensión física. |
+| `dim_ruta` | `Ruta` | Directa; la etiqueta usa `->` ASCII. |
+| `dim_estado_vuelo` | Columnas de `Vuelos` | Atributos de estado (`evaluable`, `atrasado`, `cancelado`, `desviado`) incorporados en la vista Gold. |
+| `dim_banda_distancia` | No utilizada | La distancia se consume como atributo de `Segmentos`; no se agregó una relación artificial. |
+| `dim_causa_retraso` | `Causa` | Directa; se relaciona con `Demoras`. |
+| `dim_motivo_cancelacion` | `Motivo` | Directa; se relaciona con `Interrupciones`. |
+| `dim_estacion_meteo` | `Clima` | Atributos y clasificación de la vista Gold (`grupo`, nieve, precipitación). |
+| `dim_pista` | `Pistas` | Directa; conserva fecha de captura e indicador C8. |
+| `dim_superficie_pista` | `Pistas.superficie` | Atributo incorporado en la vista de inventario. |
+| `dim_estado_pista` | `Pistas.estado` | Atributo incorporado en la vista de inventario. |
+
+Las restantes tablas (`Vuelos`, `Demoras`, `Interrupciones`, `Arbol`, `Segmentos`, `Evaluacion`, `Pronosticos` y `Semanas`) son hechos o resultados derivados con grano documentado en sus consultas, no dimensiones adicionales. El modelo conserva 17 tablas, 19 relaciones activas, cardinalidades muchos-a-uno y filtrado unidireccional. Esta constelación satisface R7 sin duplicar hechos ni crear relaciones artificiales; las vistas Gold evitan cruzar poblaciones incompatibles.
+
+## Pruebas funcionales registradas
+
+La revisión final en Power BI Desktop comprobó navegación entre las cinco páginas, segmentadores de mes/aerolínea/origen/destino o grupo, interacción visual y actualización de los KPI al cambiar de página. La tabla de perfil de rutas muestra simultáneamente Grupo 0 (133 rutas; 9,74 %), Grupo 1 (57 rutas; 17,40 %) y Total (190 rutas). El 12,04 % es promedio simple por ruta; el 12,65 % es tasa global sobre llegadas evaluables. No se alteraron medidas ni datos.

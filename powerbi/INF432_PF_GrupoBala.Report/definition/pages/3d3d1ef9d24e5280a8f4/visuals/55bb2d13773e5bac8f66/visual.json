@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "55bb2d13773e5bac8f66",
   "position": {
-    "x": 425,
+    "x": 591,
     "y": 374,
     "z": 7,
     "height": 277,
-    "width": 400,
+    "width": 300,
     "tabOrder": 7
   },
   "visual": {
@@ -46,7 +46,7 @@
                 }
               },
               "queryRef": "Pronosticos.ARIMA inferior",
-              "nativeQueryRef": "ARIMA inferior"
+              "nativeQueryRef": "Inferior"
             },
             {
               "field": {
@@ -60,7 +60,7 @@
                 }
               },
               "queryRef": "Pronosticos.ARIMA",
-              "nativeQueryRef": "ARIMA"
+              "nativeQueryRef": "Estimación"
             },
             {
               "field": {
@@ -74,7 +74,7 @@
                 }
               },
               "queryRef": "Pronosticos.ARIMA superior",
-              "nativeQueryRef": "ARIMA superior"
+              "nativeQueryRef": "Superior"
             }
           ]
         }
@@ -107,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Intervalo ARIMA'"
+                  "Value": "'Intervalo ARIMA (95 %)'"
                 }
               }
             },
@@ -115,6 +115,19 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

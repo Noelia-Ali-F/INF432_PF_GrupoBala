@@ -6,7 +6,7 @@
     "y": 374,
     "z": 6,
     "height": 277,
-    "width": 400,
+    "width": 560,
     "tabOrder": 6
   },
   "visual": {
@@ -115,6 +115,13 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

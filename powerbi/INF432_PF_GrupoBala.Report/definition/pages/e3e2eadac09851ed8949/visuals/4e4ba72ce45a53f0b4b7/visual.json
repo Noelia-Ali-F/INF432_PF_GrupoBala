@@ -3,9 +3,9 @@
   "name": "4e4ba72ce45a53f0b4b7",
   "position": {
     "x": 16,
-    "y": 662,
+    "y": 1030,
     "width": 1248,
-    "height": 49,
+    "height": 45,
     "z": 16,
     "tabOrder": 16
   },
@@ -68,10 +68,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "La matriz y las métricas evalúan un conjunto retrospectivo fijo. La probabilidad del árbol no está calibrada para decisiones individuales.",
+                    "value": "La matriz y las métricas evalúan un conjunto retrospectivo fijo. NAS significa National Airspace System. Minutos positivos (5.998.525) y minutos atribuidos a causas (5.379.028) son medidas diferentes. La probabilidad del árbol no está calibrada para decisiones individuales.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "9pt",
                       "color": "#12355B"
                     }
                   }

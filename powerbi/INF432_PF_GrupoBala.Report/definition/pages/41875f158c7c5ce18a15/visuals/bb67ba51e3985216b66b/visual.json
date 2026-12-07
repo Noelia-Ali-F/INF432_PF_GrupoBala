@@ -3,9 +3,9 @@
   "name": "bb67ba51e3985216b66b",
   "position": {
     "x": 659,
-    "y": 383,
+    "y": 447,
     "width": 605,
-    "height": 268,
+    "height": 400,
     "z": 14,
     "tabOrder": 14
   },
@@ -79,11 +79,11 @@
                       "Entity": "Segmentos"
                     }
                   },
-                  "Property": "grupo"
+                  "Property": "perfil_riesgo"
                 }
               },
-              "queryRef": "Segmentos.grupo",
-              "nativeQueryRef": "grupo"
+              "queryRef": "Segmentos.perfil_riesgo",
+              "nativeQueryRef": "perfil_riesgo"
             },
             {
               "field": {

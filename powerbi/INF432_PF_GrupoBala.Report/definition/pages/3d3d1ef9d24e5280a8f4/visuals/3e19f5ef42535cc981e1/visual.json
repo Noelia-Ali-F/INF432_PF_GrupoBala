@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "3e19f5ef42535cc981e1",
   "position": {
-    "x": 835,
+    "x": 901,
     "y": 374,
-    "width": 429,
+    "width": 363,
     "height": 277,
     "z": 8,
     "tabOrder": 8
@@ -116,6 +116,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
