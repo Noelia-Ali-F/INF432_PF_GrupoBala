@@ -1,0 +1,16 @@
+PRINT 'operacion';
+SELECT COUNT_BIG(*) vuelos,SUM(evaluable) evaluables,SUM(evaluable-atrasado) puntuales,1.0*SUM(evaluable-atrasado)/SUM(evaluable) a15,SUM(CONVERT(int,cancelado)) cancelaciones,AVG(CONVERT(float,cancelado)) tasa,SUM(CONVERT(int,desviado)) desvios FROM gold.vw_fact_vuelo FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'semanas';
+SELECT COUNT(*) total,COUNT(*)-(SELECT COUNT(DISTINCT fecha) FROM gold.vw_pronostico WHERE etapa='prueba') entrenamiento,(SELECT COUNT(DISTINCT fecha) FROM gold.vw_pronostico WHERE etapa='prueba') prueba FROM gold.vw_serie_semanal FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'pronostico';
+SELECT p.modelo,MAX(CASE WHEN nombre='rmse' THEN valor END) rmse,MAX(CASE WHEN nombre='mape_pct' THEN valor/100 END) mape,MAX(cobertura) cobertura FROM gold.vw_metricas_modelo m JOIN (SELECT modelo,AVG(CASE WHEN inferior IS NOT NULL AND superior IS NOT NULL AND observado IS NOT NULL THEN CONVERT(float,IIF(observado BETWEEN inferior AND superior,1,0)) END) cobertura FROM gold.vw_pronostico WHERE etapa='prueba' GROUP BY modelo) p ON m.modelo=p.modelo GROUP BY p.modelo FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'arbol';
+SELECT COUNT_BIG(*) predicciones,(SELECT valor FROM gold.vw_metricas_modelo WHERE modelo='Arbol' AND nombre='roc_auc') auc,(SELECT valor FROM gold.vw_metricas_modelo WHERE modelo='Arbol' AND nombre='precision') precision,(SELECT valor FROM gold.vw_metricas_modelo WHERE modelo='Arbol' AND nombre='recall') sensibilidad,(SELECT valor FROM gold.vw_metricas_modelo WHERE modelo='Arbol' AND nombre='balanced_accuracy') balance FROM gold.vw_riesgo_vuelo FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'rutas';
+SELECT CONCAT('Grupo ',cluster) grupo,COUNT(*) rutas FROM gold.vw_segmento_ruta GROUP BY cluster FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'kmeans';
+SELECT MAX(CASE WHEN nombre='rutas' THEN valor END) rutas,MAX(CASE WHEN nombre='k' THEN valor END) k,MAX(CASE WHEN nombre='silueta_k2' THEN valor END) silueta,MAX(CASE WHEN nombre='estabilidad_ari_media' THEN valor END) ari,MAX(CASE WHEN nombre='estabilidad_ari_min' THEN valor END) minimo FROM gold.vw_metricas_modelo WHERE modelo='KMeans' FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'clima';
+SELECT CASE WHEN nieve_mm>0 THEN 'Con nieve' WHEN nieve_mm=0 THEN 'Sin nieve' ELSE 'Sin medición' END grupo,SUM(vuelos) vuelos,SUM(cancelados) cancelaciones,1.0*SUM(cancelados)/SUM(vuelos) tasa FROM gold.vw_clima_operacion GROUP BY CASE WHEN nieve_mm>0 THEN 'Con nieve' WHEN nieve_mm=0 THEN 'Sin nieve' ELSE 'Sin medición' END FOR JSON PATH, INCLUDE_NULL_VALUES;
+PRINT 'pistas';
+SELECT COUNT(*) instalaciones,SUM(area_rectangular_pies2) area,SUM(CASE WHEN extremo_alto IS NOT NULL THEN area_rectangular_pies2 END) c8,SUM(CASE WHEN extremo_alto IS NOT NULL AND cerrada=0 THEN area_rectangular_pies2 END) abiertas FROM gold.vw_inventario_pista FOR JSON PATH, INCLUDE_NULL_VALUES;

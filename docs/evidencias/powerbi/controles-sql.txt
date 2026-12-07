@@ -1,0 +1,96 @@
+{
+  "operacion": [
+    {
+      "vuelos": 651051,
+      "evaluables": 640193,
+      "puntuales": 559195,
+      "a15": 0.873478779055,
+      "cancelaciones": 9683,
+      "tasa": 0.01487287478246712,
+      "desvios": 1175
+    }
+  ],
+  "semanas": [
+    {
+      "total": 156,
+      "entrenamiento": 143,
+      "prueba": 13
+    }
+  ],
+  "pronostico": [
+    {
+      "modelo": "ARIMA",
+      "rmse": 100.0894519137448,
+      "mape": 0.01915884488084011,
+      "cobertura": 1.0
+    },
+    {
+      "modelo": "Prophet",
+      "rmse": 1360.923076592962,
+      "mape": 0.3251048115301556,
+      "cobertura": 0.1538461538461539
+    },
+    {
+      "modelo": "Referencia",
+      "rmse": 231.4718790031108,
+      "mape": 0.04744499388314417,
+      "cobertura": null
+    }
+  ],
+  "arbol": [
+    {
+      "predicciones": 52919,
+      "auc": 0.6201259137390769,
+      "precision": 0.2530234968901175,
+      "sensibilidad": 0.369589905362776,
+      "balance": 0.5887043628249626
+    }
+  ],
+  "rutas": [
+    {
+      "grupo": "Grupo 0",
+      "rutas": 133
+    },
+    {
+      "grupo": "Grupo 1",
+      "rutas": 57
+    }
+  ],
+  "kmeans": [
+    {
+      "rutas": 190.0,
+      "k": 2.0,
+      "silueta": 0.4270146924810327,
+      "ari": 0.9865183790601428,
+      "minimo": 0.956959706959707
+    }
+  ],
+  "clima": [
+    {
+      "grupo": "Con nieve",
+      "vuelos": 44985,
+      "cancelaciones": 1486,
+      "tasa": 0.03303323329998888
+    },
+    {
+      "grupo": "Sin medición",
+      "vuelos": 640,
+      "cancelaciones": 7,
+      "tasa": 0.0109375
+    },
+    {
+      "grupo": "Sin nieve",
+      "vuelos": 605426,
+      "cancelaciones": 8190,
+      "tasa": 0.013527664817830751
+    }
+  ],
+  "pistas": [
+    {
+      "instalaciones": 6,
+      "area": 5779099,
+      "c8": 5773650,
+      "abiertas": 5039700
+    }
+  ]
+}

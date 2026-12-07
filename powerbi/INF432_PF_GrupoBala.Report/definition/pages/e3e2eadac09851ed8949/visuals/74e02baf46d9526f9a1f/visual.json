@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "74e02baf46d9526f9a1f",
+  "position": {
+    "x": 16,
+    "y": 434,
+    "width": 1248,
+    "height": 217,
+    "z": 15,
+    "tabOrder": 15
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seguimiento por ruta'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seguimiento por ruta'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ruta"
+                    }
+                  },
+                  "Property": "ruta"
+                }
+              },
+              "queryRef": "Ruta.ruta",
+              "nativeQueryRef": "ruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vuelos"
+                    }
+                  },
+                  "Property": "Vuelos programados"
+                }
+              },
+              "queryRef": "Vuelos.Vuelos programados",
+              "nativeQueryRef": "Vuelos programados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vuelos"
+                    }
+                  },
+                  "Property": "Evaluables"
+                }
+              },
+              "queryRef": "Vuelos.Evaluables",
+              "nativeQueryRef": "Evaluables"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vuelos"
+                    }
+                  },
+                  "Property": "A15"
+                }
+              },
+              "queryRef": "Vuelos.A15",
+              "nativeQueryRef": "A15"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vuelos"
+                    }
+                  },
+                  "Property": "Tasa de atraso"
+                }
+              },
+              "queryRef": "Vuelos.Tasa de atraso",
+              "nativeQueryRef": "Tasa de atraso"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vuelos"
+                    }
+                  },
+                  "Property": "Retraso medio"
+                }
+              },
+              "queryRef": "Vuelos.Retraso medio",
+              "nativeQueryRef": "Retraso medio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vuelos"
+                    }
+                  },
+                  "Property": "Minutos positivos"
+                }
+              },
+              "queryRef": "Vuelos.Minutos positivos",
+              "nativeQueryRef": "Minutos positivos"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

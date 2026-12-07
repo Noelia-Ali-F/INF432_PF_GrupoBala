@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "3d3d1ef9d24e5280a8f4",
+  "displayName": "Pronóstico",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

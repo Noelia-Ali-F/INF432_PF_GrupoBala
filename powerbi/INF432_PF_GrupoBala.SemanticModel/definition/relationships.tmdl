@@ -1,0 +1,76 @@
+relationship a6b7093c-6329-5d57-856a-02809354eb8d
+	fromColumn: Vuelos.fecha_key
+	toColumn: Calendario.fecha_key
+
+relationship 2f33d166-60be-5cec-a0dd-204943034be0
+	fromColumn: Vuelos.aerolinea_key
+	toColumn: Aerolinea.aerolinea_key
+
+relationship 0849f4fe-b54d-5994-9708-ab4bb7e4445d
+	fromColumn: Vuelos.origen_key
+	toColumn: Origen.aeropuerto_key
+
+relationship 00f237c4-c8fe-586a-9568-acdb509b82cc
+	fromColumn: Vuelos.destino_key
+	toColumn: Destino.aeropuerto_key
+
+relationship 5b14b7b7-1bc0-5295-8c85-6b9226af5916
+	fromColumn: Vuelos.ruta_key
+	toColumn: Ruta.ruta_key
+
+relationship aba0c574-94ee-5130-a519-0099fcc8b6c2
+	fromColumn: Demoras.fecha_key
+	toColumn: Calendario.fecha_key
+
+relationship 34bee6f8-0d3f-5faf-a33d-74608899c9ba
+	fromColumn: Demoras.aerolinea_key
+	toColumn: Aerolinea.aerolinea_key
+
+relationship 8528074a-2a85-55aa-8dcf-2732e013b6e9
+	fromColumn: Demoras.origen_key
+	toColumn: Origen.aeropuerto_key
+
+relationship 987f3acd-1fba-5b6a-8ace-20bb50331816
+	fromColumn: Demoras.destino_key
+	toColumn: Destino.aeropuerto_key
+
+relationship aace70f3-6fe2-586d-93a5-3cc6bee68415
+	fromColumn: Demoras.ruta_key
+	toColumn: Ruta.ruta_key
+
+relationship f66e52b6-6c64-5467-912b-c685e5201de2
+	fromColumn: Interrupciones.fecha_key
+	toColumn: Calendario.fecha_key
+
+relationship 731578bd-f739-5fc4-9c87-9fff89ee9d08
+	fromColumn: Interrupciones.aerolinea_key
+	toColumn: Aerolinea.aerolinea_key
+
+relationship 47623c5e-8ccb-5c66-ba23-1f62984a7fd4
+	fromColumn: Interrupciones.origen_key
+	toColumn: Origen.aeropuerto_key
+
+relationship 0629bbbe-f0aa-556b-9428-5f88cdfef447
+	fromColumn: Interrupciones.destino_key
+	toColumn: Destino.aeropuerto_key
+
+relationship cfe7844a-4e72-5349-a475-631eebdec024
+	fromColumn: Interrupciones.ruta_key
+	toColumn: Ruta.ruta_key
+
+relationship 40bebd6f-7390-5c20-9bd9-f09697494655
+	fromColumn: Demoras.causa_key
+	toColumn: Causa.causa_key
+
+relationship 9ebfd620-cf07-5026-95bf-6d48be09e1d0
+	fromColumn: Interrupciones.motivo_key
+	toColumn: Motivo.motivo_key
+
+relationship 9049e4b8-62bf-5cbb-8f0e-61876da4706f
+	fromColumn: Clima.fecha_key
+	toColumn: Calendario.fecha_key
+
+relationship 80cebf15-46b8-5c00-806a-5e99f409f7ff
+	fromColumn: Pronosticos.fecha
+	toColumn: Semanas.fecha
+

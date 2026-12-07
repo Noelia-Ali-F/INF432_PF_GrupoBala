@@ -1,0 +1,84 @@
+table Pistas
+	lineageTag: 7ae515f0-ac9b-5093-a992-664bef663129
+
+	measure Instalaciones = COUNTROWS(Pistas)
+		formatString: #,0
+		lineageTag: efe91c19-f97f-5857-aa34-8c1d56fc5038
+
+	measure 'Área total (ft²)' = SUM(Pistas[area_rectangular_pies2])
+		formatString: #,0
+		lineageTag: 5a12467c-0a16-51f5-b7fe-b375a10436f2
+
+	measure 'Área C8 (ft²)' = CALCULATE([Área total (ft²)],Pistas[c8]=1)
+		formatString: #,0
+		lineageTag: daf8a78d-5a32-5202-addc-ee4756967a23
+
+	measure 'Área abierta C8' = CALCULATE([Área C8 (ft²)],Pistas[estado]="Abierta")
+		formatString: #,0
+		lineageTag: c0be6f32-aaa9-50eb-a730-b5e93eea9b6b
+
+	column pista_key
+		dataType: int64
+		lineageTag: 5d204c1a-0b50-5254-9b5a-084311427a90
+		summarizeBy: none
+		sourceColumn: pista_key
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ae95b41e-5917-511b-bc36-ddc96e7730f6
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column instalacion
+		dataType: string
+		lineageTag: 122b0638-7ded-569f-ac08-08d931babf62
+		summarizeBy: none
+		sourceColumn: instalacion
+
+	column superficie
+		dataType: string
+		lineageTag: b83d0f21-d275-5887-adf0-7dcc96d87076
+		summarizeBy: none
+		sourceColumn: superficie
+
+	column estado
+		dataType: string
+		lineageTag: 3bfd13cc-4307-536c-a4fb-b3f76c3a52d4
+		summarizeBy: none
+		sourceColumn: estado
+
+	column iluminacion
+		dataType: string
+		lineageTag: 257fa427-97cc-5841-8d27-4b918b67521a
+		summarizeBy: none
+		sourceColumn: iluminacion
+
+	column largo_pies
+		dataType: int64
+		lineageTag: f7adecc8-222c-5456-8556-64131476dea0
+		summarizeBy: none
+		sourceColumn: largo_pies
+
+	column ancho_pies
+		dataType: int64
+		lineageTag: ecf12540-695d-5dc3-a018-267e51846471
+		summarizeBy: none
+		sourceColumn: ancho_pies
+
+	column area_rectangular_pies2
+		dataType: int64
+		lineageTag: 350d1967-369f-5af5-9226-e7bcbad887a4
+		summarizeBy: none
+		sourceColumn: area_rectangular_pies2
+
+	column c8
+		dataType: int64
+		lineageTag: b2e75aff-a80f-502a-891d-918ca6f61077
+		summarizeBy: none
+		sourceColumn: c8
+
+	partition Pistas = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT pista_key,fecha,CONCAT(extremo_bajo,COALESCE('/'+extremo_alto,'')) instalacion,superficie, IIF(cerrada=1,'Cerrada','Abierta') estado,IIF(iluminada=1,'Sí','No') iluminacion,largo_pies,ancho_pies,area_rectangular_pies2,IIF(extremo_alto IS NULL,0,1) c8 FROM gold.vw_inventario_pista"])
+

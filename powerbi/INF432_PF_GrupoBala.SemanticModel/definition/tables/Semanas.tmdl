@@ -1,0 +1,30 @@
+table Semanas
+	lineageTag: 11e87cfc-415b-59b9-97fd-da3424e2ff93
+
+	measure 'Vuelos observados' = SUM(Semanas[y])
+		formatString: #,0
+		lineageTag: 82f5f070-fd67-5b1e-9abf-adc06ce424f2
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 42bbdb8e-ad41-5c0f-b6f4-41352a6f7ca5
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column y
+		dataType: int64
+		lineageTag: bd62f69e-fd8f-54b7-b1dd-e71139e0f215
+		summarizeBy: none
+		sourceColumn: y
+
+	column etapa
+		dataType: string
+		lineageTag: 263720b9-c2e7-5929-bf49-ab2b783b4cb6
+		summarizeBy: none
+		sourceColumn: etapa
+
+	partition Semanas = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT d.fecha,s.y,CASE WHEN s.y IS NULL THEN 'Futuro' WHEN EXISTS(SELECT 1 FROM gold.vw_pronostico p WHERE p.fecha=d.fecha AND etapa='prueba') THEN 'Prueba' ELSE 'Entrenamiento' END etapa FROM (SELECT ds fecha FROM gold.vw_serie_semanal UNION SELECT fecha FROM gold.vw_pronostico) d LEFT JOIN gold.vw_serie_semanal s ON s.ds=d.fecha"])
+

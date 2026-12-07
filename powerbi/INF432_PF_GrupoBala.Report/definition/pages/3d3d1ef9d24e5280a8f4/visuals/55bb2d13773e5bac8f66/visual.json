@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "55bb2d13773e5bac8f66",
+  "position": {
+    "x": 425,
+    "y": 374,
+    "z": 7,
+    "height": 277,
+    "width": 400,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Semanas"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "Semanas.fecha",
+              "nativeQueryRef": "fecha",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "ARIMA inferior"
+                }
+              },
+              "queryRef": "Pronosticos.ARIMA inferior",
+              "nativeQueryRef": "ARIMA inferior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "ARIMA"
+                }
+              },
+              "queryRef": "Pronosticos.ARIMA",
+              "nativeQueryRef": "ARIMA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "ARIMA superior"
+                }
+              },
+              "queryRef": "Pronosticos.ARIMA superior",
+              "nativeQueryRef": "ARIMA superior"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intervalo ARIMA'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intervalo ARIMA'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

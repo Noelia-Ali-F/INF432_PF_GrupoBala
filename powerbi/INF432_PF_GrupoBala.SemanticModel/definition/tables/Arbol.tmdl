@@ -1,0 +1,31 @@
+table Arbol
+	lineageTag: 0e473eba-a79b-557f-bbf5-78f946b0c1a4
+
+	measure Predicciones = SUM(Arbol[cantidad])
+		formatString: #,0
+		lineageTag: 6f49611f-5fc7-5e28-92b4-31d6acc78f1e
+
+	column observado
+		dataType: string
+		lineageTag: d23e7f82-e556-5488-9e24-794bf7f2d719
+		summarizeBy: none
+		sourceColumn: observado
+
+	column predicho
+		dataType: string
+		lineageTag: bb806494-e240-558b-9cf0-0f22501f7d89
+		summarizeBy: none
+		sourceColumn: predicho
+
+	column cantidad
+		dataType: int64
+		lineageTag: 68007a22-bc9a-51a5-a03f-c706205664ff
+		summarizeBy: none
+		sourceColumn: cantidad
+
+	partition Arbol = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT IIF(observado=1,'Atrasado','Puntual') observado,IIF(predicho=1,'Atrasado','Puntual') predicho,COUNT_BIG(*) cantidad FROM gold.vw_riesgo_vuelo GROUP BY observado,predicho"])
+
+	annotation PBI_ResultType = Table
+
