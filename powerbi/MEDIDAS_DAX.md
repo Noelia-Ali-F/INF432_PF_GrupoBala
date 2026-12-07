@@ -1,5 +1,7 @@
 # Medidas del informe
 
+Las 53 expresiones corresponden al PBIX definitivo, cotejadas con la extracción de su modelo semántico.
+
 ## Vuelos programados
 
 Tabla Vuelos. Formato #,0.
@@ -349,7 +351,7 @@ SUM(Semanas[y])
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[estimado]),KEEPFILTERS(Pronosticos[modelo]="Prophet"))
+CALCULATE(SUM(Pronosticos[estimado]),Pronosticos[modelo]="Prophet")
 ```
 
 ## Prophet inferior
@@ -357,7 +359,7 @@ CALCULATE(SUM(Pronosticos[estimado]),KEEPFILTERS(Pronosticos[modelo]="Prophet"))
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[inferior]),KEEPFILTERS(Pronosticos[modelo]="Prophet"))
+CALCULATE(SUM(Pronosticos[inferior]),Pronosticos[modelo]="Prophet")
 ```
 
 ## Prophet superior
@@ -365,7 +367,7 @@ CALCULATE(SUM(Pronosticos[inferior]),KEEPFILTERS(Pronosticos[modelo]="Prophet"))
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[superior]),KEEPFILTERS(Pronosticos[modelo]="Prophet"))
+CALCULATE(SUM(Pronosticos[superior]),Pronosticos[modelo]="Prophet")
 ```
 
 ## ARIMA
@@ -373,7 +375,7 @@ CALCULATE(SUM(Pronosticos[superior]),KEEPFILTERS(Pronosticos[modelo]="Prophet"))
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[estimado]),KEEPFILTERS(Pronosticos[modelo]="ARIMA"))
+CALCULATE(SUM(Pronosticos[estimado]),Pronosticos[modelo]="ARIMA")
 ```
 
 ## ARIMA inferior
@@ -381,7 +383,7 @@ CALCULATE(SUM(Pronosticos[estimado]),KEEPFILTERS(Pronosticos[modelo]="ARIMA"))
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[inferior]),KEEPFILTERS(Pronosticos[modelo]="ARIMA"))
+CALCULATE(SUM(Pronosticos[inferior]),Pronosticos[modelo]="ARIMA")
 ```
 
 ## ARIMA superior
@@ -389,7 +391,7 @@ CALCULATE(SUM(Pronosticos[inferior]),KEEPFILTERS(Pronosticos[modelo]="ARIMA"))
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[superior]),KEEPFILTERS(Pronosticos[modelo]="ARIMA"))
+CALCULATE(SUM(Pronosticos[superior]),Pronosticos[modelo]="ARIMA")
 ```
 
 ## Referencia
@@ -397,7 +399,7 @@ CALCULATE(SUM(Pronosticos[superior]),KEEPFILTERS(Pronosticos[modelo]="ARIMA"))
 Tabla Pronosticos. Formato #,0.
 
 ```dax
-CALCULATE(SUM(Pronosticos[estimado]),KEEPFILTERS(Pronosticos[modelo]="Referencia"))
+CALCULATE(SUM(Pronosticos[estimado]),Pronosticos[modelo]="Referencia")
 ```
 
 ## RMSE
@@ -421,6 +423,6 @@ VAR metodo = SELECTEDVALUE(Pronosticos[modelo]) RETURN CALCULATE(SELECTEDVALUE(E
 Tabla Pronosticos. Formato 0.00%.
 
 ```dax
-VAR validas = FILTER(CALCULATETABLE(Pronosticos,REMOVEFILTERS(Semanas)),Pronosticos[etapa]="prueba" && NOT ISBLANK(Pronosticos[observado]) && NOT ISBLANK(Pronosticos[inferior]) && NOT ISBLANK(Pronosticos[superior])) RETURN IF(HASONEVALUE(Pronosticos[modelo]),DIVIDE(COUNTROWS(FILTER(validas,Pronosticos[observado]>=Pronosticos[inferior] && Pronosticos[observado]<=Pronosticos[superior])),COUNTROWS(validas)))
+VAR validas = FILTER(Pronosticos,Pronosticos[etapa]="prueba" && NOT ISBLANK(Pronosticos[observado]) && NOT ISBLANK(Pronosticos[inferior]) && NOT ISBLANK(Pronosticos[superior])) RETURN IF(HASONEVALUE(Pronosticos[modelo]),DIVIDE(COUNTROWS(FILTER(validas,Pronosticos[observado]>=Pronosticos[inferior] && Pronosticos[observado]<=Pronosticos[superior])),COUNTROWS(validas)))
 ```
 
