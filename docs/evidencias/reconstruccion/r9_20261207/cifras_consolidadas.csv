@@ -1,13 +1,1 @@
-Indicador,Definicion,Fuente,Objeto,Valor_verificado,Explicacion
-vuelos,filas de vuelo programadas,ClickHouse/OnTime,gold.vw_fact_vuelo,651051,36 meses SLC
-llegadas_evaluables,retraso no nulo,SQL,gold.vw_fact_vuelo,640193,medida evaluable
-puntuales,evaluable menos atraso >=15,SQL,gold.vw_fact_vuelo,559195,formula C1/C7
-A15_pct,puntuales/evaluables*100,SQL,gold.vw_fact_vuelo,87.347877905569,misma cifra Power BI
-cancelaciones,cancelado=1,SQL,gold.vw_fact_vuelo,9683,hecho principal
-tasa_cancelacion_pct,cancelaciones/vuelos*100,SQL,gold.vw_fact_vuelo,1.4872874782467,denominador vuelos
-desvios,desviado=1,SQL,gold.vw_fact_vuelo,1175,hecho principal
-minutos_positivos,sum retraso positivo,SQL,gold.fact_vuelo,5998525,medida aditiva
-minutos_causas,sum minutos por causa,SQL,gold.fact_retraso_causa,5379028,grano vuelo-causa
-semanas,fechas semanales completas,Oro,gold.vw_serie_semanal,156,2019-04-01 a 2022-03-21
-area_C8,total de pistas con segundo extremo,SQL,gold.vw_inventario_pista,5773650,4 instalaciones
-area_C8_abierta,area con segundo extremo y cerrada=0,SQL,gold.vw_inventario_pista,5039700,3 instalaciones abiertas
+Indicador,Definicion,Fuente,Objeto,Valor_verificado,Explicacion\nvuelos,filas de vuelo programadas,ClickHouse/OnTime,gold.vw_fact_vuelo,651051,36 meses SLC\nllegadas_evaluables,retraso no nulo,SQL,gold.vw_fact_vuelo,640193,medida evaluable\npuntuales,evaluable menos atraso >=15,SQL,gold.vw_fact_vuelo,559195,formula C1/C7\nA15_pct,puntuales/evaluables*100,SQL,gold.vw_fact_vuelo,87.347877905569,misma cifra Power BI\ncancelaciones,cancelado=1,SQL,gold.vw_fact_vuelo,9683,hecho principal\ntasa_cancelacion_pct,cancelaciones/vuelos*100,SQL,gold.vw_fact_vuelo,1.4872874782467,denominador vuelos\ndesvios,desviado=1,SQL,gold.vw_fact_vuelo,1175,hecho principal\nminutos_positivos,sum retraso positivo,SQL,gold.fact_vuelo,5998525,medida aditiva\nminutos_causas,sum minutos por causa,SQL,gold.fact_retraso_causa,5379028,grano vuelo-causa\nsemanas,fechas semanales completas,Oro,gold.vw_serie_semanal,156,2019-04-01 a 2022-03-21\narea_C8,total de pistas con segundo extremo,SQL,gold.vw_inventario_pista,5773650,4 instalaciones\narea_C8_abierta,area con segundo extremo y cerrada=0,SQL,gold.vw_inventario_pista,5039700,3 instalaciones abiertas\n\n

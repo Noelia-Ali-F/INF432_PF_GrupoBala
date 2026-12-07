@@ -1,6 +1,6 @@
 # Procedimiento de cierre y entrega · INF432 GrupoBala
 
-Este procedimiento documenta el cierre autorizado sin reescribir el historial. La copia local debe partir de `main` sincronizada con `origin/main`; el commit de cierre y el tag anotado se ejecutan solo después de validar los archivos y el clon limpio. No se ejecutan ETL, notebooks ni SQL Server.
+Este procedimiento documenta el cierre autorizado sin reescribir el historial. La copia local parte de `main` sincronizada con `origin/main`; la etiqueta anotada `entrega-final` ya existe y apunta al commit publicado `c9dd075a3e92946f9b4985d0db114df226b57c4a`. Esta corrección documental no ejecuta commit, push, merge ni operaciones sobre la etiqueta. Tampoco se ejecutan ETL, notebooks ni SQL Server.
 
 ## Estado y revisión previa
 
@@ -18,7 +18,7 @@ git tag --list
 git diff --check
 ```
 
-El estado esperado antes de incorporar cambios es `main...origin/main` en el último SHA publicado, cuatro ramas remotas (`main`, `noelia`, `alexander`, `walter`) y ninguna etiqueta previa `entrega-final`. Después del commit, `main` y `origin/main` deben coincidir y el tag debe apuntar a ese mismo commit.
+El estado publicado de referencia es `main...origin/main` en `c9dd075a3e92946f9b4985d0db114df226b57c4a`, cuatro ramas remotas (`main`, `noelia`, `alexander`, `walter`) y la etiqueta `entrega-final` apuntando a ese mismo commit. Los cambios locales posteriores deben distinguirse de la versión etiquetada y no se consideran publicados hasta un commit y push autorizados.
 
 ## Lista explícita para revisar y agregar
 
@@ -37,17 +37,18 @@ git add -- `
   docs/INF432_PF_GrupoBala_Diapositivas.pdf `
   docs/informe/INF432_PF_GrupoBala_Informe.docx `
   docs/informe/INF432_PF_GrupoBala_Informe.pdf `
-  docs/actualizada/INF432_PF_GrupoBala_Bitacora_ETL.pdf `
   docs/diapositivas/INF432_PF_GrupoBala_Diapositivas.pptx `
   docs/diapositivas/INF432_PF_GrupoBala_Diapositivas.pdf `
   docs/informe/AUDITORIA_INFORME_FINAL.md `
   docs/diapositivas/AUDITORIA_DIAPOSITIVAS_FINAL.md `
   docs/INF432_PF_GrupoBala_Anexo_A.docx `
   docs/INF432_PF_GrupoBala_Anexo_A.pdf `
+  docs/auditoria_final/VERIFICACION_LICENCIA_BTS.md `
+  docs/auditoria_final/VERIFICACION_SQL_SERVER.md `
   docs/auditoria_final/VERIFICACION_CRITERIO_C07.md
 ```
 
-La lista explícita evita incorporar datos, cachés, respaldos o configuraciones privadas. El PBIX oficial ya está publicado y no debe modificarse: `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.760.442 bytes, SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.
+La lista explícita evita incorporar datos, cachés, respaldos o configuraciones privadas. El PBIX oficial corregido es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.754.154 bytes, SHA-256 `5F3042929EC4141C5D13DAF854A8AC0DA0F074384258B8DC8FE289DA8951A1C4`. El PDF asociado tiene 5 páginas, 544.005 bytes y SHA-256 `3B9599EEE6E22BDB5E07DB0C80F9CE17A4E0910B5D7D83992B9AEBC473C7206E`.
 
 ## Validación antes de autorizar un commit
 
@@ -60,7 +61,7 @@ git diff --cached -- README.md .gitignore docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md d
 git ls-files | Select-String '(^|/)\\.env$|\\.bak$|\\.mdf$|\\.ldf$|\\.pbi/|\\.venv|/tmp/'
 ```
 
-Confirmar que los cinco entregables documentales están directamente en `docs/`, que el PDF de Power BI usa `INF432_PF_GrupoBala_Informes.pdf`, que el README no enlaza rutas antiguas y que no se incorporó el PBIX sin autorización.
+Confirmar que los cinco entregables documentales están directamente en `docs/`, que el PDF de Power BI usa `INF432_PF_GrupoBala_Informes.pdf`, que el README no enlaza rutas antiguas y que el PBIX no se incorpora a un commit documental sin autorización expresa.
 
 ## Commit y push directo a `main`, solo con autorización
 
@@ -76,7 +77,7 @@ La cuenta y el correo deben pertenecer a la persona que autoriza el cierre. No s
 
 ## PBIX obligatorio
 
-El archivo oficial es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, de 10.760.442 bytes y SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`. La vía Import fue autorizada por el grupo y las salvedades de procedencia/licencia permanecen documentadas; no se afirma una licencia específica de TranStats ni aprobación docente.
+El archivo oficial es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, de 10.754.154 bytes y SHA-256 `5F3042929EC4141C5D13DAF854A8AC0DA0F074384258B8DC8FE289DA8951A1C4`. La vía Import fue autorizada por el grupo y las salvedades de procedencia/licencia permanecen documentadas; no se afirma una licencia específica de TranStats ni aprobación docente. El PBIX es un entregable local de esta carpeta y no se publica desde este cierre en GitHub.
 
 ```powershell
 Get-FileHash powerbi/INF432_PF_GrupoBala_Informes.pbix -Algorithm SHA256
@@ -92,16 +93,14 @@ El enunciado indica que el aula virtual recibe el enlace al repositorio. Si el r
 
 ## Etiqueta `entrega-final`
 
-Crear el tag cuando el commit definitivo en `main` esté publicado y el contenido evaluable esté verificado. La fecha de creación será la real; no se retrofecha. El identificador oficial del grupo es `GrupoBala`, sin G## adicional. La aprobación del Anexo A y la defensa oral siguen siendo asuntos docentes externos y no se inventan.
+La etiqueta ya existe. El identificador oficial del grupo es `GrupoBala`, sin G## adicional. No se debe crear otra etiqueta, moverla ni retrofecharla durante esta revisión. La aprobación del Anexo A y la defensa oral siguen siendo asuntos docentes externos y no se inventan.
 
 ```powershell
 git fetch origin --tags
 git rev-parse origin/main
 git ls-remote --tags origin refs/tags/entrega-final 'refs/tags/entrega-final^{}'
-if (git tag --list entrega-final) { throw 'Ya existe una etiqueta local con ese nombre' }
-git tag -a entrega-final origin/main -m 'Entrega final INF432 GrupoBala'
-git push origin refs/tags/entrega-final
-git ls-remote --tags origin refs/tags/entrega-final 'refs/tags/entrega-final^{}'
+git rev-parse entrega-final
+git rev-parse entrega-final^{}
 ```
 
 Verificar el commit apuntado por la referencia pelada del tag y clonar esa etiqueta en una carpeta nueva. Solo después entregar el enlace en Classroom.

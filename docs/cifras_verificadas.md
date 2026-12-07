@@ -13,7 +13,9 @@ Las cifras de extracción corresponden a extractos `CSVWithNames` que conservan 
 
 | Indicador | Medición | Evidencia |
 |---|---:|---|
-| Cargas consecutivas de la versión final | 2 | evidencias/cargas.jsonl |
+| Cargas consecutivas de la reconstrucción R2/R3 | 2 | evidencias/cargas.jsonl |
+| Cargas efectivas de aceptación R9 | 3 (`run_id` 1, 2 y 4; `run_id` 3 revertido) | evidencias/reconstruccion/r9_20261207/catalogo_r9.json |
+| Tablas de negocio equivalentes en R9 | 18/18 por carga | evidencias/reconstruccion/r9_20261207/catalogo_r9.json |
 | Bronce → Plata → Oro, cada carga | 651.051 → 651.051 → 651.051 | evidencias/pruebas-sql.log |
 | Rechazos reales de vuelo, cada carga | 0 | evidencias/cargas.jsonl |
 | Millas de vuelo en Plata y en Oro | 503.504.884 | evidencias/pruebas-sql.log, sql/04_consultas/02_pruebas.sql |

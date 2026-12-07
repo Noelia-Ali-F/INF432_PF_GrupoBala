@@ -112,7 +112,7 @@ Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluabl
 - [Anexo A · ficha del proyecto (DOCX)](docs/INF432_PF_GrupoBala_Anexo_A.docx) y [PDF](docs/INF432_PF_GrupoBala_Anexo_A.pdf).
 - [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md), [verificación aislada R2/R3](docs/auditoria_final/VERIFICACION_R2_R3_20261207.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
 
-El histórico termina en marzo de 2022. El escenario SLC, su período y columnas constituyen el dataset elegido por el grupo; Bronce conserva ese extracto y Plata normaliza los `FixedString`. No existe una aceptación docente específica publicada para C-07. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
+El histórico termina en marzo de 2022. El escenario SLC, su período y columnas constituyen el dataset elegido por el grupo; Bronce conserva ese extracto y Plata normaliza los `FixedString`. No existe una aceptación docente específica publicada para C-07. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI conserva únicamente el desplazamiento interno de tablas detalladas; los defectos visuales anteriores fueron corregidos.
 
 ## Uso de IA
 
