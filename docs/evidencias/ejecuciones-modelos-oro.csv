@@ -1,0 +1,6 @@
+modelo,run_id,creado,configuracion
+Arbol,e2c41bdf-86f5-40d7-91aa-a708800ea890,2026-12-06 12:28:01.008034,"{""corte"": ""2021-12-30 00:00:00"", ""validacion"": {""tree__max_depth"": 10, ""tree__min_samples_leaf"": 150}, ""instante"": ""plan del dia anterior""}"
+ARIMA,641d9932-bdef-4ceb-9806-8fd2c87e4840,2026-12-06 12:26:50.608760,"{""orden"": [1, 0, 2], ""aicc"": 1931.9059634565506, ""train_fin"": ""2021-12-20 00:00:00"", ""test_fin"": ""2022-03-21 00:00:00""}"
+KMeans,6c543741-c1a4-4665-b0a4-5accae64c68b,2026-12-06 12:28:21.454571,"{""semilla"": 432, ""features"": [""tasa_atraso"", ""tasa_cancelacion"", ""retraso_promedio"", ""distancia""], ""min_evaluables"": 100}"
+Prophet,01f2fc53-4931-4d2a-9989-06e4ccac5565,2026-12-06 12:26:27.412298,"{""train_fin"": ""2021-12-20 00:00:00"", ""test_fin"": ""2022-03-21 00:00:00"", ""intervalo"": 0.95, ""fourier"": 5}"
+Referencia,9b52b085-32dd-40c4-a2ec-b08a4cea982f,2026-12-06 12:26:50.641118,"{""rezago"": 52, ""test_fin"": ""2022-03-21 00:00:00""}"
