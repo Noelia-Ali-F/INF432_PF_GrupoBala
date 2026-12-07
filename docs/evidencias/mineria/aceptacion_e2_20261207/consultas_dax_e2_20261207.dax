@@ -1,0 +1,30 @@
+-- Ejecutadas mediante Power BI Authoring Local contra PBIX activo.
+EVALUATE ROW(
+    "Registros dimensión", COUNTROWS(Aerolinea),
+    "Conocidas", COUNTROWS(FILTER(Aerolinea, Aerolinea[aerolinea_key] <> -1)),
+    "Con vuelos", COUNTROWS(FILTER(Aerolinea, CALCULATE(COUNTROWS(Vuelos)) > 0)),
+    "Vuelos miembro desconocido", CALCULATE(COUNTROWS(Vuelos), Aerolinea[aerolinea_key] = -1)
+)
+
+EVALUATE ROW(
+    "Vuelos programados", [Vuelos programados],
+    "Evaluables", [Evaluables],
+    "Puntuales", [Puntuales],
+    "A15", [A15],
+    "Cancelaciones", [Cancelaciones],
+    "Tasa de cancelación", [Tasa de cancelación],
+    "Desvíos", [Desvíos],
+    "Minutos positivos", [Minutos positivos],
+    "Minutos atribuidos", [Minutos atribuidos],
+    "Predicciones árbol", [Predicciones],
+    "Rutas", [Rutas],
+    "Silueta", [Silueta]
+)
+
+EVALUATE SUMMARIZECOLUMNS(
+    Segmentos[grupo],
+    "Rutas", [Rutas],
+    "Atraso", [Atraso por ruta],
+    "Cancelación", [Cancelación por ruta],
+    "Volumen", [Volumen por ruta]
+)
