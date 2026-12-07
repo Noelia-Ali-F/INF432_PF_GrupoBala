@@ -47,3 +47,6 @@ backup/
 *.ldf
 *.bak
 *.trn
+/INF432_GrupoBala_*.zip
+/powerbi/*_Corregido.pbix
+/powerbi/*_Preliminar.pbix

@@ -99,15 +99,16 @@ sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/03_modelos.
 
 Abrir [el proyecto PBIP](powerbi/INF432_PF_GrupoBala.pbip) en Desktop. Mantener juntas las carpetas `.Report` y `.SemanticModel`. En **Archivo → Opciones y configuración → Configuración de origen de datos**, seleccionar la conexión SQL local `lpc:.` / `DW_INF432_Bala` y configurar credenciales autorizadas de lectura. El rol SQL `pbi_reader` concede lectura en Oro. Actualizar desde **Inicio → Actualizar** y usar la vista de consultas DAX para los [controles](docs/evidencias/powerbi/controles.dax).
 
-El [PDF de cinco páginas](powerbi/INF432_PF_GrupoBala_Informes.pdf), las [medidas DAX](powerbi/MEDIDAS_DAX.md), el [modelo semántico](powerbi/MODELO_SEMANTICO.md) y la [evidencia de Power BI](powerbi/EVIDENCIAS_POWERBI_FINAL.md) acompañan el proyecto. El PBIX definitivo contiene datos importados. Su entrega requiere confirmar con el docente una vía de acceso autorizada.
+El [PDF de cinco páginas](powerbi/INF432_PF_GrupoBala_Informes.pdf), las [medidas DAX](powerbi/MEDIDAS_DAX.md), el [modelo semántico](powerbi/MODELO_SEMANTICO.md) y la [evidencia de Power BI](powerbi/EVIDENCIAS_POWERBI_FINAL.md) acompañan el proyecto. El PBIX definitivo local es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, con datos importados. Su entrega pública requiere confirmar con el docente una vía de acceso autorizada y las condiciones de redistribución.
 
 ## Resultados y documentación
 
-Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluables, 559.195 puntuales (A15 de 87,35 %), 9.683 cancelaciones (1,49 %) y 1.175 desvíos. Las dos cargas finales conciliaron 651.051 vuelos en cada capa. Oro conserva 78 pronósticos entre Prophet, ARIMA y la referencia estacional, 52.919 predicciones del árbol, 190 segmentos de K-means y 40 métricas. El área C8 es 5.773.650 ft² total y 5.039.700 ft² abierta. Ver [cifras verificadas](docs/cifras_verificadas.md) y [bitácora ETL](docs/actualizada/INF432_PF_GrupoBala_Bitacora_ETL.pdf).
+Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluables, 559.195 puntuales (A15 de 87,35 %), 9.683 cancelaciones (1,49 %) y 1.175 desvíos. Las dos cargas finales conciliaron 651.051 vuelos en cada capa. Oro conserva 78 pronósticos entre Prophet, ARIMA y la referencia estacional, 52.919 predicciones del árbol, 190 segmentos de K-means y 40 métricas. El área C8 es 5.773.650 ft² total y 5.039.700 ft² abierta. Ver [cifras verificadas](docs/cifras_verificadas.md) y [bitácora ETL](docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf).
 
-- [Informe editable](docs/informe/INF432_PF_GrupoBala_Informe.docx) y [PDF](docs/informe/INF432_PF_GrupoBala_Informe.pdf).
-- [Diapositivas editables](docs/diapositivas/INF432_PF_GrupoBala_Diapositivas.pptx) y [PDF](docs/diapositivas/INF432_PF_GrupoBala_Diapositivas.pdf).
-- [Diccionario de datos](docs/diccionario_datos.md) y [validación DAX–SQL](docs/evidencias/powerbi/validacion-dax-autenticada.json).
+- [Informe editable](docs/INF432_PF_GrupoBala_Informe.docx) y [PDF](docs/INF432_PF_GrupoBala_Informe.pdf).
+- [Diapositivas editables](docs/INF432_PF_GrupoBala_Diapositivas.pptx) y [PDF](docs/INF432_PF_GrupoBala_Diapositivas.pdf).
+- [Bitácora ETL](docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf), [diccionario de datos](docs/diccionario_datos.md) y [validación DAX–SQL](docs/evidencias/powerbi/validacion-dax-autenticada.json).
+- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
 
 El histórico termina en marzo de 2022. La selección de SLC, período y columnas ocurre antes de Bronce y la aceptación docente de C-07 permanece abierta. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
 
