@@ -1,1 +1,127 @@
-PWD=C:\Users\ASUS ROG M16\Downloads\INF432_Bala_integracion\nGIT_ROOT=C:/Users/ASUS ROG M16/Downloads/INF432_Bala_integracion\nINSIDE=true\nBARE=false\nGIT_DIR=.git\nHEAD=c9dd075a3e92946f9b4985d0db114df226b57c4a\nORIGIN_MAIN=c9dd075a3e92946f9b4985d0db114df226b57c4a\nBRANCHES=  origin/HEAD -> origin/main\n  origin/alexander\n  origin/main\n  origin/noelia\n  origin/walter\n\nSTATUS=## main...origin/main\n M README.md\n M docs/CIERRE_ENTREGA_FINAL.md\n M docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md\n M docs/INF432_PF_GrupoBala_Anexo_A.docx\n M docs/INF432_PF_GrupoBala_Anexo_A.pdf\n M docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf\n M docs/INF432_PF_GrupoBala_Informe.docx\n M docs/INF432_PF_GrupoBala_Informe.pdf\n M docs/auditoria_final/VERIFICACION_CRITERIO_C07.md\n M docs/cifras_verificadas.md\n M docs/diapositivas/AUDITORIA_DIAPOSITIVAS_FINAL.md\n M docs/diccionario_datos.md\n M docs/evidencias/fuentes-historia.json\n M docs/evidencias/fuentes.md\n M docs/informe/AUDITORIA_INFORME_FINAL.md\n M docs/mapeo_columnas.md\n M docs/perfil_calidad.md\n M etl/cargar.py\n M etl/fuentes.py\n M powerbi/01_resumen_operacion.png\n M powerbi/02_puntualidad_contingencia.png\n M powerbi/03_pronostico_semanal.png\n M powerbi/04_operacion_invernal.png\n M powerbi/05_revision_rutas.png\n M powerbi/EVIDENCIAS_POWERBI_FINAL.md\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/page.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/b6e9316e606f5c7ca669/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/b74931b5c7ed5771aeff/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/d56bca63c6195d7daea8/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/dc4db6e1a848568abbcb/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/page.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/45b6d7cc074653febe54/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/58751a838d445b3f92b7/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/879a077fb17c5763a5e8/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/89107f53a41250d3a0c7/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/a520bde6737d5ffa80a9/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/e5e24f89459358778392/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/page.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/33d16d3be0355907af30/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/3e19f5ef42535cc981e1/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/3f4ca0238526578fa77f/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/55bb2d13773e5bac8f66/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/98b98a53b02155fe945f/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/page.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/b15f663c80fc5d52b644/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/bb67ba51e3985216b66b/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/bfbd2976ddd85169a954/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/d9c40b72c7585cd08490/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/page.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/4e4ba72ce45a53f0b4b7/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/74e02baf46d9526f9a1f/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/7c09272c7de35586b551/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/b9364efe387a56398cfa/visual.json\n M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/fc1294019b0351d19fca/visual.json\n M powerbi/INF432_PF_GrupoBala_Informes.pbix\n M powerbi/INF432_PF_GrupoBala_Informes.pdf\n M powerbi/MEDIDAS_DAX.md\n M powerbi/MODELO_SEMANTICO.md\n M sql/00_base_y_esquemas/01_base.sql\n M sql/02_silver/01_carga.sql\n M sql/04_consultas/02_pruebas.sql\n M sql/ejecutar_todo.sql\n?? docs/auditoria_final/VERIFICACION_LICENCIA_BTS.md\n?? docs/auditoria_final/VERIFICACION_R2_R3_20261207.md\n?? docs/auditoria_final/VERIFICACION_SQL_SERVER.md\n?? docs/evidencias/reconstruccion/r2r3-airport-rules-20261207.json\n?? docs/evidencias/reconstruccion/r2r3-backup-operativa-20261207.md\n?? docs/evidencias/reconstruccion/r2r3-cargas-20261207.log\n?? docs/evidencias/reconstruccion/r2r3-catalogo-20261207.json\n?? docs/evidencias/reconstruccion/r2r3-control-20261207.log\n?? docs/evidencias/reconstruccion/r2r3-gold-compare-20261207.json\n?? docs/evidencias/reconstruccion/r2r3-mineria-20261207.log\n?? docs/evidencias/reconstruccion/r2r3-model-compare-20261207.json\n?? docs/evidencias/reconstruccion/r2r3-queries-compare-20261207.json\n?? docs/evidencias/reconstruccion/r2r3-source-bronze-20261207.json\n?? docs/evidencias/reconstruccion/r9-nul-verification-20261207.json\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_FINAL.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_TRABAJO.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO2.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO3.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO4.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO5.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO6.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO7.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO8.pbix\n?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO9.pbix\n\nUNTRACKED=docs/auditoria_final/VERIFICACION_LICENCIA_BTS.md\ndocs/auditoria_final/VERIFICACION_R2_R3_20261207.md\ndocs/auditoria_final/VERIFICACION_SQL_SERVER.md\ndocs/evidencias/reconstruccion/r2r3-airport-rules-20261207.json\ndocs/evidencias/reconstruccion/r2r3-backup-operativa-20261207.md\ndocs/evidencias/reconstruccion/r2r3-cargas-20261207.log\ndocs/evidencias/reconstruccion/r2r3-catalogo-20261207.json\ndocs/evidencias/reconstruccion/r2r3-control-20261207.log\ndocs/evidencias/reconstruccion/r2r3-gold-compare-20261207.json\ndocs/evidencias/reconstruccion/r2r3-mineria-20261207.log\ndocs/evidencias/reconstruccion/r2r3-model-compare-20261207.json\ndocs/evidencias/reconstruccion/r2r3-queries-compare-20261207.json\ndocs/evidencias/reconstruccion/r2r3-source-bronze-20261207.json\ndocs/evidencias/reconstruccion/r9-nul-verification-20261207.json\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_FINAL.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_TRABAJO.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO2.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO3.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO4.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO5.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO6.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO7.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO8.pbix\npowerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO9.pbix\n\n
+PWD=C:\Users\ASUS ROG M16\Downloads\INF432_Bala_integracion
+GIT_ROOT=C:/Users/ASUS ROG M16/Downloads/INF432_Bala_integracion
+INSIDE=true
+BARE=false
+GIT_DIR=.git
+HEAD=c9dd075a3e92946f9b4985d0db114df226b57c4a
+ORIGIN_MAIN=c9dd075a3e92946f9b4985d0db114df226b57c4a
+BRANCHES=  origin/HEAD -> origin/main
+  origin/alexander
+  origin/main
+  origin/noelia
+  origin/walter
+
+STATUS=## main...origin/main
+ M README.md
+ M docs/CIERRE_ENTREGA_FINAL.md
+ M docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md
+ M docs/INF432_PF_GrupoBala_Anexo_A.docx
+ M docs/INF432_PF_GrupoBala_Anexo_A.pdf
+ M docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf
+ M docs/INF432_PF_GrupoBala_Informe.docx
+ M docs/INF432_PF_GrupoBala_Informe.pdf
+ M docs/auditoria_final/VERIFICACION_CRITERIO_C07.md
+ M docs/cifras_verificadas.md
+ M docs/diapositivas/AUDITORIA_DIAPOSITIVAS_FINAL.md
+ M docs/diccionario_datos.md
+ M docs/evidencias/fuentes-historia.json
+ M docs/evidencias/fuentes.md
+ M docs/informe/AUDITORIA_INFORME_FINAL.md
+ M docs/mapeo_columnas.md
+ M docs/perfil_calidad.md
+ M etl/cargar.py
+ M etl/fuentes.py
+ M powerbi/01_resumen_operacion.png
+ M powerbi/02_puntualidad_contingencia.png
+ M powerbi/03_pronostico_semanal.png
+ M powerbi/04_operacion_invernal.png
+ M powerbi/05_revision_rutas.png
+ M powerbi/EVIDENCIAS_POWERBI_FINAL.md
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/page.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/b6e9316e606f5c7ca669/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/b74931b5c7ed5771aeff/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/d56bca63c6195d7daea8/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/02d3a92e0bcf55b38d55/visuals/dc4db6e1a848568abbcb/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/page.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/45b6d7cc074653febe54/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/58751a838d445b3f92b7/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/879a077fb17c5763a5e8/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/89107f53a41250d3a0c7/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/a520bde6737d5ffa80a9/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/0dcab74308a246f2b3b9/visuals/e5e24f89459358778392/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/page.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/33d16d3be0355907af30/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/3e19f5ef42535cc981e1/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/3f4ca0238526578fa77f/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/55bb2d13773e5bac8f66/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/3d3d1ef9d24e5280a8f4/visuals/98b98a53b02155fe945f/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/page.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/b15f663c80fc5d52b644/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/bb67ba51e3985216b66b/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/bfbd2976ddd85169a954/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/41875f158c7c5ce18a15/visuals/d9c40b72c7585cd08490/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/page.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/4e4ba72ce45a53f0b4b7/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/74e02baf46d9526f9a1f/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/7c09272c7de35586b551/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/b9364efe387a56398cfa/visual.json
+ M powerbi/INF432_PF_GrupoBala.Report/definition/pages/e3e2eadac09851ed8949/visuals/fc1294019b0351d19fca/visual.json
+ M powerbi/INF432_PF_GrupoBala_Informes.pbix
+ M powerbi/INF432_PF_GrupoBala_Informes.pdf
+ M powerbi/MEDIDAS_DAX.md
+ M powerbi/MODELO_SEMANTICO.md
+ M sql/00_base_y_esquemas/01_base.sql
+ M sql/02_silver/01_carga.sql
+ M sql/04_consultas/02_pruebas.sql
+ M sql/ejecutar_todo.sql
+?? docs/auditoria_final/VERIFICACION_LICENCIA_BTS.md
+?? docs/auditoria_final/VERIFICACION_R2_R3_20261207.md
+?? docs/auditoria_final/VERIFICACION_SQL_SERVER.md
+?? docs/evidencias/reconstruccion/r2r3-airport-rules-20261207.json
+?? docs/evidencias/reconstruccion/r2r3-backup-operativa-20261207.md
+?? docs/evidencias/reconstruccion/r2r3-cargas-20261207.log
+?? docs/evidencias/reconstruccion/r2r3-catalogo-20261207.json
+?? docs/evidencias/reconstruccion/r2r3-control-20261207.log
+?? docs/evidencias/reconstruccion/r2r3-gold-compare-20261207.json
+?? docs/evidencias/reconstruccion/r2r3-mineria-20261207.log
+?? docs/evidencias/reconstruccion/r2r3-model-compare-20261207.json
+?? docs/evidencias/reconstruccion/r2r3-queries-compare-20261207.json
+?? docs/evidencias/reconstruccion/r2r3-source-bronze-20261207.json
+?? docs/evidencias/reconstruccion/r9-nul-verification-20261207.json
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_FINAL.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_TRABAJO.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO2.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO3.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO4.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO5.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO6.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO7.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO8.pbix
+?? powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO9.pbix
+
+UNTRACKED=docs/auditoria_final/VERIFICACION_LICENCIA_BTS.md
+docs/auditoria_final/VERIFICACION_R2_R3_20261207.md
+docs/auditoria_final/VERIFICACION_SQL_SERVER.md
+docs/evidencias/reconstruccion/r2r3-airport-rules-20261207.json
+docs/evidencias/reconstruccion/r2r3-backup-operativa-20261207.md
+docs/evidencias/reconstruccion/r2r3-cargas-20261207.log
+docs/evidencias/reconstruccion/r2r3-catalogo-20261207.json
+docs/evidencias/reconstruccion/r2r3-control-20261207.log
+docs/evidencias/reconstruccion/r2r3-gold-compare-20261207.json
+docs/evidencias/reconstruccion/r2r3-mineria-20261207.log
+docs/evidencias/reconstruccion/r2r3-model-compare-20261207.json
+docs/evidencias/reconstruccion/r2r3-queries-compare-20261207.json
+docs/evidencias/reconstruccion/r2r3-source-bronze-20261207.json
+docs/evidencias/reconstruccion/r9-nul-verification-20261207.json
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_FINAL.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_TRABAJO.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO2.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO3.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO4.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO5.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO6.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO7.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO8.pbix
+powerbi/INF432_PF_GrupoBala_Informes_ETAPA3_VALIDADO9.pbix

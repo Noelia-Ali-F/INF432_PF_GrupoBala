@@ -1,1 +1,153 @@
-diff --git a/README.md b/README.md\nindex e8daf71..8f40c9b 100644\n--- a/README.md\n+++ b/README.md\n@@ -49,6 +49,7 @@ if ($env:COMPUTERNAME -ne $equipoPrueba) { throw 'Esta terminal no corresponde a\n if (!(Test-Path .env)) { Copy-Item .env.example .env }\n # .env es una plantilla local. Los scripts leen la variable del proceso.\n $env:INF432_SQL_SERVER = 'lpc:.'\n+$env:INF432_SQL_DATABASE = 'DW_INF432_Bala'\n sqlcmd -S lpc:. -E -C -d master -b -W -Q "SET NOCOUNT ON; SELECT SERVERPROPERTY('MachineName') AS equipo_sql, CONNECTIONPROPERTY('net_transport') AS transporte; IF COALESCE(CONNECTIONPROPERTY('net_transport'),'') <> 'Shared memory' THROW 51000,'Transporte no local',1; IF DB_ID(N'DW_INF432_Bala') IS NOT NULL THROW 51001,'La base ya existe; usar otra instancia aislada',1;"\n ```\n\n@@ -60,10 +61,10 @@ $python = '.\.venv-reconstruccion\Scripts\python.exe'\n & $python -m pip install -r mineria/requirements.txt\n & $python -m ipykernel install --prefix .venv-reconstruccion --name python3\n & $python -X utf8 etl/fuentes.py --replica\n-sqlcmd -S lpc:. -E -C -b -I -f 65001 -i sql/instalar.sql\n+sqlcmd -S lpc:. -E -C -b -I -f 65001 -v INF432_DB=DW_INF432_Bala -i sql/instalar.sql\n & $python -u -X utf8 etl/cargar.py --cargas 2\n-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/02_pruebas.sql\n-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/01_analiticas.sql\n+sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/02_pruebas.sql\n+sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/01_analiticas.sql\n ```\n\n [Instalar](sql/instalar.sql) ejecuta estos archivos en orden. El [cargador](etl/cargar.py) prepara las tablas temporales de origen y llama a [ejecutar_todo.sql](sql/ejecutar_todo.sql) en la misma conexión.\n@@ -92,7 +93,7 @@ $notebooks = @(\n foreach ($notebook in $notebooks) {\n     & $python -m nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=900 $notebook\n }\n-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/03_modelos.sql\n+sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/03_modelos.sql\n ```\n\n ## Power BI\n@@ -109,9 +110,9 @@ Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluabl\n - [Diapositivas editables](docs/INF432_PF_GrupoBala_Diapositivas.pptx) y [PDF](docs/INF432_PF_GrupoBala_Diapositivas.pdf).\n - [Bitácora ETL](docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf), [diccionario de datos](docs/diccionario_datos.md) y [validación DAX–SQL](docs/evidencias/powerbi/validacion-dax-autenticada.json).\n - [Anexo A · ficha del proyecto (DOCX)](docs/INF432_PF_GrupoBala_Anexo_A.docx) y [PDF](docs/INF432_PF_GrupoBala_Anexo_A.pdf).\n-- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).\n+- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md), [verificación aislada R2/R3](docs/auditoria_final/VERIFICACION_R2_R3_20261207.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).\n\n-El histórico termina en marzo de 2022. La selección de SLC, período y columnas ocurre antes de Bronce y la aceptación docente de C-07 permanece abierta. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.\n+El histórico termina en marzo de 2022. El escenario SLC, su período y columnas constituyen el dataset elegido por el grupo; Bronce conserva ese extracto y Plata normaliza los `FixedString`. No existe una aceptación docente específica publicada para C-07. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.\n\n ## Uso de IA\n\ndiff --git a/sql/00_base_y_esquemas/01_base.sql b/sql/00_base_y_esquemas/01_base.sql\nindex b409c5c..db3b265 100644\n--- a/sql/00_base_y_esquemas/01_base.sql\n+++ b/sql/00_base_y_esquemas/01_base.sql\n@@ -1,7 +1,7 @@\n-IF DB_ID(N'DW_INF432_Bala') IS NULL\n-    EXEC(N'CREATE DATABASE DW_INF432_Bala');\n+IF DB_ID(N'$(INF432_DB)') IS NULL\n+    EXEC(N'CREATE DATABASE [$(INF432_DB)]');\n GO\n-USE DW_INF432_Bala;\n+USE [$(INF432_DB)];\n GO\n IF SCHEMA_ID('bronze') IS NULL EXEC('CREATE SCHEMA bronze');\n IF SCHEMA_ID('silver') IS NULL EXEC('CREATE SCHEMA silver');\n@@ -21,7 +21,10 @@ CREATE TABLE etl.carga (\n     aeropuertos_bronze int NULL,\n     clima_bronze int NULL,\n     clima_silver int NULL,\n-    clima_gold int NULL\n+    clima_gold int NULL,\n+    rechazos_fuente int NULL,\n+    exclusiones_alcance int NULL,\n+    diagnosticos_fuente int NULL\n );\n IF OBJECT_ID('etl.rechazo') IS NULL\n CREATE TABLE etl.rechazo (\n@@ -30,4 +33,33 @@ CREATE TABLE etl.rechazo (\n     regla varchar(64) NOT NULL,\n     PRIMARY KEY(run_id, fila)\n );\n+IF COL_LENGTH('etl.carga','rechazos_fuente') IS NULL\n+    ALTER TABLE etl.carga ADD rechazos_fuente int NULL, exclusiones_alcance int NULL,\n+        diagnosticos_fuente int NULL;\n+IF OBJECT_ID('etl.rechazo_fuente') IS NULL\n+CREATE TABLE etl.rechazo_fuente (\n+    rechazo_fuente_id bigint IDENTITY PRIMARY KEY,\n+    run_id bigint NOT NULL REFERENCES etl.carga(run_id),\n+    fuente varchar(32) NOT NULL,\n+    archivo nvarchar(260) NOT NULL,\n+    fila bigint NOT NULL,\n+    clave_negocio nvarchar(200) NULL,\n+    valor_original nvarchar(4000) NULL,\n+    regla varchar(64) NOT NULL,\n+    motivo nvarchar(500) NOT NULL,\n+    clasificacion varchar(16) NOT NULL,\n+    procesado datetime2 NOT NULL DEFAULT SYSUTCDATETIME(),\n+    CONSTRAINT CK_rechazo_fuente_clasificacion CHECK (clasificacion IN ('calidad','alcance','diagnostico'))\n+);\n+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='IX_rechazo_fuente_run_regla' AND object_id=OBJECT_ID('etl.rechazo_fuente'))\n+    CREATE INDEX IX_rechazo_fuente_run_regla ON etl.rechazo_fuente(run_id, fuente, clasificacion, regla);\n+GO\n+CREATE OR ALTER PROCEDURE etl.usp_registrar_rechazos_fuente @run_id bigint\n+AS\n+BEGIN\n+    SET NOCOUNT ON;\n+    INSERT etl.rechazo_fuente(run_id,fuente,archivo,fila,clave_negocio,valor_original,regla,motivo,clasificacion)\n+    SELECT @run_id,fuente,archivo,fila,clave_negocio,valor_original,regla,motivo,clasificacion\n+    FROM #rechazo_fuente;\n+END;\n GO\ndiff --git a/sql/04_consultas/02_pruebas.sql b/sql/04_consultas/02_pruebas.sql\nindex 874cef5..3e18960 100644\n--- a/sql/04_consultas/02_pruebas.sql\n+++ b/sql/04_consultas/02_pruebas.sql\n@@ -1,6 +1,8 @@\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n-IF DB_NAME()<>'DW_INF432_Bala' THROW 50100,'Base incorrecta',1;\n+IF SCHEMA_ID('bronze') IS NULL OR SCHEMA_ID('silver') IS NULL\n+   OR SCHEMA_ID('gold') IS NULL OR SCHEMA_ID('etl') IS NULL\n+   THROW 50100,'Base incorrecta: faltan esquemas del proyecto',1;\n SELECT * FROM etl.carga ORDER BY run_id;\n SELECT regla,COUNT(*) filas FROM etl.rechazo GROUP BY regla;\n SELECT MIN(fecha) desde,MAX(fecha) hasta,COUNT(DISTINCT mes) meses,COUNT_BIG(*) vuelos,\ndiff --git a/sql/ejecutar_todo.sql b/sql/ejecutar_todo.sql\nindex 244ac95..5215e34 100644\n--- a/sql/ejecutar_todo.sql\n+++ b/sql/ejecutar_todo.sql\n@@ -1,5 +1,7 @@\n SET NOCOUNT ON;\n-IF DB_NAME()<>'DW_INF432_Bala' THROW 50000,'Base incorrecta',1;\n+IF SCHEMA_ID('bronze') IS NULL OR SCHEMA_ID('silver') IS NULL\n+   OR SCHEMA_ID('gold') IS NULL OR SCHEMA_ID('etl') IS NULL\n+   THROW 50000,'Base incorrecta: faltan esquemas del proyecto',1;\n SET XACT_ABORT ON;\n\n DECLARE @esperados int=TRY_CONVERT(int,SESSION_CONTEXT(N'inf432_vuelos_esperados')),\n@@ -20,6 +22,7 @@ EXEC bronze.usp_pista;\n\n INSERT etl.carga DEFAULT VALUES;\n DECLARE @id bigint=SCOPE_IDENTITY();\n+EXEC etl.usp_registrar_rechazos_fuente @id;\n EXEC silver.usp_cargar @id;\n EXEC silver.usp_pistas @id;\n EXEC gold.usp_cargar @fecha_inventario;\n@@ -28,6 +31,9 @@ UPDATE etl.carga SET fin=SYSUTCDATETIME(),\n     vuelos_bronze=(SELECT COUNT(*) FROM bronze.vuelo),\n     vuelos_silver=(SELECT COUNT(*) FROM silver.vuelo),\n     rechazados=(SELECT COUNT(*) FROM etl.rechazo WHERE run_id=@id),\n+    rechazos_fuente=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='calidad'),\n+    exclusiones_alcance=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='alcance'),\n+    diagnosticos_fuente=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='diagnostico'),\n     vuelos_gold=(SELECT COUNT(*) FROM gold.fact_vuelo),\n     aeropuertos_bronze=(SELECT COUNT(*) FROM bronze.aeropuerto),\n     clima_bronze=(SELECT COUNT(*) FROM bronze.clima),\n
+diff --git a/README.md b/README.md
+index e8daf71..8f40c9b 100644
+--- a/README.md
++++ b/README.md
+@@ -49,6 +49,7 @@ if ($env:COMPUTERNAME -ne $equipoPrueba) { throw 'Esta terminal no corresponde a
+ if (!(Test-Path .env)) { Copy-Item .env.example .env }
+ # .env es una plantilla local. Los scripts leen la variable del proceso.
+ $env:INF432_SQL_SERVER = 'lpc:.'
++$env:INF432_SQL_DATABASE = 'DW_INF432_Bala'
+ sqlcmd -S lpc:. -E -C -d master -b -W -Q "SET NOCOUNT ON; SELECT SERVERPROPERTY('MachineName') AS equipo_sql, CONNECTIONPROPERTY('net_transport') AS transporte; IF COALESCE(CONNECTIONPROPERTY('net_transport'),'') <> 'Shared memory' THROW 51000,'Transporte no local',1; IF DB_ID(N'DW_INF432_Bala') IS NOT NULL THROW 51001,'La base ya existe; usar otra instancia aislada',1;"
+ ```
+
+@@ -60,10 +61,10 @@ $python = '.\.venv-reconstruccion\Scripts\python.exe'
+ & $python -m pip install -r mineria/requirements.txt
+ & $python -m ipykernel install --prefix .venv-reconstruccion --name python3
+ & $python -X utf8 etl/fuentes.py --replica
+-sqlcmd -S lpc:. -E -C -b -I -f 65001 -i sql/instalar.sql
++sqlcmd -S lpc:. -E -C -b -I -f 65001 -v INF432_DB=DW_INF432_Bala -i sql/instalar.sql
+ & $python -u -X utf8 etl/cargar.py --cargas 2
+-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/02_pruebas.sql
+-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/01_analiticas.sql
++sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/02_pruebas.sql
++sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/01_analiticas.sql
+ ```
+
+ [Instalar](sql/instalar.sql) ejecuta estos archivos en orden. El [cargador](etl/cargar.py) prepara las tablas temporales de origen y llama a [ejecutar_todo.sql](sql/ejecutar_todo.sql) en la misma conexión.
+@@ -92,7 +93,7 @@ $notebooks = @(
+ foreach ($notebook in $notebooks) {
+     & $python -m nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=900 $notebook
+ }
+-sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/03_modelos.sql
++sqlcmd -S lpc:. -E -C -d $env:INF432_SQL_DATABASE -b -I -W -i sql/04_consultas/03_modelos.sql
+ ```
+
+ ## Power BI
+@@ -109,9 +110,9 @@ Se verificaron 651.051 vuelos programados en 36 meses, 640.193 llegadas evaluabl
+ - [Diapositivas editables](docs/INF432_PF_GrupoBala_Diapositivas.pptx) y [PDF](docs/INF432_PF_GrupoBala_Diapositivas.pdf).
+ - [Bitácora ETL](docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf), [diccionario de datos](docs/diccionario_datos.md) y [validación DAX–SQL](docs/evidencias/powerbi/validacion-dax-autenticada.json).
+ - [Anexo A · ficha del proyecto (DOCX)](docs/INF432_PF_GrupoBala_Anexo_A.docx) y [PDF](docs/INF432_PF_GrupoBala_Anexo_A.pdf).
+-- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
++- [Matriz de cumplimiento](docs/CUMPLIMIENTO_ENUNCIADO_FINAL.md), [verificación C-07](docs/auditoria_final/VERIFICACION_CRITERIO_C07.md), [verificación aislada R2/R3](docs/auditoria_final/VERIFICACION_R2_R3_20261207.md) y [procedimiento de cierre](docs/CIERRE_ENTREGA_FINAL.md).
+
+-El histórico termina en marzo de 2022. La selección de SLC, período y columnas ocurre antes de Bronce y la aceptación docente de C-07 permanece abierta. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
++El histórico termina en marzo de 2022. El escenario SLC, su período y columnas constituyen el dataset elegido por el grupo; Bronce conserva ese extracto y Plata normaliza los `FixedString`. No existe una aceptación docente específica publicada para C-07. La prueba aislada registró diferencias en seis métricas de sensibilidad de K-means respecto de la corrida histórica conservada. El PDF de Power BI mantiene desplazamiento horizontal en gráficos históricos, inventario parcialmente visible y un título de Prophet recortado.
+
+ ## Uso de IA
+
+diff --git a/sql/00_base_y_esquemas/01_base.sql b/sql/00_base_y_esquemas/01_base.sql
+index b409c5c..db3b265 100644
+--- a/sql/00_base_y_esquemas/01_base.sql
++++ b/sql/00_base_y_esquemas/01_base.sql
+@@ -1,7 +1,7 @@
+-IF DB_ID(N'DW_INF432_Bala') IS NULL
+-    EXEC(N'CREATE DATABASE DW_INF432_Bala');
++IF DB_ID(N'$(INF432_DB)') IS NULL
++    EXEC(N'CREATE DATABASE [$(INF432_DB)]');
+ GO
+-USE DW_INF432_Bala;
++USE [$(INF432_DB)];
+ GO
+ IF SCHEMA_ID('bronze') IS NULL EXEC('CREATE SCHEMA bronze');
+ IF SCHEMA_ID('silver') IS NULL EXEC('CREATE SCHEMA silver');
+@@ -21,7 +21,10 @@ CREATE TABLE etl.carga (
+     aeropuertos_bronze int NULL,
+     clima_bronze int NULL,
+     clima_silver int NULL,
+-    clima_gold int NULL
++    clima_gold int NULL,
++    rechazos_fuente int NULL,
++    exclusiones_alcance int NULL,
++    diagnosticos_fuente int NULL
+ );
+ IF OBJECT_ID('etl.rechazo') IS NULL
+ CREATE TABLE etl.rechazo (
+@@ -30,4 +33,33 @@ CREATE TABLE etl.rechazo (
+     regla varchar(64) NOT NULL,
+     PRIMARY KEY(run_id, fila)
+ );
++IF COL_LENGTH('etl.carga','rechazos_fuente') IS NULL
++    ALTER TABLE etl.carga ADD rechazos_fuente int NULL, exclusiones_alcance int NULL,
++        diagnosticos_fuente int NULL;
++IF OBJECT_ID('etl.rechazo_fuente') IS NULL
++CREATE TABLE etl.rechazo_fuente (
++    rechazo_fuente_id bigint IDENTITY PRIMARY KEY,
++    run_id bigint NOT NULL REFERENCES etl.carga(run_id),
++    fuente varchar(32) NOT NULL,
++    archivo nvarchar(260) NOT NULL,
++    fila bigint NOT NULL,
++    clave_negocio nvarchar(200) NULL,
++    valor_original nvarchar(4000) NULL,
++    regla varchar(64) NOT NULL,
++    motivo nvarchar(500) NOT NULL,
++    clasificacion varchar(16) NOT NULL,
++    procesado datetime2 NOT NULL DEFAULT SYSUTCDATETIME(),
++    CONSTRAINT CK_rechazo_fuente_clasificacion CHECK (clasificacion IN ('calidad','alcance','diagnostico'))
++);
++IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='IX_rechazo_fuente_run_regla' AND object_id=OBJECT_ID('etl.rechazo_fuente'))
++    CREATE INDEX IX_rechazo_fuente_run_regla ON etl.rechazo_fuente(run_id, fuente, clasificacion, regla);
++GO
++CREATE OR ALTER PROCEDURE etl.usp_registrar_rechazos_fuente @run_id bigint
++AS
++BEGIN
++    SET NOCOUNT ON;
++    INSERT etl.rechazo_fuente(run_id,fuente,archivo,fila,clave_negocio,valor_original,regla,motivo,clasificacion)
++    SELECT @run_id,fuente,archivo,fila,clave_negocio,valor_original,regla,motivo,clasificacion
++    FROM #rechazo_fuente;
++END;
+ GO
+diff --git a/sql/04_consultas/02_pruebas.sql b/sql/04_consultas/02_pruebas.sql
+index 874cef5..3e18960 100644
+--- a/sql/04_consultas/02_pruebas.sql
++++ b/sql/04_consultas/02_pruebas.sql
+@@ -1,6 +1,8 @@
+ SET NOCOUNT ON;
+ SET XACT_ABORT ON;
+-IF DB_NAME()<>'DW_INF432_Bala' THROW 50100,'Base incorrecta',1;
++IF SCHEMA_ID('bronze') IS NULL OR SCHEMA_ID('silver') IS NULL
++   OR SCHEMA_ID('gold') IS NULL OR SCHEMA_ID('etl') IS NULL
++   THROW 50100,'Base incorrecta: faltan esquemas del proyecto',1;
+ SELECT * FROM etl.carga ORDER BY run_id;
+ SELECT regla,COUNT(*) filas FROM etl.rechazo GROUP BY regla;
+ SELECT MIN(fecha) desde,MAX(fecha) hasta,COUNT(DISTINCT mes) meses,COUNT_BIG(*) vuelos,
+diff --git a/sql/ejecutar_todo.sql b/sql/ejecutar_todo.sql
+index 244ac95..5215e34 100644
+--- a/sql/ejecutar_todo.sql
++++ b/sql/ejecutar_todo.sql
+@@ -1,5 +1,7 @@
+ SET NOCOUNT ON;
+-IF DB_NAME()<>'DW_INF432_Bala' THROW 50000,'Base incorrecta',1;
++IF SCHEMA_ID('bronze') IS NULL OR SCHEMA_ID('silver') IS NULL
++   OR SCHEMA_ID('gold') IS NULL OR SCHEMA_ID('etl') IS NULL
++   THROW 50000,'Base incorrecta: faltan esquemas del proyecto',1;
+ SET XACT_ABORT ON;
+
+ DECLARE @esperados int=TRY_CONVERT(int,SESSION_CONTEXT(N'inf432_vuelos_esperados')),
+@@ -20,6 +22,7 @@ EXEC bronze.usp_pista;
+
+ INSERT etl.carga DEFAULT VALUES;
+ DECLARE @id bigint=SCOPE_IDENTITY();
++EXEC etl.usp_registrar_rechazos_fuente @id;
+ EXEC silver.usp_cargar @id;
+ EXEC silver.usp_pistas @id;
+ EXEC gold.usp_cargar @fecha_inventario;
+@@ -28,6 +31,9 @@ UPDATE etl.carga SET fin=SYSUTCDATETIME(),
+     vuelos_bronze=(SELECT COUNT(*) FROM bronze.vuelo),
+     vuelos_silver=(SELECT COUNT(*) FROM silver.vuelo),
+     rechazados=(SELECT COUNT(*) FROM etl.rechazo WHERE run_id=@id),
++    rechazos_fuente=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='calidad'),
++    exclusiones_alcance=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='alcance'),
++    diagnosticos_fuente=(SELECT COUNT(*) FROM etl.rechazo_fuente WHERE run_id=@id AND clasificacion='diagnostico'),
+     vuelos_gold=(SELECT COUNT(*) FROM gold.fact_vuelo),
+     aeropuertos_bronze=(SELECT COUNT(*) FROM bronze.aeropuerto),
+     clima_bronze=(SELECT COUNT(*) FROM bronze.clima),
