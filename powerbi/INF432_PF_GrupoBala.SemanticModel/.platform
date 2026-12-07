@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "INF432_PF_GrupoBala"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6c2d104-9ce9-4b25-808a-b2980b9f8aee"
+  }
+}

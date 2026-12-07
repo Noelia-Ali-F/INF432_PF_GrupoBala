@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "bc04ba0c586c59ad830e",
+  "position": {
+    "x": 576,
+    "y": 4,
+    "width": 688,
+    "height": 34,
+    "z": 2,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "pageNavigator",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ir a otra página'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

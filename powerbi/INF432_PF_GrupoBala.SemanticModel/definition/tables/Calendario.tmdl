@@ -1,0 +1,26 @@
+table Calendario
+	lineageTag: 4bfc0102-ea73-536d-a66b-186bf4441da1
+
+	column fecha_key
+		dataType: int64
+		lineageTag: bb6a3db0-05ac-5e17-a9c6-7ba81e5fcd0c
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 709f249c-4bfd-5297-86aa-d064c3db1217
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column mes
+		dataType: string
+		lineageTag: 79970a83-f9f4-5b95-95c3-130dc20cb606
+		summarizeBy: none
+		sourceColumn: mes
+
+	partition Calendario = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT fecha_key,fecha,CONVERT(char(7),mes,126) mes FROM gold.dim_fecha WHERE fecha_key IN (SELECT fecha_key FROM gold.vw_fact_vuelo UNION SELECT fecha_key FROM gold.vw_clima_operacion)"])
+

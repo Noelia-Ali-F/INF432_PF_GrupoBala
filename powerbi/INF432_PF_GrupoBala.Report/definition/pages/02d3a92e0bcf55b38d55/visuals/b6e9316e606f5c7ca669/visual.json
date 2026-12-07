@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b6e9316e606f5c7ca669",
+  "position": {
+    "x": 626,
+    "y": 214,
+    "width": 638,
+    "height": 213,
+    "z": 12,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Vuelos y cancelaciones por medición'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Vuelos y cancelaciones por medición'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clima"
+                    }
+                  },
+                  "Property": "grupo"
+                }
+              },
+              "queryRef": "Clima.grupo",
+              "nativeQueryRef": "grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clima"
+                    }
+                  },
+                  "Property": "Vuelos del grupo"
+                }
+              },
+              "queryRef": "Clima.Vuelos del grupo",
+              "nativeQueryRef": "Vuelos del grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clima"
+                    }
+                  },
+                  "Property": "Cancelados del grupo"
+                }
+              },
+              "queryRef": "Clima.Cancelados del grupo",
+              "nativeQueryRef": "Cancelados del grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clima"
+                    }
+                  },
+                  "Property": "Tasa del grupo"
+                }
+              },
+              "queryRef": "Clima.Tasa del grupo",
+              "nativeQueryRef": "Tasa del grupo"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

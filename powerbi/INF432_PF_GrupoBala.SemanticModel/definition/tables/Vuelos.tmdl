@@ -1,0 +1,113 @@
+table Vuelos
+	lineageTag: 54139e16-bf5d-5c24-81c9-ddcc836a92ad
+
+	measure 'Vuelos programados' = COUNTROWS(Vuelos)
+		formatString: #,0
+		lineageTag: fba35d41-25c9-562d-8838-2e3e325628d4
+
+	measure Evaluables = SUM(Vuelos[evaluable])
+		formatString: #,0
+		lineageTag: 83443171-d4aa-5995-aaa0-73c4c9405d2a
+
+	measure Puntuales = [Evaluables]-SUM(Vuelos[atrasado])
+		formatString: #,0
+		lineageTag: ccf8a0e1-ec50-58a2-a6cb-72678afba39e
+
+	measure A15 = DIVIDE([Puntuales],[Evaluables])
+		formatString: 0.00%
+		lineageTag: 2dd620af-d45b-5fa0-90b3-c17b4019e417
+
+	measure Cancelaciones = SUM(Vuelos[cancelado])
+		formatString: #,0
+		lineageTag: 805b438b-b52c-51c6-8858-53a6f2525265
+
+	measure 'Tasa de cancelación' = DIVIDE([Cancelaciones],[Vuelos programados])
+		formatString: 0.00%
+		lineageTag: 5eb0e6e8-b88f-5a37-a9d9-653b39837816
+
+	measure Desvíos = SUM(Vuelos[desviado])
+		formatString: #,0
+		lineageTag: 3be5c119-0dc7-5e2d-934c-6eca042b7508
+
+	measure 'Tasa de atraso' = DIVIDE(SUM(Vuelos[atrasado]),[Evaluables])
+		formatString: 0.00%
+		lineageTag: 37361cfb-2d84-522a-95b8-21eb6b7d36b0
+
+	measure 'Retraso medio' = AVERAGE(Vuelos[retraso])
+		formatString: #,0.00
+		lineageTag: f52b3f61-4428-5c3a-871b-a2eba50522ef
+
+	measure 'Minutos positivos' = CALCULATE(SUM(Vuelos[retraso]),Vuelos[retraso]>0)
+		formatString: #,0
+		lineageTag: 0a04eb26-92a4-580c-8382-1812b2ea0f3d
+
+	column fecha_key
+		dataType: int64
+		lineageTag: 7e2a5c5d-3829-5e96-aac1-7869bda842d2
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column aerolinea_key
+		dataType: int64
+		lineageTag: bc40096d-aa04-5833-8c60-f2058dcf7024
+		summarizeBy: none
+		sourceColumn: aerolinea_key
+
+	column origen_key
+		dataType: int64
+		lineageTag: 9e75f95f-b848-5f11-aefa-92f181d051a9
+		summarizeBy: none
+		sourceColumn: origen_key
+
+	column destino_key
+		dataType: int64
+		lineageTag: 1dbd2140-8550-58f5-b746-7adf0d74090a
+		summarizeBy: none
+		sourceColumn: destino_key
+
+	column ruta_key
+		dataType: int64
+		lineageTag: 6cf97b86-188c-5589-becb-e4c96ff0881d
+		summarizeBy: none
+		sourceColumn: ruta_key
+
+	column vuelo_key
+		dataType: int64
+		lineageTag: 5f0c46d2-d308-598b-9095-e9414c96aebe
+		summarizeBy: none
+		sourceColumn: vuelo_key
+
+	column evaluable
+		dataType: int64
+		lineageTag: e1fe5a10-997c-58e5-9995-5a6e91cb0f42
+		summarizeBy: none
+		sourceColumn: evaluable
+
+	column atrasado
+		dataType: int64
+		lineageTag: 0415720a-143f-50dc-b50d-481183bef3a0
+		summarizeBy: none
+		sourceColumn: atrasado
+
+	column cancelado
+		dataType: int64
+		lineageTag: f3e1d584-1f3c-566a-906e-8d6276d15978
+		summarizeBy: none
+		sourceColumn: cancelado
+
+	column desviado
+		dataType: int64
+		lineageTag: 5cbe23aa-220d-5a17-89f9-b5fe96adbdeb
+		summarizeBy: none
+		sourceColumn: desviado
+
+	column retraso
+		dataType: int64
+		lineageTag: f6fc5f01-5585-504e-84e2-5a9fe579643f
+		summarizeBy: none
+		sourceColumn: retraso
+
+	partition Vuelos = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT fecha_key, aerolinea_key, origen_key, destino_key, ruta_key,vuelo_key,evaluable,atrasado,CONVERT(int,cancelado) cancelado,CONVERT(int,desviado) desviado,retraso FROM gold.vw_fact_vuelo"])
+

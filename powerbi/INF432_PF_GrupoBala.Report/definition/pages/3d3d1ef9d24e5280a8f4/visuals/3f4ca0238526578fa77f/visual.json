@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3f4ca0238526578fa77f",
+  "position": {
+    "x": 16,
+    "y": 125,
+    "z": 5,
+    "height": 240,
+    "width": 1248,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Semanas"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "Semanas.fecha",
+              "nativeQueryRef": "fecha",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Semanas"
+                    }
+                  },
+                  "Property": "Vuelos observados"
+                }
+              },
+              "queryRef": "Semanas.Vuelos observados",
+              "nativeQueryRef": "Vuelos observados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "Prophet"
+                }
+              },
+              "queryRef": "Pronosticos.Prophet",
+              "nativeQueryRef": "Prophet"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "ARIMA"
+                }
+              },
+              "queryRef": "Pronosticos.ARIMA",
+              "nativeQueryRef": "ARIMA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronosticos"
+                    }
+                  },
+                  "Property": "Referencia"
+                }
+              },
+              "queryRef": "Pronosticos.Referencia",
+              "nativeQueryRef": "Referencia"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Demanda observada y pronósticos semanales'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Demanda observada y pronósticos semanales'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

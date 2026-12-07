@@ -1,0 +1,87 @@
+table Clima
+	lineageTag: abcae5db-a456-5194-8de9-5ee11eda0514
+
+	measure 'Vuelos del grupo' = SUM(Clima[vuelos])
+		formatString: #,0
+		lineageTag: cc9e51da-6bbd-523b-beb6-d3c9af3bd4ad
+
+	measure 'Cancelados del grupo' = SUM(Clima[cancelados])
+		formatString: #,0
+		lineageTag: 2b5bf0a6-e938-54db-98ad-ba579edbebb3
+
+	measure 'Tasa del grupo' = DIVIDE([Cancelados del grupo],[Vuelos del grupo])
+		formatString: 0.00%
+		lineageTag: 4f053176-bb18-5163-a44a-071f715b3ee9
+
+	measure 'Tasa · Con nieve' = CALCULATE([Tasa del grupo],Clima[grupo]="Con nieve")
+		formatString: 0.00%
+		lineageTag: 4c0084f4-1213-53d6-91b4-ac8b31d3a639
+
+	measure 'Vuelos · Con nieve' = CALCULATE([Vuelos del grupo],Clima[grupo]="Con nieve")
+		formatString: #,0
+		lineageTag: 92978898-4498-5a56-8b0c-6bd36cb13d13
+
+	measure 'Tasa · Sin nieve' = CALCULATE([Tasa del grupo],Clima[grupo]="Sin nieve")
+		formatString: 0.00%
+		lineageTag: 2c3a0c31-5d15-5e62-bb7d-84d35beb858b
+
+	measure 'Vuelos · Sin nieve' = CALCULATE([Vuelos del grupo],Clima[grupo]="Sin nieve")
+		formatString: #,0
+		lineageTag: 58372faf-0fa1-5bbd-ac71-5d352a66f02f
+
+	measure 'Tasa · Sin medición' = CALCULATE([Tasa del grupo],Clima[grupo]="Sin medición")
+		formatString: 0.00%
+		lineageTag: 9ea094e2-5ec6-5f3b-8193-407a7769a14b
+
+	measure 'Vuelos · Sin medición' = CALCULATE([Vuelos del grupo],Clima[grupo]="Sin medición")
+		formatString: #,0
+		lineageTag: ccde0cdc-5fc8-5201-890d-6bca61363cc0
+
+	measure 'Nieve (mm)' = SUM(Clima[nieve_mm])
+		formatString: #,0.00
+		lineageTag: e0b28eff-10d8-5b33-9a76-7867c4a28c99
+
+	measure 'Precipitación (mm)' = SUM(Clima[precipitacion_mm])
+		formatString: #,0.00
+		lineageTag: fbe690e8-c838-50e4-89e2-a1dc83a8e015
+
+	column fecha_key
+		dataType: int64
+		lineageTag: b4b6a120-f11e-5769-aa84-7b322ae3bcee
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column nieve_mm
+		dataType: int64
+		lineageTag: 3e42cb26-6ad8-5739-b228-179c305c9470
+		summarizeBy: none
+		sourceColumn: nieve_mm
+
+	column precipitacion_mm
+		dataType: double
+		lineageTag: 722dbcc9-9eee-54e3-b999-3c09f1d202d3
+		summarizeBy: none
+		sourceColumn: precipitacion_mm
+
+	column grupo
+		dataType: string
+		lineageTag: cfaa2346-a4b1-5687-9813-37f5f7c16fc8
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column vuelos
+		dataType: int64
+		lineageTag: f80733e1-b990-5617-aa40-74dff7f4ee3e
+		summarizeBy: none
+		sourceColumn: vuelos
+
+	column cancelados
+		dataType: int64
+		lineageTag: 44b12ea7-c395-580a-9bae-fbaf2af8e47d
+		summarizeBy: none
+		sourceColumn: cancelados
+
+	partition Clima = m
+		mode: import
+		source = Sql.Database("localhost", "DW_INF432_Bala", [Query="SELECT fecha_key,nieve_mm,precipitacion_mm,CASE WHEN nieve_mm IS NULL THEN 'Sin medición' WHEN nieve_mm>0 THEN 'Con nieve' ELSE 'Sin nieve' END grupo,vuelos,cancelados FROM gold.vw_clima_operacion"])
+

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d56bca63c6195d7daea8",
+  "position": {
+    "x": 16,
+    "y": 435,
+    "width": 1248,
+    "height": 216,
+    "z": 13,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Inventario físico de SLC · área rectangular en ft²'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Inventario físico de SLC · área rectangular en ft²'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "Pistas.fecha",
+              "nativeQueryRef": "fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "instalacion"
+                }
+              },
+              "queryRef": "Pistas.instalacion",
+              "nativeQueryRef": "instalacion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "superficie"
+                }
+              },
+              "queryRef": "Pistas.superficie",
+              "nativeQueryRef": "superficie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "estado"
+                }
+              },
+              "queryRef": "Pistas.estado",
+              "nativeQueryRef": "estado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "iluminacion"
+                }
+              },
+              "queryRef": "Pistas.iluminacion",
+              "nativeQueryRef": "iluminacion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "largo_pies"
+                }
+              },
+              "queryRef": "Pistas.largo_pies",
+              "nativeQueryRef": "largo_pies"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "ancho_pies"
+                }
+              },
+              "queryRef": "Pistas.ancho_pies",
+              "nativeQueryRef": "ancho_pies"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pistas"
+                    }
+                  },
+                  "Property": "Área total (ft²)"
+                }
+              },
+              "queryRef": "Pistas.Área total (ft²)",
+              "nativeQueryRef": "Área total (ft²)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
