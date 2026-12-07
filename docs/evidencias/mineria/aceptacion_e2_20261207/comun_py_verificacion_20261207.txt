@@ -1,0 +1,29 @@
+Ruta: mineria/comun.py (fuente sin modificaciones).
+
+SEED = 432
+HORIZON = 13
+
+def read(query, params=()):
+    with connect() as db:
+        result = db.cursor().execute(query, params)
+        return pd.DataFrame.from_records(
+            [tuple(row) for row in result], columns=[col[0] for col in result.description]
+        )
+
+def series():
+    data = read("SELECT ds,y FROM gold.vw_serie_semanal ORDER BY ds")
+    data["ds"] = pd.to_datetime(data["ds"])
+    data["y"] = data["y"].astype(float)
+    return data, data.iloc[:-HORIZON].copy(), data.iloc[-HORIZON:].copy()
+
+def save(model, configuration, metrics, insert, rows):
+    run_id = str(uuid4())
+    with connect() as db:
+        cursor = db.cursor()
+        cursor.execute("INSERT gold.modelo_run(run_id,modelo,configuracion) VALUES(?,?,?)",
+                       run_id, model, json.dumps(configuration, default=str))
+        ...
+        cursor.executemany(insert, [(run_id, *row) for row in rows])
+    return run_id
+
+La ejecución fijó INF432_SQL_DATABASE=DW_INF432_Bala_Aceptacion_E1_R9_20261207 antes de importar y ejecutar los notebooks.
