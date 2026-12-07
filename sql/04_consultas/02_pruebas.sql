@@ -1,6 +1,8 @@
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
-IF DB_NAME()<>'DW_INF432_Bala' THROW 50100,'Base incorrecta',1;
+IF SCHEMA_ID('bronze') IS NULL OR SCHEMA_ID('silver') IS NULL
+   OR SCHEMA_ID('gold') IS NULL OR SCHEMA_ID('etl') IS NULL
+   THROW 50100,'Base incorrecta: faltan esquemas del proyecto',1;
 SELECT * FROM etl.carga ORDER BY run_id;
 SELECT regla,COUNT(*) filas FROM etl.rechazo GROUP BY regla;
 SELECT MIN(fecha) desde,MAX(fecha) hasta,COUNT(DISTINCT mes) meses,COUNT_BIG(*) vuelos,
