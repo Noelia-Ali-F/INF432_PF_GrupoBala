@@ -16,7 +16,7 @@ Fecha de revisión: 07/12/2026. La fuente de autoridad es `Referencias/INF432_PF
 | R4, `5 p. 4 y Anexo B | Oro con grano, estrella, al menos un hecho y cuatro dimensiones, fecha generada, sustitutas, desconocido, FK, índices, carga reejecutable, SCD y diccionario. | `sql/03_gold/`, `docs/diccionario_datos.md`, `docs/evidencias/catalogo-columnas-oro.csv`, `docs/evidencias/indices-oro.csv`, `docs/evidencias/reconstruccion/`. | Implementado | Se cotejaron cinco hechos, trece dimensiones, 34 tablas físicas y 24 FK en Oro. | CUMPLE | El quinto hecho es inventario de pistas y respalda la decisión D4. |
 | R5, `5 p. 4 | Mínimo cinco consultas sobre Oro, con OLAP/subtotales y funciones de ventana, relacionadas con la matriz. | `sql/04_consultas/01_analiticas.sql`, `docs/evidencias/consultas-sql.log`, `docs/cifras_verificadas.md`. | Implementado | Se verificaron ocho consultas y sus resultados conservados. | CUMPLE | Los resultados son la instantánea histórica documentada. |
 | R6, `5 p. 4 y `5.1–5.2 | Prophet y ARIMA sobre la misma serie y prueba, más dos algoritmos distintos, con evaluación, interpretación, persistencia en Oro y descomposición. | `mineria/01_prophet.ipynb` a `04_kmeans.ipynb`, `mineria/requirements.txt`, `docs/evidencias/metricas-oro.csv`, `pronosticos-oro.csv`, `ejecuciones-modelos-oro.csv`, `docs/evidencias/reconstruccion/`. | Implementado | Se cotejaron 156 semanas, 13 semanas de prueba, 78 pronósticos totales, 52.919 predicciones y 190 segmentos. | CUMPLE CON SALVEDAD | La reconstrucción aislada registró seis diferencias de sensibilidad de K-means. El corte histórico termina en marzo de 2022. |
-| R7, `5 p. 4 y Anexo B | Power BI conectado solo a Oro, modelo estrella, DAX propio, cinco páginas, decisiones visibles, pronósticos y otros algoritmos. | `powerbi/INF432_PF_GrupoBala_Informes.pdf`, PBIP/PBIR/TMDL, `powerbi/MEDIDAS_DAX.md`, siete PNG, `docs/evidencias/powerbi/`. | Implementado | Se validaron 17 tablas, 19 relaciones, 53 medidas y ocho controles DAX–SQL. | CUMPLE CON SALVEDAD | El PBIX oficial queda local mientras se confirma la vía autorizada para distribuir datos importados. El PDF conserva tres limitaciones visuales menores. |
+| R7, `5 p. 4 y Anexo B | Power BI conectado solo a Oro, modelo estrella, DAX propio, cinco páginas, decisiones visibles, pronósticos y otros algoritmos. | `powerbi/INF432_PF_GrupoBala_Informes.pbix`, PDF, PBIP/PBIR/TMDL, `powerbi/MEDIDAS_DAX.md`, siete PNG, `docs/evidencias/powerbi/`. | Implementado | Se verificaron 17 tablas, 19 relaciones, 53 medidas, ocho controles DAX–SQL y el hash del PBIX publicado. | CUMPLE CON SALVEDAD | El PBIX Import ya está publicado. La licencia específica de cada descarga BTS no se confirmó de forma individual; no se encontró una prohibición demostrada. El PDF conserva tres limitaciones visuales menores. |
 | R8, `5 p. 4 | Cada decisión termina en respuesta, recomendación, impacto, puesta en marcha y monitoreo de cargas y modelos. | Informe `9, `docs/decisiones.md`, diapositivas 16–17. | Implementado | Se cotejaron recomendaciones D1–D4 y frecuencias documentadas. | CUMPLE | La efectividad real de las recomendaciones requiere seguimiento posterior al corte histórico. |
 | R9, `5 p. 4 y Anexo B | Tres capas reconstruibles desde base vacía y notebooks ejecutables de principio a fin, con semillas y rutas relativas. | `docs/evidencias/reconstruccion/aislamiento.json`, `carga-1.log`, `carga-2.log`, `comparacion-reproduccion.json`, `mineria/`. | Implementado | Se verificaron evidencias de la base aislada, dos cargas y preservación por hashes. | CUMPLE CON SALVEDAD | La ejecución reproducible depende de una instancia aislada, insumos autorizados y versiones documentadas. Esta revisión no repitió la ejecución. |
 
@@ -34,11 +34,11 @@ Fecha de revisión: 07/12/2026. La fuente de autoridad es `Referencias/INF432_PF
 | 8 | Cinco consultas analíticas con subtotales y ventanas | CUMPLE | Ocho consultas en `sql/04_consultas/01_analiticas.sql`. |
 | 9 | Prophet y ARIMA sobre la misma serie y comparación, con explicación de Prophet | CUMPLE | Notebooks, informe `7 y métricas persistidas. |
 | 10 | Dos algoritmos adicionales con métricas | CUMPLE | Árbol de decisión y K-means, con sus gráficos y resultados. |
-| 11 | Minería persistida en Oro y visible en Power BI | CUMPLE CON SALVEDAD | Persistencia y PBIR verificadas. El PBIX importado no está en el remoto público. |
-| 12 | Cinco páginas, solo Oro y decisión por página | CUMPLE CON SALVEDAD | PDF, PBIR y ocho conciliaciones verificadas. La distribución del PBIX sigue abierta. |
+| 11 | Minería persistida en Oro y visible en Power BI | CUMPLE | Persistencia, PBIR y PBIX Import publicado; los resultados se visualizan en las páginas verificadas. |
+| 12 | Cinco páginas, solo Oro y decisión por página | CUMPLE CON SALVEDAD | PDF, PBIX, PBIR y ocho conciliaciones verificadas. Se conserva la salvedad documental sobre licencia específica; las tres limitaciones visuales menores permanecen. |
 | 13 | Recomendación, impacto y monitoreo por decisión | CUMPLE | Informe, matriz y diapositivas. |
 | 14 | Reconstrucción aislada y notebooks de principio a fin | CUMPLE CON SALVEDAD | Evidencias históricas de la ejecución aislada. No se repitió en este cierre. |
-| 15 | Estructura, README, commits de todos y etiqueta `entrega-final` | PENDIENTE | Estructura, README y 17 commits verificables. La etiqueta todavía no existe. |
+| 15 | Estructura, README, commits de todos y etiqueta `entrega-final` | PENDIENTE | Estructura, README y 18 commits verificables tras este cierre. La etiqueta todavía no existe. |
 
 ## Rúbrica y posibles descuentos
 
@@ -66,7 +66,7 @@ Los descuentos oficiales incluyen ausencia de repositorio o acceso, etiqueta fue
 | SQL | `sql/00_base_y_esquemas/`, `01_bronze/`, `02_silver/`, `03_gold/`, `04_consultas/`, `sql/ejecutar_todo.sql` |
 | ETL | `etl/fuentes.py`, `etl/cargar.py` |
 | Minería | `mineria/requirements.txt`, cuatro notebooks y `comun.py` |
-| Power BI | `powerbi/INF432_PF_GrupoBala_Informes.pdf`, PBIP, PBIR, TMDL, DAX y evidencias. El PBIX oficial está preparado localmente con el mismo sufijo, aún sin publicar. |
+| Power BI | `powerbi/INF432_PF_GrupoBala_Informes.pbix`, PDF, PBIP, PBIR, TMDL, DAX y evidencias. El PBIX Import está publicado con SHA-256 verificado. |
 | Documentos | `docs/INF432_PF_GrupoBala_Informe.docx/.pdf`, `docs/INF432_PF_GrupoBala_Bitacora_ETL.pdf`, `docs/INF432_PF_GrupoBala_Diapositivas.pptx/.pdf` |
 | Soporte | `docs/informe/AUDITORIA_INFORME_FINAL.md`, `docs/diapositivas/AUDITORIA_DIAPOSITIVAS_FINAL.md`, evidencias y documentación técnica |
 
@@ -79,16 +79,16 @@ No se encontró número de grupo asignado en el enunciado, la plantilla ni el co
 ## Correcciones ejecutadas en este cierre
 
 - Se corrigió la explicación de F2 y F3 para indicar que F2 puede tener varias filas por vuelo debido a las causas, y que las consultas agregan o cuentan claves distintas.
-- Se actualizó el informe a 17 commits, 14 sin merges y tres merges, reflejando `a82bcd5`.
+- Se conserva el historial previo y este cierre añade el commit de publicación del PBIX; `main` queda con 18 commits (15 sin merges y tres merges).
 - Se movieron los cinco entregables académicos obligatorios a `docs/` con sus nombres definitivos.
 - Se actualizó README con las rutas nuevas y el estado del PBIX.
-- Se preparó localmente `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.760.442 bytes, SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.
+- Se publicó `powerbi/INF432_PF_GrupoBala_Informes.pbix`, 10.760.442 bytes, SHA-256 `AC78ED75130644E29044D1EE8486813FA3657AF41ACA7470752A51C871774EBB`.
 - Se conservaron las salvedades de licencia BTS, C-07, sensibilidad de K-means, corte histórico y limitaciones visuales.
 
 ## Pendientes obligatorios o externos
 
 1. Confirmar con el docente el número de grupo si existe y renombrar de forma consistente.
-2. Confirmar una vía autorizada para poner el PBIX importado a disposición del docente. El repositorio público no prueba por sí solo una licencia de redistribución.
+2. Mantener documentada la salvedad: la licencia individual de cada descarga TranStats no fue confirmada; no se encontró una prohibición demostrada y no se afirma aprobación docente.
 3. Verificar la cuenta o modalidad de acceso del docente. El usuario no aparece en el enunciado.
 4. Crear `entrega-final` solamente después de integrar la versión definitiva y recibir autorización. El tag aún no existe y no se debe backdatear.
 5. Realizar la defensa oral individual y la evaluación docente.

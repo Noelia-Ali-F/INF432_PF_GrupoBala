@@ -99,7 +99,7 @@ sqlcmd -S lpc:. -E -C -d DW_INF432_Bala -b -I -W -i sql/04_consultas/03_modelos.
 
 Abrir [el proyecto PBIP](powerbi/INF432_PF_GrupoBala.pbip) en Desktop. Mantener juntas las carpetas `.Report` y `.SemanticModel`. En **Archivo → Opciones y configuración → Configuración de origen de datos**, seleccionar la conexión SQL local `lpc:.` / `DW_INF432_Bala` y configurar credenciales autorizadas de lectura. El rol SQL `pbi_reader` concede lectura en Oro. Actualizar desde **Inicio → Actualizar** y usar la vista de consultas DAX para los [controles](docs/evidencias/powerbi/controles.dax).
 
-El [PDF de cinco páginas](powerbi/INF432_PF_GrupoBala_Informes.pdf), las [medidas DAX](powerbi/MEDIDAS_DAX.md), el [modelo semántico](powerbi/MODELO_SEMANTICO.md) y la [evidencia de Power BI](powerbi/EVIDENCIAS_POWERBI_FINAL.md) acompañan el proyecto. El PBIX definitivo local es `powerbi/INF432_PF_GrupoBala_Informes.pbix`, con datos importados. Su entrega pública requiere confirmar con el docente una vía de acceso autorizada y las condiciones de redistribución.
+El [PBIX definitivo](powerbi/INF432_PF_GrupoBala_Informes.pbix), el [PDF de cinco páginas](powerbi/INF432_PF_GrupoBala_Informes.pdf), las [medidas DAX](powerbi/MEDIDAS_DAX.md), el [modelo semántico](powerbi/MODELO_SEMANTICO.md) y la [evidencia de Power BI](powerbi/EVIDENCIAS_POWERBI_FINAL.md) acompañan el proyecto. El PBIX Import publicado contiene los datos necesarios para conservar el funcionamiento verificado. La procedencia BTS y las salvedades de licencia específica se documentan en las evidencias; esta publicación no afirma una aprobación docente ni una licencia adicional.
 
 ## Resultados y documentación
 
